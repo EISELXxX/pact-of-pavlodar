@@ -1,0 +1,80 @@
+strategic_region = {
+    id = 264
+    name = "PACT_STRATEGICREGION_264"
+    provinces = { 4501 4573 4814 4822 4879 4893 }
+    naval_terrain = ocean
+    weather = {
+        period = {
+      between = { 0.0 30.0 }
+      temperature = { 9.0 21.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.1 27.1 }
+      temperature = { 10.0 22.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.2 30.2 }
+      temperature = { 14.0 26.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.3 29.3 }
+      temperature = { 20.0 32.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.4 30.4 }
+      temperature = { 25.0 37.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.5 29.5 }
+      temperature = { 30.0 42.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.6 30.6 }
+      temperature = { 31.0 43.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.7 30.7 }
+      temperature = { 30.0 42.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.8 29.8 }
+      temperature = { 26.0 38.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.9 30.9 }
+      temperature = { 20.0 32.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.10 29.10 }
+      temperature = { 14.0 26.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+        period = {
+      between = { 0.11 30.11 }
+      temperature = { 10.0 22.0 }
+      no_phenomenon = 0.789
+      rain_light = 0.211
+    }
+    }
+}

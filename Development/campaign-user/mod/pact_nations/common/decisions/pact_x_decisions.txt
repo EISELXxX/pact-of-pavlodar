@@ -1,0 +1,21 @@
+pact_x_cabinet = {
+ pact_x_chair_change = {
+  cost = 20 days_re_enable = 21
+  complete_effect = { remove_ideas = pact_x_chair_y remove_ideas = pact_x_chair_r add_timed_idea = { idea = pact_x_chair_i days = 22 } set_variable = { pact_x_chair = 2 } }
+  ai_will_do = { factor = 0 }
+ }
+ pact_x_pillow = {
+  cost = 0 days_re_enable = 28
+  visible = { has_country_flag = pact_x_pillow_ready }
+  available = { check_variable = { pact_x_imranium > 2 } has_equipment = { infantry_equipment > 99 } }
+  complete_effect = { subtract_from_variable = { pact_x_imranium = 3 } add_equipment_to_stockpile = { type = infantry_equipment amount = -100 producer = ROOT } army_experience = 20 add_timed_idea = { idea = pact_x_defence days = 90 } }
+  ai_will_do = { factor = 1 }
+ }
+}
+pact_x_tournament = {
+ pact_x_tournament_drills = {
+  cost = 25 days_re_enable = 180
+  complete_effect = { country_event = { id = pact_x.180 } }
+  ai_will_do = { factor = 1 }
+ }
+}

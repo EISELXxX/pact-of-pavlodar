@@ -1,0 +1,21 @@
+state = {
+    id = 137
+    name = "PACT_STATE_137"
+    manpower = 329300
+    state_category = town
+    provinces = { 1086 1131 1165 1184 1233 1290 1315 1204 1268 1390 1395 1232 }
+    resources = { tungsten = 4 aluminium = 4 }
+    history = {
+        victory_points = { 1315 1 }
+        victory_points = { 1131 3 }
+        owner = QOT
+        add_core_of = QOT
+        
+        buildings = {
+            air_base = 1
+            infrastructure = 3
+            
+            1086 = { naval_base = 1 }
+        }
+    }
+}

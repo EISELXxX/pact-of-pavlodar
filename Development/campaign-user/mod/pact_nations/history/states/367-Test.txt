@@ -1,0 +1,22 @@
+state = {
+    id = 367
+    name = "PACT_STATE_367"
+    manpower = 589200
+    state_category = town
+    provinces = { 3535 3584 3610 3613 3642 3726 3780 3675 3710 3771 3750 3795 }
+    resources = { chromium = 5 aluminium = 5 oil = 5 }
+    history = {
+        victory_points = { 3584 1 }
+        victory_points = { 3642 2 }
+        victory_points = { 3710 5 }
+        owner = QAR
+        add_core_of = QAR
+        
+        buildings = {
+            industrial_complex = 1
+            infrastructure = 3
+            
+            3710 = { naval_base = 1 }
+        }
+    }
+}

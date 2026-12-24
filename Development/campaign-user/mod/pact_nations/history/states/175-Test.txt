@@ -1,0 +1,19 @@
+state = {
+    id = 175
+    name = "PACT_STATE_175"
+    manpower = 480300
+    state_category = town
+    provinces = { 1566 1606 1615 1668 1715 1748 1725 1798 1810 1690 1790 1867 }
+    resources = { aluminium = 2 steel = 2 }
+    history = {
+        victory_points = { 1668 3 }
+        owner = QMD
+        add_core_of = QMD
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

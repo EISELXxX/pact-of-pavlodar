@@ -1,0 +1,181 @@
+focus_tree = {
+ id = pact_tree_qot
+ country = { factor = 0 modifier = { add = 100 original_tag = QOT } }
+ initial_show_position = { focus = pact_x_T01 }
+ continuous_focus_position = { x = 50 y = 1170 }
+ shortcut = { name = pact_x_jump_home target = pact_x_T01 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_narrative target = pact_x_T01 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_projects target = pact_x_T2_1 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_alliance target = pact_x_G01 trigger = { always = yes } }
+ shared_focus = pact_x_G01
+
+focus = {
+ id = pact_x_T01
+ icon = GFX_pact_x_belt
+ x = 2
+ y = 0
+ cost = 4.00000
+ ai_will_do = { factor = 4 }
+ completion_reward = { add_political_power = 25 add_timed_idea = { idea = pact_x_special days = 90 } if = { limit = { NOT = { has_global_flag = pact_x_story_t1 } } set_global_flag = pact_x_story_t1 if = { limit = { QOT = { exists = yes } } QOT = { country_event = { id = pact_x.436 days = 6 } } } else = { QOT = { country_event = { id = pact_x.436 days = 6 } } } } if = { limit = { NOT = { has_country_flag = pact_x_played_e26 } } set_country_flag = pact_x_played_e26 country_event = { id = pact_x.126 } } }
+}
+
+focus = {
+ id = pact_x_T02
+ icon = GFX_pact_x_crown
+ x = 0
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_T01 }
+ mutually_exclusive = { focus = pact_x_T03 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 } }
+}
+
+focus = {
+ id = pact_x_T03
+ icon = GFX_pact_x_hall
+ x = 2
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_T01 }
+ mutually_exclusive = { focus = pact_x_T02 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 } }
+}
+
+focus = {
+ id = pact_x_T04
+ icon = GFX_pact_x_key
+ x = 2
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T02 focus = pact_x_T03 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_command_power = 15 add_timed_idea = { idea = pact_x_relief days = 90 } }
+}
+
+focus = {
+ id = pact_x_T05
+ icon = GFX_pact_x_shield
+ x = 0
+ y = 3
+ cost = 6.00000
+ prerequisite = { focus = pact_x_T04 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 } }
+}
+
+focus = {
+ id = pact_x_T06
+ icon = GFX_pact_x_book
+ x = 2
+ y = 3
+ cost = 6.00000
+ prerequisite = { focus = pact_x_T04 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_security days = 90 } }
+}
+
+focus = {
+ id = pact_x_T07
+ icon = GFX_pact_x_sword
+ x = 2
+ y = 4
+ cost = 5.00000
+ prerequisite = { focus = pact_x_T05 focus = pact_x_T06 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 60 } }
+}
+
+focus = {
+ id = pact_x_T08
+ icon = GFX_pact_x_medal
+ x = 2
+ y = 5
+ cost = 7.00000
+ prerequisite = { focus = pact_x_T07 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_ideas = pact_x_joint_instructors country_event = { id = pact_x.56 } }
+}
+
+focus = {
+ id = pact_x_T2_1
+ icon = GFX_pact_x_belt
+ x = 9
+ y = 1
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T01 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    set_variable = { pact_x_progress_t2 = 1 } set_country_flag = pact_x_project_t2 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_T2_2
+ icon = GFX_pact_x_shield
+ x = 7
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_1 }
+ mutually_exclusive = { focus = pact_x_T2_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    add_to_variable = { pact_x_progress_t2 = 1 } set_country_flag = pact_x_project_t2_domestic }
+}
+
+focus = {
+ id = pact_x_T2_3
+ icon = GFX_pact_x_map
+ x = 9
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_1 }
+ mutually_exclusive = { focus = pact_x_T2_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    add_to_variable = { pact_x_progress_t2 = 1 } set_country_flag = pact_x_project_t2_open }
+}
+
+focus = {
+ id = pact_x_T2_4
+ icon = GFX_pact_x_bell
+ x = 9
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_2 focus = pact_x_T2_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_industry days = 30 }    add_to_variable = { pact_x_progress_t2 = 1 } if = { limit = { QMD = { exists = yes NOT = { has_war_with = QOT } } } QMD = { set_country_flag = pact_x_project_t2_pending country_event = { id = pact_x.4920 } country_event = { id = pact_x.5010 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_T2_5
+ icon = GFX_pact_x_arrow
+ x = 7
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_4 }
+ mutually_exclusive = { focus = pact_x_T2_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 }    add_to_variable = { pact_x_progress_t2 = 1 } if = { limit = { has_country_flag = pact_x_project_t2_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_reserve days = 60 } } }
+}
+
+focus = {
+ id = pact_x_T2_6
+ icon = GFX_pact_x_sword
+ x = 9
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_4 }
+ mutually_exclusive = { focus = pact_x_T2_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_assault days = 90 }    add_to_variable = { pact_x_progress_t2 = 1 } add_timed_idea = { idea = pact_x_reserve days = 120 } }
+}
+
+focus = {
+ id = pact_x_T2_7
+ icon = GFX_pact_x_medal
+ x = 9
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_T2_5 focus = pact_x_T2_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 250 producer = ROOT } remove_ideas = pact_x_defence add_ideas = pact_x_territorial_command    if = { limit = { check_variable = { pact_x_progress_t2 > 3 } } add_timed_idea = { idea = pact_x_reserve days = 180 } if = { limit = { has_country_flag = pact_x_project_t2_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_reserve days = 60 } } set_country_flag = pact_x_project_t2_closed }
+}
+}

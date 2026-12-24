@@ -1,0 +1,75 @@
+QDN = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QZK = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QAD = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QMK = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QIM = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QAR = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QRS = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QNR = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QOT = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QAB = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QMD = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QTS = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QNS = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QLP = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}
+QDV = {
+    male = { names = { Arlen Darin Ivar Leon Oren Rian } }
+    female = { names = { Aira Elin Iona Lina Mira Rina } }
+    surnames = { Arden Belar Karden Maren Nord Varen }
+}

@@ -1,0 +1,19 @@
+state = {
+    id = 224
+    name = "PACT_STATE_224"
+    manpower = 168400
+    state_category = rural
+    provinces = { 2022 2058 2113 2120 }
+    resources = { steel = 2 coal = 2 }
+    history = {
+        victory_points = { 2058 1 }
+        owner = QZK
+        add_core_of = QZK
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

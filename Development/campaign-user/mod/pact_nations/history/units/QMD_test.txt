@@ -1,0 +1,232 @@
+division_template = {
+ name = "Дивизия Северных Доджанов"
+ division_names_group = QMD_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+  infantry = { x = 2 y = 0 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Бригада Тульбулакского перевала"
+ division_names_group = QMD_PACT_START_2
+ regiments = {
+  mountaineers = { x = 0 y = 0 }
+  mountaineers = { x = 0 y = 1 }
+  mountaineers = { x = 0 y = 2 }
+  mountaineers = { x = 1 y = 0 }
+  mountaineers = { x = 1 y = 1 }
+  mountaineers = { x = 1 y = 2 }
+ }
+ support = { recon = { x = 0 y = 0 } engineer = { x = 0 y = 1 } }
+}
+
+division_template = {
+ name = "Моторизованный полк Белого Пояса"
+ division_names_group = QMD_PACT_START_3
+ regiments = {
+  motorized = { x = 0 y = 0 }
+  motorized = { x = 0 y = 1 }
+  motorized = { x = 0 y = 2 }
+  motorized = { x = 1 y = 0 }
+  motorized = { x = 1 y = 1 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2683
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 1782
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 754
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 79
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 414
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 1668
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 354
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 1444
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 867
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 10 }
+  location = 76
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 11 }
+  location = 198
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 12 }
+  location = 277
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 13 }
+  location = 385
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 14 }
+  location = 427
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 15 }
+  location = 470
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 16 }
+  location = 479
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 17 }
+  location = 510
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 18 }
+  location = 595
+  division_template = "Дивизия Северных Доджанов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 614
+  division_template = "Бригада Тульбулакского перевала"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 702
+  division_template = "Бригада Тульбулакского перевала"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 783
+  division_template = "Бригада Тульбулакского перевала"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 902
+  division_template = "Бригада Тульбулакского перевала"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 956
+  division_template = "Моторизованный полк Белого Пояса"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 972
+  division_template = "Моторизованный полк Белого Пояса"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 1178
+  division_template = "Моторизованный полк Белого Пояса"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 77
+  division_template = "Моторизованный полк Белого Пояса"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QMD } requested_factories = 3 progress = 0.20 efficiency = 40 }
+ add_equipment_production = { equipment = { type = motorized_equipment_1 creator = QMD } requested_factories = 1 progress = 0.20 efficiency = 40 }
+ add_equipment_production = { equipment = { type = support_equipment_1 creator = QMD } requested_factories = 1 progress = 0.20 efficiency = 40 }
+}

@@ -1,0 +1,12 @@
+units = {
+ fleet = {
+  name = "Львиная эскадра"
+  naval_base = 2591
+  task_force = {
+   name = "Дозорная эскадра «Золотой Лев»"
+   location = 2591
+   ship = { name = "Золотой Лев" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QMK version_name = "Тип «Золотой Лев»" } } }
+   ship = { name = "Палатин" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QMK version_name = "Тип «Золотой Лев»" } } }
+  }
+ }
+}

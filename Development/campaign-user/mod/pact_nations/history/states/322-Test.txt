@@ -1,0 +1,18 @@
+state = {
+    id = 322
+    name = "PACT_STATE_322"
+    manpower = 68200
+    state_category = rural
+    provinces = { 2993 }
+    resources = { oil = 1 coal = 1 }
+    history = {
+        owner = QAD
+        add_core_of = QAD
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

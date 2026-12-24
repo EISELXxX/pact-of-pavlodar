@@ -1,0 +1,301 @@
+pact_crisis_category = {
+ pact_crisis_sea_demand = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QAD has_completed_focus = pact_x_A43 }
+  available = { QDN = { exists = yes } NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } 267 = { is_owned_by = QDN } is_subject = no }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_sea_opened QDN = { country_event = { id = pact_crisis.100 days = 1 } } }
+ }
+
+ pact_crisis_sea_war = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QAD has_country_flag = pact_crisis_sea_refused }
+  available = { QDN = { exists = yes } NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } 267 = { is_owned_by = QDN } is_subject = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_sea_started clr_country_flag = pact_crisis_sea_refused set_country_flag = { flag = pact_crisis_sea_offensive days = 180 } add_timed_idea = { idea = pact_crisis_landing days = 180 } declare_war_on = { target = QDN type = take_state_focus generator = { 267 } } }
+ }
+
+ pact_crisis_sea_treaty = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QAD has_country_flag = pact_crisis_sea_started }
+  available = { has_war_with = QDN NOT = { any_country = { NOT = { tag = QDN } has_war_with = ROOT } } QDN = { has_war_with = QAD NOT = { any_country = { NOT = { tag = QAD } has_war_with = ROOT } } } OR = { controls_state = 267 NOT = { has_country_flag = pact_crisis_sea_offensive } } }
+  cost = 0
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QDN = { country_event = { id = pact_crisis.103 days = 1 } } }
+ }
+
+ pact_crisis_sea_close = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QAD OR = { has_country_flag = pact_crisis_sea_started has_country_flag = pact_crisis_sea_refused } NOT = { has_country_flag = pact_crisis_sea_resolved } }
+  available = { OR = { NOT = { QDN = { exists = yes } } NOT = { 267 = { is_owned_by = QDN } } AND = { has_country_flag = pact_crisis_sea_started NOT = { has_war_with = QDN } } AND = { has_country_flag = pact_crisis_sea_refused NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 0 }
+  complete_effect = { set_country_flag = pact_crisis_sea_resolved clr_country_flag = pact_crisis_sea_refused }
+ }
+
+ pact_crisis_blockade = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QAD has_country_flag = pact_crisis_sea_refused }
+  available = { NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } QDN = { exists = yes } }
+  cost = 20
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { send_embargo = QDN QDN = { add_timed_idea = { idea = pact_crisis_embargo days = 120 } add_timed_idea = { idea = pact_crisis_shelter days = 150 } } }
+ }
+
+ pact_crisis_steppe_one_demand = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_completed_focus = pact_x_N05 }
+  available = { QRS = { exists = yes } NOT = { OR = { has_war_with = QRS is_in_faction_with = QRS has_truce_with = QRS has_non_aggression_pact_with = QRS } } 316 = { is_owned_by = QRS } is_subject = no }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_one_opened QRS = { country_event = { id = pact_crisis.110 days = 1 } } }
+ }
+
+ pact_crisis_steppe_one_war = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_one_refused }
+  available = { QRS = { exists = yes } NOT = { OR = { has_war_with = QRS is_in_faction_with = QRS has_truce_with = QRS has_non_aggression_pact_with = QRS } } 316 = { is_owned_by = QRS } is_subject = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_one_started clr_country_flag = pact_crisis_steppe_one_refused set_country_flag = { flag = pact_crisis_steppe_one_offensive days = 120 } add_timed_idea = { idea = pact_crisis_steppe days = 120 } declare_war_on = { target = QRS type = take_state_focus generator = { 316 } } }
+ }
+
+ pact_crisis_steppe_one_treaty = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_one_started }
+  available = { has_war_with = QRS NOT = { any_country = { NOT = { tag = QRS } has_war_with = ROOT } } QRS = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } } OR = { controls_state = 316 NOT = { has_country_flag = pact_crisis_steppe_one_offensive } } }
+  cost = 0
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QRS = { country_event = { id = pact_crisis.113 days = 1 } } }
+ }
+
+ pact_crisis_steppe_one_close = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR OR = { has_country_flag = pact_crisis_steppe_one_started has_country_flag = pact_crisis_steppe_one_refused } NOT = { has_country_flag = pact_crisis_steppe_one_resolved } }
+  available = { OR = { NOT = { QRS = { exists = yes } } NOT = { 316 = { is_owned_by = QRS } } AND = { has_country_flag = pact_crisis_steppe_one_started NOT = { has_war_with = QRS } } AND = { has_country_flag = pact_crisis_steppe_one_refused NOT = { OR = { has_war_with = QRS is_in_faction_with = QRS has_truce_with = QRS has_non_aggression_pact_with = QRS } } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 0 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_one_resolved clr_country_flag = pact_crisis_steppe_one_refused }
+ }
+
+ pact_crisis_steppe_two_demand = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_one_resolved has_country_flag = pact_crisis_steppe_ruse NOT = { has_country_flag = pact_crisis_steppe_screen } }
+  available = { QAR = { exists = yes } NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } 413 = { is_owned_by = QAR } is_subject = no }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_two_opened QAR = { country_event = { id = pact_crisis.120 days = 1 } } }
+ }
+
+ pact_crisis_steppe_two_war = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_two_refused }
+  available = { QAR = { exists = yes } NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } 413 = { is_owned_by = QAR } is_subject = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_two_started clr_country_flag = pact_crisis_steppe_two_refused set_country_flag = { flag = pact_crisis_steppe_two_offensive days = 120 } add_timed_idea = { idea = pact_crisis_steppe days = 120 } declare_war_on = { target = QAR type = take_state_focus generator = { 413 } } }
+ }
+
+ pact_crisis_steppe_two_treaty = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_two_started }
+  available = { has_war_with = QAR NOT = { any_country = { NOT = { tag = QAR } has_war_with = ROOT } } QAR = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } } OR = { controls_state = 413 NOT = { has_country_flag = pact_crisis_steppe_two_offensive } } }
+  cost = 0
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QAR = { country_event = { id = pact_crisis.123 days = 1 } } }
+ }
+
+ pact_crisis_steppe_two_close = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR OR = { has_country_flag = pact_crisis_steppe_two_started has_country_flag = pact_crisis_steppe_two_refused } NOT = { has_country_flag = pact_crisis_steppe_two_resolved } }
+  available = { OR = { NOT = { QAR = { exists = yes } } NOT = { 413 = { is_owned_by = QAR } } AND = { has_country_flag = pact_crisis_steppe_two_started NOT = { has_war_with = QAR } } AND = { has_country_flag = pact_crisis_steppe_two_refused NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 0 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_two_resolved clr_country_flag = pact_crisis_steppe_two_refused }
+ }
+
+ pact_crisis_steppe_ruse = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_one_resolved has_completed_focus = pact_x_N08 }
+  available = { always = yes }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_ruse set_country_flag = { flag = pact_crisis_steppe_screen days = 18 } if = { limit = { QMD = { exists = yes } } QMD = { country_event = { id = pact_crisis.150 days = 1 } } } }
+ }
+
+ pact_crisis_steppe_three_demand = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_two_resolved has_country_flag = pact_crisis_steppe_access }
+  available = { QMK = { exists = yes } NOT = { OR = { has_war_with = QMK is_in_faction_with = QMK has_truce_with = QMK has_non_aggression_pact_with = QMK } } 302 = { is_owned_by = QMK } is_subject = no }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_three_opened QMK = { country_event = { id = pact_crisis.130 days = 1 } } }
+ }
+
+ pact_crisis_steppe_three_war = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_three_refused }
+  available = { QMK = { exists = yes } NOT = { OR = { has_war_with = QMK is_in_faction_with = QMK has_truce_with = QMK has_non_aggression_pact_with = QMK } } 302 = { is_owned_by = QMK } is_subject = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_three_started clr_country_flag = pact_crisis_steppe_three_refused set_country_flag = { flag = pact_crisis_steppe_three_offensive days = 150 } add_timed_idea = { idea = pact_crisis_steppe days = 150 } declare_war_on = { target = QMK type = take_state_focus generator = { 302 } } }
+ }
+
+ pact_crisis_steppe_three_treaty = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_three_started }
+  available = { has_war_with = QMK NOT = { any_country = { NOT = { tag = QMK } has_war_with = ROOT } } QMK = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } } OR = { controls_state = 302 NOT = { has_country_flag = pact_crisis_steppe_three_offensive } } }
+  cost = 0
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QMK = { country_event = { id = pact_crisis.133 days = 1 } } }
+ }
+
+ pact_crisis_steppe_three_close = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR OR = { has_country_flag = pact_crisis_steppe_three_started has_country_flag = pact_crisis_steppe_three_refused } NOT = { has_country_flag = pact_crisis_steppe_three_resolved } }
+  available = { OR = { NOT = { QMK = { exists = yes } } NOT = { 302 = { is_owned_by = QMK } } AND = { has_country_flag = pact_crisis_steppe_three_started NOT = { has_war_with = QMK } } AND = { has_country_flag = pact_crisis_steppe_three_refused NOT = { OR = { has_war_with = QMK is_in_faction_with = QMK has_truce_with = QMK has_non_aggression_pact_with = QMK } } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 0 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_three_resolved clr_country_flag = pact_crisis_steppe_three_refused }
+ }
+
+ pact_crisis_request_passage = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_two_resolved }
+  available = { QRS = { exists = yes } NOT = { OR = { has_war_with = QRS is_in_faction_with = QRS has_truce_with = QRS has_non_aggression_pact_with = QRS } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QRS = { country_event = { id = pact_crisis.151 days = 1 } } }
+ }
+
+ pact_crisis_alternate_passage = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QNR has_country_flag = pact_crisis_steppe_two_resolved NOT = { has_country_flag = pact_crisis_steppe_access } }
+  available = { OR = { owns_state = 286 has_military_access_to = QRS NOT = { QRS = { exists = yes } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_steppe_access }
+ }
+
+ pact_crisis_taiga_war_demand = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QZK has_completed_focus = pact_x_Z41 }
+  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 211 = { is_owned_by = QOT } is_subject = no }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_taiga_war_opened QOT = { country_event = { id = pact_crisis.140 days = 1 } } }
+ }
+
+ pact_crisis_taiga_war_war = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QZK has_country_flag = pact_crisis_taiga_war_refused }
+  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 211 = { is_owned_by = QOT } is_subject = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_taiga_war_started clr_country_flag = pact_crisis_taiga_war_refused set_country_flag = { flag = pact_crisis_taiga_war_offensive days = 180 } add_timed_idea = { idea = pact_crisis_taiga days = 180 } declare_war_on = { target = QOT type = take_state_focus generator = { 211 } } }
+ }
+
+ pact_crisis_taiga_war_treaty = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QZK has_country_flag = pact_crisis_taiga_war_started }
+  available = { has_war_with = QOT NOT = { any_country = { NOT = { tag = QOT } has_war_with = ROOT } } QOT = { has_war_with = QZK NOT = { any_country = { NOT = { tag = QZK } has_war_with = ROOT } } } OR = { controls_state = 211 NOT = { has_country_flag = pact_crisis_taiga_war_offensive } } }
+  cost = 0
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QOT = { country_event = { id = pact_crisis.143 days = 1 } } }
+ }
+
+ pact_crisis_taiga_war_close = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QZK OR = { has_country_flag = pact_crisis_taiga_war_started has_country_flag = pact_crisis_taiga_war_refused } NOT = { has_country_flag = pact_crisis_taiga_war_resolved } }
+  available = { OR = { NOT = { QOT = { exists = yes } } NOT = { 211 = { is_owned_by = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_started NOT = { has_war_with = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_refused NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } } } }
+  cost = 15
+  fire_only_once = yes
+  ai_will_do = { factor = 0 }
+  complete_effect = { set_country_flag = pact_crisis_taiga_war_resolved clr_country_flag = pact_crisis_taiga_war_refused }
+ }
+
+ pact_crisis_brothers = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QIM OR = { has_completed_focus = pact_x_I02 has_completed_focus = pact_x_I49 } }
+  available = { has_civil_war = no controls_state = 457 457 = { is_owned_by = QIM } }
+  cost = 20
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QIM = { country_event = { id = pact_crisis.200 days = 1 } } }
+ }
+
+ pact_crisis_crown_offer = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QOT has_completed_focus = pact_x_T02 }
+  available = { is_subject = no QMK = { exists = yes is_subject = no has_war = no is_in_faction = no } NOT = { OR = { has_war_with = QMK is_in_faction_with = QMK has_truce_with = QMK has_non_aggression_pact_with = QMK } } }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QMK = { country_event = { id = pact_crisis.210 days = 1 } } }
+ }
+
+ pact_crisis_swear = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QMD has_completed_focus = pact_x_M02 NOT = { has_country_flag = pact_crisis_split_started } }
+  available = { QOT = { exists = yes } is_subject = no is_in_faction = no NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } }
+  cost = 20
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { set_country_flag = pact_crisis_split_started QOT = { country_event = { id = pact_crisis.220 days = 1 } } }
+ }
+
+ pact_crisis_new_order = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QMD OR = { has_completed_focus = pact_x_M05 has_country_flag = pact_crisis_oath_rejected } NOT = { has_country_flag = pact_crisis_old_order } }
+  available = { is_subject = no is_in_faction = no QAR = { exists = yes is_subject = no is_in_faction = no } NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } }
+  cost = 25
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QAR = { country_event = { id = pact_crisis.221 days = 1 } } }
+ }
+
+ pact_crisis_laboratory = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QMD has_completed_focus = pact_x_M27 }
+  available = { has_civil_war = no }
+  cost = 30
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QMD = { country_event = { id = pact_crisis.230 days = 1 } } }
+ }
+
+ pact_crisis_umbrella_contract = {
+  icon = generic_prepare_civil_war
+  visible = { tag = QDV has_completed_focus = pact_x_P40 }
+  available = { QAB = { exists = yes } NOT = { OR = { has_war_with = QAB is_in_faction_with = QAB has_truce_with = QAB has_non_aggression_pact_with = QAB } } QAB = { has_war = no } }
+  cost = 40
+  fire_only_once = yes
+  ai_will_do = { factor = 4 }
+  complete_effect = { QAB = { country_event = { id = pact_crisis.240 days = 1 } } }
+ }
+}

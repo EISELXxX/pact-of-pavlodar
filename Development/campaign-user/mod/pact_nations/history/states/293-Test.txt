@@ -1,0 +1,19 @@
+state = {
+    id = 293
+    name = "PACT_STATE_293"
+    manpower = 201700
+    state_category = rural
+    provinces = { 2699 2743 2848 2858 2956 2957 2936 2888 2980 3058 3018 3043 }
+    resources = { coal = 3 oil = 3 }
+    history = {
+        victory_points = { 2936 1 }
+        owner = QLP
+        add_core_of = QLP
+        
+        buildings = {
+            infrastructure = 2
+            
+            2858 = { naval_base = 1 }
+        }
+    }
+}

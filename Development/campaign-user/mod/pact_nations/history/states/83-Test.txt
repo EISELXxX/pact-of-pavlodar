@@ -1,0 +1,19 @@
+state = {
+    id = 83
+    name = "PACT_STATE_83"
+    manpower = 480300
+    state_category = town
+    provinces = { 617 650 750 644 703 782 864 867 890 647 749 777 }
+    resources = { aluminium = 3 steel = 3 coal = 2 }
+    history = {
+        victory_points = { 867 3 }
+        owner = QMD
+        add_core_of = QMD
+        
+        buildings = {
+            infrastructure = 3
+            
+            
+        }
+    }
+}

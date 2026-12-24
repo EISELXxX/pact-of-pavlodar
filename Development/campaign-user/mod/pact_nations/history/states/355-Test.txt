@@ -1,0 +1,21 @@
+state = {
+    id = 355
+    name = "PACT_STATE_355"
+    manpower = 507700
+    state_category = rural
+    provinces = { 3351 3485 3501 3511 3534 3538 3546 3445 3551 3612 3631 3630 }
+    resources = { oil = 4 coal = 4 }
+    history = {
+        victory_points = { 3612 1 }
+        victory_points = { 3501 1 }
+        victory_points = { 3511 2 }
+        owner = QMK
+        add_core_of = QMK
+        
+        buildings = {
+            infrastructure = 3
+            
+            3631 = { naval_base = 1 }
+        }
+    }
+}

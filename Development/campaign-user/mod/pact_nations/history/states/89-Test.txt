@@ -1,0 +1,22 @@
+state = {
+    id = 89
+    name = "PACT_STATE_89"
+    manpower = 858100
+    state_category = town
+    provinces = { 683 717 737 760 761 819 814 776 886 942 858 830 }
+    resources = { aluminium = 3 chromium = 2 steel = 3 }
+    history = {
+        victory_points = { 717 5 }
+        owner = QDN
+        add_core_of = QDN
+        
+        buildings = {
+            arms_factory = 1
+            air_base = 1
+            industrial_complex = 2
+            infrastructure = 3
+            
+            717 = { naval_base = 1 }
+        }
+    }
+}

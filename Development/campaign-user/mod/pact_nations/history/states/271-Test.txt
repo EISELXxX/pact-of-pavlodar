@@ -1,0 +1,19 @@
+state = {
+    id = 271
+    name = "PACT_STATE_271"
+    manpower = 428800
+    state_category = rural
+    provinces = { 2481 2541 2595 2621 2563 2647 }
+    resources = { oil = 2 aluminium = 2 chromium = 1 coal = 4 }
+    history = {
+        victory_points = { 2647 2 }
+        owner = QDN
+        add_core_of = QDN
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

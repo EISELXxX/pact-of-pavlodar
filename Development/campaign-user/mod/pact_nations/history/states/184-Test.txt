@@ -1,0 +1,19 @@
+state = {
+    id = 184
+    name = "PACT_STATE_184"
+    manpower = 562000
+    state_category = rural
+    provinces = { 1640 1720 1738 1772 1779 1737 1807 1825 1895 1883 1734 1819 }
+    resources = { coal = 4 steel = 3 tungsten = 3 }
+    history = {
+        victory_points = { 1734 2 }
+        owner = QZK
+        add_core_of = QZK
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

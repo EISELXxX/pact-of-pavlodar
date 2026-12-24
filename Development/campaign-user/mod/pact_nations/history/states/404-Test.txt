@@ -1,0 +1,21 @@
+state = {
+    id = 404
+    name = "PACT_STATE_404"
+    manpower = 372600
+    state_category = rural
+    provinces = { 3862 3917 3916 3966 3981 3935 3989 4060 4073 4078 4112 4104 }
+    resources = { oil = 4 steel = 4 }
+    history = {
+        victory_points = { 4104 1 }
+        victory_points = { 3917 1 }
+        victory_points = { 4060 2 }
+        owner = QNR
+        add_core_of = QNR
+        
+        buildings = {
+            infrastructure = 3
+            
+            3917 = { naval_base = 1 }
+        }
+    }
+}

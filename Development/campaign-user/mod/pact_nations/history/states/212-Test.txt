@@ -1,0 +1,20 @@
+state = {
+    id = 212
+    name = "PACT_STATE_212"
+    manpower = 338800
+    state_category = rural
+    provinces = { 1917 1935 2026 1947 2041 2083 2135 2166 2177 1956 2049 2154 }
+    resources = { steel = 3 tungsten = 3 }
+    history = {
+        victory_points = { 2177 1 }
+        victory_points = { 1917 2 }
+        owner = QNS
+        add_core_of = QNS
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

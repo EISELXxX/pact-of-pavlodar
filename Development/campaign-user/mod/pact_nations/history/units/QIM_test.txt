@@ -1,0 +1,207 @@
+division_template = {
+ name = "Гвардейская дивизия Дома Имрана"
+ division_names_group = QIM_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { artillery = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Караульный полк Егора"
+ division_names_group = QIM_PACT_START_2
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Мобильная колонна Дома Руслана"
+ division_names_group = QIM_PACT_START_3
+ regiments = {
+  motorized = { x = 0 y = 0 }
+  motorized = { x = 0 y = 1 }
+  motorized = { x = 0 y = 2 }
+  motorized = { x = 1 y = 0 }
+  motorized = { x = 1 y = 1 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 4194
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4500
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 3542
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 3918
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 4696
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 4790
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 4483
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 4736
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 4185
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 10 }
+  location = 3986
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 11 }
+  location = 4174
+  division_template = "Гвардейская дивизия Дома Имрана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 4186
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4287
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 4350
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 4459
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 4511
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 4545
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 4709
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 4648
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 4849
+  division_template = "Караульный полк Егора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 4410
+  division_template = "Мобильная колонна Дома Руслана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4176
+  division_template = "Мобильная колонна Дома Руслана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 4428
+  division_template = "Мобильная колонна Дома Руслана"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QIM } requested_factories = 2 progress = 0.20 efficiency = 40 }
+ add_equipment_production = { equipment = { type = artillery_equipment_1 creator = QIM } requested_factories = 1 progress = 0.20 efficiency = 40 }
+}

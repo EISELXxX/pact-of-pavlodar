@@ -1,0 +1,19 @@
+state = {
+    id = 457
+    name = "PACT_STATE_457"
+    manpower = 599200
+    state_category = town
+    provinces = { 4434 4500 4476 4555 4614 4643 4563 4647 4691 4697 4692 4654 }
+    resources = { aluminium = 9 steel = 7 }
+    history = {
+        victory_points = { 4500 4 }
+        owner = QIM
+        add_core_of = QIM
+        
+        buildings = {
+            infrastructure = 2
+            
+            4697 = { naval_base = 1 }
+        }
+    }
+}

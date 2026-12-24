@@ -1,0 +1,79 @@
+ideas = {
+  country = {
+    pact_regime_qdn = {
+      picture = pact_regime_qdn
+      removal_cost = -1
+      modifier = { stability_factor = 0.04 war_support_factor = -0.04 }
+    }
+    pact_regime_qzk = {
+      picture = pact_regime_qzk
+      removal_cost = -1
+      modifier = { production_speed_infrastructure_factor = 0.08 research_speed_factor = -0.02 }
+    }
+    pact_regime_qad = {
+      picture = pact_regime_qad
+      removal_cost = -1
+      modifier = { production_factory_max_efficiency_factor = 0.05 political_power_gain = -0.04 }
+    }
+    pact_regime_qmk = {
+      picture = pact_regime_qmk
+      removal_cost = -1
+      modifier = { political_power_gain = 0.05 training_time_army_factor = 0.04 }
+    }
+    pact_regime_qim = {
+      picture = pact_regime_qim
+      removal_cost = -1
+      modifier = { production_factory_max_efficiency_factor = 0.05 stability_factor = -0.03 }
+    }
+    pact_regime_qar = {
+      picture = pact_regime_qar
+      removal_cost = -1
+      modifier = { army_org_factor = 0.04 research_speed_factor = -0.02 }
+    }
+    pact_regime_qrs = {
+      picture = pact_regime_qrs
+      removal_cost = -1
+      modifier = { stability_factor = 0.03 political_power_gain = -0.02 }
+    }
+    pact_regime_qnr = {
+      picture = pact_regime_qnr
+      removal_cost = -1
+      modifier = { stability_factor = 0.03 production_speed_industrial_complex_factor = -0.03 }
+    }
+    pact_regime_qot = {
+      picture = pact_regime_qot
+      removal_cost = -1
+      modifier = { war_support_factor = 0.04 stability_factor = -0.04 }
+    }
+    pact_regime_qab = {
+      picture = pact_regime_qab
+      removal_cost = -1
+      modifier = { research_speed_factor = 0.04 stability_factor = -0.03 }
+    }
+    pact_regime_qmd = {
+      picture = pact_regime_qmd
+      removal_cost = -1
+      modifier = { training_time_army_factor = -0.06 political_power_gain = -0.03 }
+    }
+    pact_regime_qts = {
+      picture = pact_regime_qts
+      removal_cost = -1
+      modifier = { research_speed_factor = 0.06 war_support_factor = -0.03 }
+    }
+    pact_regime_qns = {
+      picture = pact_regime_qns
+      removal_cost = -1
+      modifier = { stability_factor = 0.04 political_power_gain = 0.02 research_speed_factor = -0.01 }
+    }
+    pact_regime_qlp = {
+      picture = pact_regime_qlp
+      removal_cost = -1
+      modifier = { political_power_gain = 0.04 research_speed_factor = 0.03 war_support_factor = -0.04 }
+    }
+    pact_regime_qdv = {
+      picture = pact_regime_qdv
+      removal_cost = -1
+      modifier = { research_speed_factor = 0.05 political_power_gain = -0.05 }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+characters = {
+pact_vi_leader_i51 = { name = pact_vi_leader_i51 portraits = { civilian = { large = "GFX_PACT_portrait_QIM" } } country_leader = { ideology = pact_vi_regime_i51 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_i52 = { name = pact_vi_leader_i52 portraits = { civilian = { large = "GFX_PACT_portrait_QIM" } } country_leader = { ideology = pact_vi_regime_i52 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_d49 = { name = pact_vi_leader_d49 portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } } country_leader = { ideology = pact_vi_regime_d49 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_p50 = { name = pact_vi_leader_p50 portraits = { civilian = { large = "GFX_PACT_portrait_QDV" } } country_leader = { ideology = pact_vi_regime_p50 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_m51 = { name = pact_vi_leader_m51 portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } } country_leader = { ideology = pact_vi_regime_m51 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_m52 = { name = pact_vi_leader_m52 portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } } country_leader = { ideology = pact_vi_regime_m52 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_a38 = { name = pact_vi_leader_a38 portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } } country_leader = { ideology = pact_vi_regime_a38 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_a39 = { name = pact_vi_leader_a39 portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } } country_leader = { ideology = pact_vi_regime_a39 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_a51 = { name = pact_vi_leader_a51 portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } } country_leader = { ideology = pact_vi_regime_a51 expire = "1965.1.1.1" id = -1 } }
+pact_vi_leader_a52 = { name = pact_vi_leader_a52 portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } } country_leader = { ideology = pact_vi_regime_a52 expire = "1965.1.1.1" id = -1 } }
+}

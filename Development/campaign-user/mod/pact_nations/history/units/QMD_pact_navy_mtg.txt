@@ -1,0 +1,13 @@
+units = {
+ fleet = {
+  name = "Дозор Морского Доджана"
+  naval_base = 380
+  task_force = {
+   name = "Дозорная эскадра «Тульбулак»"
+   location = 380
+   ship = { name = "Тульбулак" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QMD version_name = "Тип «Тульбулак»" } } }
+   ship = { name = "Адлет" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QMD version_name = "Тип «Тульбулак»" } } }
+   ship = { name = "Белый Пояс" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QMD version_name = "Тип «Тульбулак»" } } }
+  }
+ }
+}

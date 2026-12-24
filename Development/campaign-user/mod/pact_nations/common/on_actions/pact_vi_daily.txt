@@ -1,0 +1,4 @@
+on_actions = {
+ on_daily_QAD = { effect = { if = { limit = { has_country_flag = pact_vi_tank_order NOT = { has_country_flag = pact_vi_tank_order_started } OR = { has_tech = gwtank has_tech = gwtank_chassis } controls_state = 304 } set_country_flag = pact_vi_tank_order_started country_event = { id = pact_vi.39 days = 35 } } } }
+ on_daily_QIM = { effect = { if = { limit = { NOT = { controls_state = 432 } NOT = { OR = { has_country_flag = pact_vi_oil_corridor has_country_flag = pact_vi_second_terminal has_country_flag = pact_vi_local_stores } } NOT = { has_idea = pact_vi_port_disruption } } add_ideas = pact_vi_port_disruption } else = { if = { limit = { OR = { controls_state = 432 has_country_flag = pact_vi_oil_corridor has_country_flag = pact_vi_second_terminal has_country_flag = pact_vi_local_stores } has_idea = pact_vi_port_disruption } remove_ideas = pact_vi_port_disruption } } } }
+}

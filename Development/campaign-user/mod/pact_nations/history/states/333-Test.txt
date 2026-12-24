@@ -1,0 +1,20 @@
+state = {
+    id = 333
+    name = "PACT_STATE_333"
+    manpower = 545900
+    state_category = town
+    provinces = { 3102 3152 3251 3163 3265 3296 3352 3194 3295 3367 3421 3309 }
+    resources = { steel = 4 aluminium = 4 coal = 4 }
+    history = {
+        victory_points = { 3102 1 }
+        victory_points = { 3352 3 }
+        owner = QMK
+        add_core_of = QMK
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

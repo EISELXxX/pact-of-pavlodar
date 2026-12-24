@@ -1,0 +1,127 @@
+division_template = {
+ name = "Сводная дивизия Трёх советов"
+ division_names_group = QRS_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Разъезд Жангирского рубежа"
+ division_names_group = QRS_PACT_START_2
+ regiments = {
+  cavalry = { x = 0 y = 0 }
+  cavalry = { x = 0 y = 1 }
+  cavalry = { x = 0 y = 2 }
+  cavalry = { x = 1 y = 0 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Улано-Расульский полк Союзного Торга"
+ division_names_group = QRS_PACT_START_3
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+ }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2473
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2700
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 2842
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 2382
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 2983
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 2820
+  division_template = "Сводная дивизия Трёх советов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2690
+  division_template = "Разъезд Жангирского рубежа"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2984
+  division_template = "Разъезд Жангирского рубежа"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2393
+  division_template = "Улано-Расульский полк Союзного Торга"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2701
+  division_template = "Улано-Расульский полк Союзного Торга"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 2977
+  division_template = "Улано-Расульский полк Союзного Торга"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 2631
+  division_template = "Улано-Расульский полк Союзного Торга"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QRS } requested_factories = 2 progress = 0.20 efficiency = 40 }
+}

@@ -1,0 +1,19 @@
+state = {
+    id = 280
+    name = "PACT_STATE_280"
+    manpower = 372700
+    state_category = rural
+    provinces = { 2587 2602 2643 2625 2656 2668 2603 2687 2746 2784 2652 2737 }
+    resources = { oil = 4 chromium = 4 }
+    history = {
+        victory_points = { 2625 2 }
+        owner = QNR
+        add_core_of = QNR
+        
+        buildings = {
+            infrastructure = 3
+            
+            2643 = { naval_base = 1 }
+        }
+    }
+}

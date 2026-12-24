@@ -1,0 +1,19 @@
+ideas = {
+ country = {
+  pact_crisis_steppe = { allowed = { always = no } removal_cost = -1 modifier = { army_speed_factor = 0.10 supply_consumption_factor = -0.08 } }
+  pact_crisis_watch = { allowed = { always = no } removal_cost = -1 modifier = { army_defence_factor = 0.08 } }
+  pact_crisis_corridor = { allowed = { always = no } removal_cost = -1 modifier = { supply_consumption_factor = -0.04 } }
+  pact_crisis_taiga = { allowed = { always = no } removal_cost = -1 modifier = { army_attack_factor = 0.09 supply_consumption_factor = -0.08 } }
+  pact_crisis_landing = { allowed = { always = no } removal_cost = -1 modifier = { naval_invasion_prep_speed = 0.25 convoy_escort_efficiency = 0.10 } }
+  pact_crisis_shelter = { allowed = { always = no } removal_cost = -1 modifier = { convoy_escort_efficiency = 0.20 } }
+  pact_crisis_embargo = { allowed = { always = no } removal_cost = -1 modifier = { trade_opinion_factor = -0.20 } }
+  pact_crisis_regency = { allowed = { always = no } removal_cost = -1 modifier = { stability_factor = 0.08 political_power_factor = -0.07 } }
+  pact_crisis_supply_mission = { allowed = { always = no } removal_cost = -1 modifier = { army_org_factor = 0.08 } }
+  pact_crisis_mutants = { allowed = { always = no } removal_cost = -1 modifier = { army_attack_factor = 0.13 army_org_factor = 0.10 supply_consumption_factor = 0.12 production_speed_buildings_factor = -0.08 } }
+  pact_crisis_quarantine = { allowed = { always = no } removal_cost = -1 modifier = { industry_repair_factor = 0.20 stability_factor = 0.03 } }
+  pact_crisis_umbrella = { allowed = { always = no } removal_cost = -1 modifier = { research_speed_factor = 0.12 production_factory_efficiency_gain_factor = 0.10 } }
+  pact_crisis_resistance = { allowed = { always = no } removal_cost = -1 modifier = { research_speed_factor = 0.06 production_speed_arms_factory_factor = 0.08 } }
+  pact_crisis_dojo = { allowed = { always = no } removal_cost = -1 modifier = { army_org_factor = 0.06 experience_gain_army_factor = 0.10 } }
+  pact_crisis_crown = { allowed = { always = no } removal_cost = -1 modifier = { army_org_factor = 0.08 army_defence_factor = 0.07 } }
+ }
+}

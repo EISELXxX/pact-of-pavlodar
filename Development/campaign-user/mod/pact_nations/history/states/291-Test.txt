@@ -1,0 +1,19 @@
+state = {
+    id = 291
+    name = "PACT_STATE_291"
+    manpower = 400600
+    state_category = town
+    provinces = { 2677 2703 2771 2777 2776 2863 2864 2902 2908 2960 2972 2998 }
+    resources = { chromium = 4 steel = 4 }
+    history = {
+        victory_points = { 2777 3 }
+        owner = QNR
+        add_core_of = QNR
+        
+        buildings = {
+            infrastructure = 3
+            
+            
+        }
+    }
+}

@@ -1,0 +1,71 @@
+capital = 261
+oob = "QAD_test"
+set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 gw_artillery = 1 motorised_infantry = 1 tech_engineers = 1 }
+set_stability = 0.56
+set_war_support = 0.52
+set_convoys = 52
+set_politics = { ruling_party = communism elections_allowed = no }
+set_popularities = { democratic = 10 neutrality = 10 fascism = 10 communism = 70 }
+recruit_character = pact_iv_leader_a38
+recruit_character = pact_iv_leader_a39
+recruit_character = pact_iv_leader_a51
+recruit_character = pact_iv_leader_a52
+recruit_character = QAD_pact_ruler
+add_ideas = pact_regime_qad
+recruit_character = pact_vi_leader_a38
+recruit_character = pact_vi_leader_a39
+recruit_character = pact_vi_leader_a51
+recruit_character = pact_vi_leader_a52
+
+# BEGIN PACT CAMPAIGN START
+set_research_slots = 4
+add_equipment_to_stockpile = { type = infantry_equipment amount = 3045 producer = QAD }
+add_equipment_to_stockpile = { type = support_equipment amount = 135 producer = QAD }
+add_equipment_to_stockpile = { type = artillery_equipment amount = 72 producer = QAD }
+add_equipment_to_stockpile = { type = motorized_equipment amount = 113 producer = QAD }
+add_opinion_modifier = { target = QMK modifier = pact_start_adam_maxim_treaty }
+add_opinion_modifier = { target = QDN modifier = pact_start_naval_rivalry }
+if = {
+ limit = { has_dlc = "Man the Guns" }
+ set_technology = { early_ship_hull_light = 1 early_ship_hull_submarine = 1 }
+ create_equipment_variant = {
+  name = "Тип «Красный Шпиль»"
+  type = ship_hull_light_1
+  parent_version = 0
+  modules = { fixed_ship_battery_slot = ship_light_battery_1 fixed_ship_engine_slot = light_ship_engine_1 fixed_ship_torpedo_slot = ship_torpedo_1 rear_1_custom_slot = ship_depth_charge_1 }
+ }
+ create_equipment_variant = {
+  name = "Тип «Тень Адмирала»"
+  type = ship_hull_submarine_1
+  parent_version = 0
+  modules = { fixed_ship_torpedo_slot = ship_torpedo_sub_1 fixed_ship_engine_slot = sub_ship_engine_1 }
+ }
+ set_naval_oob = "QAD_pact_navy_mtg"
+ else = {
+ set_technology = { early_destroyer = 1 early_submarine = 1 }
+  set_naval_oob = "QAD_pact_navy_legacy"
+ }
+}
+# END PACT CAMPAIGN START
+
+# BEGIN PACT COMMAND STAFF
+recruit_character = pact_staff_qad_51
+recruit_character = pact_staff_qad_46
+recruit_character = pact_staff_qad_40
+recruit_character = pact_staff_qad_30
+recruit_character = pact_staff_qad_14
+recruit_character = pact_staff_qad_02
+recruit_character = pact_staff_qad_42
+recruit_character = pact_staff_qad_47
+recruit_character = pact_staff_qad_32
+recruit_character = pact_staff_qad_41
+recruit_character = pact_staff_qad_38
+# END PACT COMMAND STAFF
+
+# BEGIN PACT INDEPENDENT ADVISORS
+recruit_character = pact_advisor_qad_09
+recruit_character = pact_advisor_qad_23
+recruit_character = pact_advisor_qad_26
+recruit_character = pact_advisor_qad_16
+recruit_character = pact_advisor_qad_29
+# END PACT INDEPENDENT ADVISORS

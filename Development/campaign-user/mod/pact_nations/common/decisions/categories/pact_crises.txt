@@ -1,0 +1,5 @@
+pact_crisis_category = {
+ icon = generic_political_actions
+ priority = 80
+ visible = { OR = { tag = QAD tag = QDN tag = QIM tag = QNR tag = QZK tag = QOT tag = QMD tag = QDV } }
+}

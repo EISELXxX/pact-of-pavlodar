@@ -1,0 +1,21 @@
+state = {
+    id = 205
+    name = "PACT_STATE_205"
+    manpower = 2271600
+    state_category = city
+    provinces = { 1849 1853 1887 1862 1975 1983 2033 2097 2106 1984 2004 2065 }
+    resources = { oil = 2 rubber = 2 steel = 4 }
+    history = {
+        victory_points = { 1983 12 }
+        owner = QDN
+        add_core_of = QDN
+        buildings = {
+            industrial_complex = 4
+            arms_factory = 1
+            dockyard = 2
+            air_base = 1
+            infrastructure = 5
+            1862 = { naval_base = 1 }
+        }
+    }
+}

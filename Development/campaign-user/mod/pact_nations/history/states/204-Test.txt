@@ -1,0 +1,22 @@
+state = {
+    id = 204
+    name = "PACT_STATE_204"
+    manpower = 912400
+    state_category = town
+    provinces = { 1842 1844 1866 1863 1943 1957 1854 1872 1953 2036 2050 2067 }
+    resources = { oil = 4 coal = 3 }
+    history = {
+        victory_points = { 1844 5 }
+        owner = QAD
+        add_core_of = QAD
+        
+        buildings = {
+            arms_factory = 1
+            industrial_complex = 2
+            dockyard = 2
+            infrastructure = 2
+            
+            1844 = { naval_base = 1 }
+        }
+    }
+}

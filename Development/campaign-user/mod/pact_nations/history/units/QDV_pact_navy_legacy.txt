@@ -1,0 +1,24 @@
+units = {
+ fleet = {
+  name = "Восточный имперский флот"
+  naval_base = 4831
+  task_force = {
+   name = "Дозорная эскадра «Тэхан»"
+   location = 4831
+   ship = { name = "Тэхан" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDV } } }
+   ship = { name = "Ханган" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDV } } }
+   ship = { name = "Чхонволь" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDV } } }
+   ship = { name = "Две Печати" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDV } } }
+  }
+ }
+ fleet = {
+  name = "Восточный имперский флот · подводные силы"
+  naval_base = 4059
+  task_force = {
+   name = "Подводный дивизион «Тинкер»"
+   location = 4059
+   ship = { name = "Тинкер" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QDV } } }
+   ship = { name = "Восточный Зонд" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QDV } } }
+  }
+ }
+}

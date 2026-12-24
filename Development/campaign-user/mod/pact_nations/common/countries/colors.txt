@@ -1,0 +1,15 @@
+QDV = { color = rgb { 84 117 103 } color_ui = rgb { 104 137 123 } }
+QDN = { color = rgb { 88 144 151 } color_ui = rgb { 108 164 171 } }
+QIM = { color = rgb { 102 109 158 } color_ui = rgb { 122 129 178 } }
+QAD = { color = rgb { 133 77 76 } color_ui = rgb { 153 97 96 } }
+QMD = { color = rgb { 83 110 132 } color_ui = rgb { 103 130 152 } }
+QAR = { color = rgb { 160 126 79 } color_ui = rgb { 180 146 99 } }
+QNR = { color = rgb { 137 148 102 } color_ui = rgb { 157 168 122 } }
+QAB = { color = rgb { 156 76 90 } color_ui = rgb { 176 96 110 } }
+QOT = { color = rgb { 104 85 126 } color_ui = rgb { 124 105 146 } }
+QZK = { color = rgb { 84 107 96 } color_ui = rgb { 104 127 116 } }
+QRS = { color = rgb { 122 140 169 } color_ui = rgb { 142 160 189 } }
+QMK = { color = rgb { 158 109 78 } color_ui = rgb { 178 129 98 } }
+QTS = { color = rgb { 141 133 90 } color_ui = rgb { 161 153 110 } }
+QNS = { color = rgb { 101 126 155 } color_ui = rgb { 121 146 175 } }
+QLP = { color = rgb { 130 116 104 } color_ui = rgb { 150 136 124 } }

@@ -1,0 +1,19 @@
+state = {
+    id = 490
+    name = "PACT_STATE_490"
+    manpower = 206100
+    state_category = town
+    provinces = { 4802 }
+    resources = { oil = 2 rubber = 2 }
+    history = {
+        victory_points = { 4802 3 }
+        owner = QAR
+        add_core_of = QAR
+        
+        buildings = {
+            infrastructure = 2
+            
+            4802 = { naval_base = 1 }
+        }
+    }
+}

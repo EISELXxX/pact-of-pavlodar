@@ -1,0 +1,15 @@
+opinion_modifiers = {
+ pact_start_adam_maxim_treaty = { value = 45 }
+ pact_start_naval_rivalry = { value = -55 }
+ pact_start_three_houses_dispute = { value = -30 }
+ pact_start_order_break = { value = -65 }
+ pact_start_strained_border = { value = -28 }
+ pact_start_old_grievances = { value = -42 }
+ pact_start_refused_the_order = { value = -50 }
+ pact_start_order_candidates = { value = 25 }
+ pact_start_contested_legacy = { value = -24 }
+ pact_start_taiga_order_conflict = { value = -62 }
+ pact_start_former_partners = { value = 12 }
+ pact_start_umbrella_pact = { value = 55 }
+ pact_start_umbrella_caution = { value = -12 }
+}

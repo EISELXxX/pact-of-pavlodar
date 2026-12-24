@@ -1,0 +1,19 @@
+state = {
+    id = 41
+    name = "PACT_STATE_41"
+    manpower = 319900
+    state_category = town
+    provinces = { 286 288 298 302 290 322 336 321 292 299 345 310 }
+    resources = { coal = 2 oil = 2 }
+    history = {
+        victory_points = { 286 3 }
+        owner = QLP
+        add_core_of = QLP
+        
+        buildings = {
+            infrastructure = 3
+            
+            302 = { naval_base = 1 }
+        }
+    }
+}

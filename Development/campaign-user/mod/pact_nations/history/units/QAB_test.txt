@@ -1,0 +1,99 @@
+division_template = {
+ name = "Группа быстрого реагирования «Красный Зонт»"
+ division_names_group = QAB_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } }
+}
+
+division_template = {
+ name = "Карантинный гарнизон Белого Дока"
+ division_names_group = QAB_PACT_START_2
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Рифовый десантный батальон"
+ division_names_group = QAB_PACT_START_3
+ regiments = {
+  marine = { x = 0 y = 0 }
+  marine = { x = 0 y = 1 }
+  marine = { x = 0 y = 2 }
+  marine = { x = 1 y = 0 }
+ }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2063
+  division_template = "Группа быстрого реагирования «Красный Зонт»"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 3216
+  division_template = "Группа быстрого реагирования «Красный Зонт»"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 3274
+  division_template = "Карантинный гарнизон Белого Дока"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2257
+  division_template = "Карантинный гарнизон Белого Дока"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 1837
+  division_template = "Карантинный гарнизон Белого Дока"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 2159
+  division_template = "Карантинный гарнизон Белого Дока"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2250
+  division_template = "Рифовый десантный батальон"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 3388
+  division_template = "Рифовый десантный батальон"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QAB } requested_factories = 2 progress = 0.20 efficiency = 40 }
+}

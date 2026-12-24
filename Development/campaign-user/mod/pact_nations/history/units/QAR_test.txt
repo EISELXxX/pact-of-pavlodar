@@ -1,0 +1,170 @@
+division_template = {
+ name = "Дивизия шахских кадетов"
+ division_names_group = QAR_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Каратауская горная бригада"
+ division_names_group = QAR_PACT_START_2
+ regiments = {
+  mountaineers = { x = 0 y = 0 }
+  mountaineers = { x = 0 y = 1 }
+  mountaineers = { x = 0 y = 2 }
+  mountaineers = { x = 1 y = 0 }
+  mountaineers = { x = 1 y = 1 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Конный полк караванной стражи"
+ division_names_group = QAR_PACT_START_3
+ regiments = {
+  cavalry = { x = 0 y = 0 }
+  cavalry = { x = 0 y = 1 }
+  cavalry = { x = 0 y = 2 }
+  cavalry = { x = 1 y = 0 }
+ }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 4798
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4485
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 3520
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 3874
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 3338
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 4159
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 4802
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 3266
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 3849
+  division_template = "Дивизия шахских кадетов"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 3965
+  division_template = "Каратауская горная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4228
+  division_template = "Каратауская горная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 4437
+  division_template = "Каратауская горная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 4712
+  division_template = "Каратауская горная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 4690
+  division_template = "Конный полк караванной стражи"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 4818
+  division_template = "Конный полк караванной стражи"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 4833
+  division_template = "Конный полк караванной стражи"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 3526
+  division_template = "Конный полк караванной стражи"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 3683
+  division_template = "Конный полк караванной стражи"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QAR } requested_factories = 2 progress = 0.20 efficiency = 40 }
+}

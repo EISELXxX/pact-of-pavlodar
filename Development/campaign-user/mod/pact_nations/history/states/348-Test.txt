@@ -1,0 +1,20 @@
+state = {
+    id = 348
+    name = "PACT_STATE_348"
+    manpower = 404800
+    state_category = rural
+    provinces = { 3266 3267 3279 3310 3302 3291 3339 3318 3416 3358 3401 3415 }
+    resources = { chromium = 3 tungsten = 3 }
+    history = {
+        victory_points = { 3358 1 }
+        victory_points = { 3266 2 }
+        owner = QAR
+        add_core_of = QAR
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

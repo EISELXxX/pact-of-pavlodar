@@ -1,0 +1,6 @@
+characters = {
+ QOT_pact_dark_maxim = {
+  name = QOT_pact_dark_maxim
+  portraits = { civilian = { large = "GFX_PACT_portrait_QMK" } }
+ }
+}

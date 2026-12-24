@@ -1,0 +1,1 @@
+pact_vi_studio = { visible = { OR = { tag = QDV tag = QAD } } }

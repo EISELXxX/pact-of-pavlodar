@@ -1,0 +1,21 @@
+state = {
+    id = 304
+    name = "PACT_STATE_304"
+    manpower = 720400
+    state_category = town
+    provinces = { 2830 2845 2907 2929 2916 3015 3029 2951 3036 2973 3070 3106 }
+    resources = { aluminium = 5 rubber = 4 }
+    history = {
+        victory_points = { 3036 1 }
+        victory_points = { 2830 1 }
+        victory_points = { 3015 4 }
+        owner = QAD
+        add_core_of = QAD
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

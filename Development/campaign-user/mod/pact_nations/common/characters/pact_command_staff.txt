@@ -1,0 +1,851 @@
+characters = {
+ pact_staff_qdv_45 = {
+  name = pact_staff_qdv_45
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_45" small = "GFX_pact_staff_qdv_45_small" }
+    civilian = { large = "GFX_pact_staff_qdv_45" small = "GFX_pact_staff_qdv_45_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 8
+    logistics_skill = 6
+    traits = { thorough_planner skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_19 = {
+  name = pact_staff_qdv_19
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_19" small = "GFX_pact_staff_qdv_19_small" }
+    civilian = { large = "GFX_pact_staff_qdv_19" small = "GFX_pact_staff_qdv_19_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 8
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 6
+    traits = { offensive_doctrine organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_11 = {
+  name = pact_staff_qdv_11
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_11" small = "GFX_pact_staff_qdv_11_small" }
+    civilian = { large = "GFX_pact_staff_qdv_11" small = "GFX_pact_staff_qdv_11_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 6
+    planning_skill = 3
+    logistics_skill = 4
+    traits = { infantry_leader fortress_buster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_20 = {
+  name = pact_staff_qdv_20
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_20" small = "GFX_pact_staff_qdv_20_small" }
+    civilian = { large = "GFX_pact_staff_qdv_20" small = "GFX_pact_staff_qdv_20_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 8
+    defense_skill = 3
+    planning_skill = 5
+    logistics_skill = 4
+    traits = { panzer_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_43 = {
+  name = pact_staff_qdv_43
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_43" small = "GFX_pact_staff_qdv_43_small" }
+    civilian = { large = "GFX_pact_staff_qdv_43" small = "GFX_pact_staff_qdv_43_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 4
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 7
+    traits = { organizer skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_03 = {
+  name = pact_staff_qdv_03
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_03" small = "GFX_pact_staff_qdv_03_small" }
+    civilian = { large = "GFX_pact_staff_qdv_03" small = "GFX_pact_staff_qdv_03_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 4
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 7
+    traits = { organizer skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_24 = {
+  name = pact_staff_qdv_24
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_24" small = "GFX_pact_staff_qdv_24_small" }
+    civilian = { large = "GFX_pact_staff_qdv_24" small = "GFX_pact_staff_qdv_24_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 5
+    defense_skill = 7
+    planning_skill = 3
+    logistics_skill = 5
+    traits = { hill_fighter commando }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_08 = {
+  name = pact_staff_qdv_08
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_08" small = "GFX_pact_staff_qdv_08_small" }
+    civilian = { large = "GFX_pact_staff_qdv_08" small = "GFX_pact_staff_qdv_08_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { infantry_leader urban_assault_specialist }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_48 = {
+  name = pact_staff_qdv_48
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_48" small = "GFX_pact_staff_qdv_48_small" }
+    civilian = { large = "GFX_pact_staff_qdv_48" small = "GFX_pact_staff_qdv_48_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 6
+    planning_skill = 3
+    logistics_skill = 4
+    traits = { infantry_leader fortress_buster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdv_09 = {
+  name = pact_staff_qdv_09
+  portraits = {
+    army = { large = "GFX_pact_staff_qdv_09" small = "GFX_pact_staff_qdv_09_small" }
+    civilian = { large = "GFX_pact_staff_qdv_09" small = "GFX_pact_staff_qdv_09_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { ranger infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_51 = {
+  name = pact_staff_qad_51
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_51" small = "GFX_pact_staff_qad_51_small" }
+    civilian = { large = "GFX_pact_staff_qad_51" small = "GFX_pact_staff_qad_51_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 8
+    logistics_skill = 6
+    traits = { thorough_planner skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_46 = {
+  name = pact_staff_qad_46
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_46" small = "GFX_pact_staff_qad_46_small" }
+    civilian = { large = "GFX_pact_staff_qad_46" small = "GFX_pact_staff_qad_46_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 8
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 6
+    traits = { offensive_doctrine organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_40 = {
+  name = pact_staff_qad_40
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_40" small = "GFX_pact_staff_qad_40_small" }
+    civilian = { large = "GFX_pact_staff_qad_40" small = "GFX_pact_staff_qad_40_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_30 = {
+  name = pact_staff_qad_30
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_30" small = "GFX_pact_staff_qad_30_small" }
+    civilian = { large = "GFX_pact_staff_qad_30" small = "GFX_pact_staff_qad_30_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { infantry_leader urban_assault_specialist }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_14 = {
+  name = pact_staff_qad_14
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_14" small = "GFX_pact_staff_qad_14_small" }
+    civilian = { large = "GFX_pact_staff_qad_14" small = "GFX_pact_staff_qad_14_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 7
+    logistics_skill = 4
+    traits = { brilliant_strategist panzer_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_02 = {
+  name = pact_staff_qad_02
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_02" small = "GFX_pact_staff_qad_02_small" }
+    civilian = { large = "GFX_pact_staff_qad_02" small = "GFX_pact_staff_qad_02_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 8
+    defense_skill = 3
+    planning_skill = 5
+    logistics_skill = 4
+    traits = { panzer_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_42 = {
+  name = pact_staff_qad_42
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_42" small = "GFX_pact_staff_qad_42_small" }
+    civilian = { large = "GFX_pact_staff_qad_42" small = "GFX_pact_staff_qad_42_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 3
+    planning_skill = 6
+    logistics_skill = 4
+    traits = { commando trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_47 = {
+  name = pact_staff_qad_47
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_47" small = "GFX_pact_staff_qad_47_small" }
+    civilian = { large = "GFX_pact_staff_qad_47" small = "GFX_pact_staff_qad_47_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 6
+    defense_skill = 4
+    planning_skill = 7
+    logistics_skill = 3
+    traits = { naval_invader commando }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_32 = {
+  name = pact_staff_qad_32
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_32" small = "GFX_pact_staff_qad_32_small" }
+    civilian = { large = "GFX_pact_staff_qad_32" small = "GFX_pact_staff_qad_32_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 6
+    defense_skill = 7
+    planning_skill = 6
+    logistics_skill = 4
+    traits = { defensive_doctrine naval_invader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_41 = {
+  name = pact_staff_qad_41
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_41" small = "GFX_pact_staff_qad_41_small" }
+    civilian = { large = "GFX_pact_staff_qad_41" small = "GFX_pact_staff_qad_41_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qad_38 = {
+  name = pact_staff_qad_38
+  portraits = {
+    army = { large = "GFX_pact_staff_qad_38" small = "GFX_pact_staff_qad_38_small" }
+    civilian = { large = "GFX_pact_staff_qad_38" small = "GFX_pact_staff_qad_38_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { infantry_leader urban_assault_specialist }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_31 = {
+  name = pact_staff_qdn_31
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_31" small = "GFX_pact_staff_qdn_31_small" }
+    civilian = { large = "GFX_pact_staff_qdn_31" small = "GFX_pact_staff_qdn_31_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 8
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 6
+    traits = { offensive_doctrine organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_05 = {
+  name = pact_staff_qdn_05
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_05" small = "GFX_pact_staff_qdn_05_small" }
+    civilian = { large = "GFX_pact_staff_qdn_05" small = "GFX_pact_staff_qdn_05_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 8
+    logistics_skill = 6
+    traits = { thorough_planner skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_27 = {
+  name = pact_staff_qdn_27
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_27" small = "GFX_pact_staff_qdn_27_small" }
+    civilian = { large = "GFX_pact_staff_qdn_27" small = "GFX_pact_staff_qdn_27_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 3
+    planning_skill = 6
+    logistics_skill = 4
+    traits = { commando trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_16 = {
+  name = pact_staff_qdn_16
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_16" small = "GFX_pact_staff_qdn_16_small" }
+    civilian = { large = "GFX_pact_staff_qdn_16" small = "GFX_pact_staff_qdn_16_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_39 = {
+  name = pact_staff_qdn_39
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_39" small = "GFX_pact_staff_qdn_39_small" }
+    civilian = { large = "GFX_pact_staff_qdn_39" small = "GFX_pact_staff_qdn_39_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 3
+    planning_skill = 6
+    logistics_skill = 4
+    traits = { commando trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_29 = {
+  name = pact_staff_qdn_29
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_29" small = "GFX_pact_staff_qdn_29_small" }
+    civilian = { large = "GFX_pact_staff_qdn_29" small = "GFX_pact_staff_qdn_29_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 5
+    defense_skill = 7
+    planning_skill = 3
+    logistics_skill = 5
+    traits = { hill_fighter commando }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_28 = {
+  name = pact_staff_qdn_28
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_28" small = "GFX_pact_staff_qdn_28_small" }
+    civilian = { large = "GFX_pact_staff_qdn_28_civilian" small = "GFX_pact_staff_qdn_28_civilian_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_04 = {
+  name = pact_staff_qdn_04
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_04" small = "GFX_pact_staff_qdn_04_small" }
+    civilian = { large = "GFX_pact_staff_qdn_04" small = "GFX_pact_staff_qdn_04_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 6
+    defense_skill = 3
+    planning_skill = 4
+    logistics_skill = 7
+    traits = { desert_fox organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_10 = {
+  name = pact_staff_qdn_10
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_10" small = "GFX_pact_staff_qdn_10_small" }
+    civilian = { large = "GFX_pact_staff_qdn_10" small = "GFX_pact_staff_qdn_10_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 8
+    defense_skill = 3
+    planning_skill = 5
+    logistics_skill = 4
+    traits = { panzer_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qdn_01 = {
+  name = pact_staff_qdn_01
+  portraits = {
+    army = { large = "GFX_pact_staff_qdn_01" small = "GFX_pact_staff_qdn_01_small" }
+    civilian = { large = "GFX_pact_staff_qdn_01" small = "GFX_pact_staff_qdn_01_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 6
+    traits = { cavalry_leader trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_07 = {
+  name = pact_staff_qim_07
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_07" small = "GFX_pact_staff_qim_07_small" }
+    civilian = { large = "GFX_pact_staff_qim_07" small = "GFX_pact_staff_qim_07_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 8
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 6
+    traits = { offensive_doctrine organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_18 = {
+  name = pact_staff_qim_18
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_18" small = "GFX_pact_staff_qim_18_small" }
+    civilian = { large = "GFX_pact_staff_qim_18" small = "GFX_pact_staff_qim_18_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 4
+    defense_skill = 8
+    planning_skill = 6
+    logistics_skill = 5
+    traits = { defensive_doctrine infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_25 = {
+  name = pact_staff_qim_25
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_25" small = "GFX_pact_staff_qim_25_small" }
+    civilian = { large = "GFX_pact_staff_qim_25" small = "GFX_pact_staff_qim_25_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { infantry_leader urban_assault_specialist }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_36 = {
+  name = pact_staff_qim_36
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_36" small = "GFX_pact_staff_qim_36_small" }
+    civilian = { large = "GFX_pact_staff_qim_36" small = "GFX_pact_staff_qim_36_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_53 = {
+  name = pact_staff_qim_53
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_53" small = "GFX_pact_staff_qim_53_small" }
+    civilian = { large = "GFX_pact_staff_qim_53" small = "GFX_pact_staff_qim_53_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_50 = {
+  name = pact_staff_qim_50
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_50" small = "GFX_pact_staff_qim_50_small" }
+    civilian = { large = "GFX_pact_staff_qim_50" small = "GFX_pact_staff_qim_50_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 6
+    defense_skill = 4
+    planning_skill = 7
+    logistics_skill = 3
+    traits = { naval_invader commando }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_22 = {
+  name = pact_staff_qim_22
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_22" small = "GFX_pact_staff_qim_22_small" }
+    civilian = { large = "GFX_pact_staff_qim_22" small = "GFX_pact_staff_qim_22_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 4
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 7
+    traits = { organizer skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_21 = {
+  name = pact_staff_qim_21
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_21" small = "GFX_pact_staff_qim_21_small" }
+    civilian = { large = "GFX_pact_staff_qim_21" small = "GFX_pact_staff_qim_21_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { infantry_leader urban_assault_specialist }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qim_49 = {
+  name = pact_staff_qim_49
+  portraits = {
+    army = { large = "GFX_pact_staff_qim_49" small = "GFX_pact_staff_qim_49_small" }
+    civilian = { large = "GFX_pact_staff_qim_49" small = "GFX_pact_staff_qim_49_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 6
+    traits = { cavalry_leader trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_33 = {
+  name = pact_staff_qmd_33
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_33" small = "GFX_pact_staff_qmd_33_small" }
+    civilian = { large = "GFX_pact_staff_qmd_33" small = "GFX_pact_staff_qmd_33_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 4
+    defense_skill = 5
+    planning_skill = 6
+    logistics_skill = 8
+    traits = { logistics_wizard organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_37 = {
+  name = pact_staff_qmd_37
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_37" small = "GFX_pact_staff_qmd_37_small" }
+    civilian = { large = "GFX_pact_staff_qmd_37" small = "GFX_pact_staff_qmd_37_small" }
+  }
+  field_marshal = {
+    skill = 7
+    attack_skill = 4
+    defense_skill = 8
+    planning_skill = 6
+    logistics_skill = 5
+    traits = { defensive_doctrine infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_44 = {
+  name = pact_staff_qmd_44
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_44" small = "GFX_pact_staff_qmd_44_small" }
+    civilian = { large = "GFX_pact_staff_qmd_44" small = "GFX_pact_staff_qmd_44_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 7
+    logistics_skill = 4
+    traits = { brilliant_strategist panzer_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_35 = {
+  name = pact_staff_qmd_35
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_35" small = "GFX_pact_staff_qmd_35_small" }
+    civilian = { large = "GFX_pact_staff_qmd_35" small = "GFX_pact_staff_qmd_35_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 6
+    planning_skill = 3
+    logistics_skill = 4
+    traits = { infantry_leader fortress_buster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_06 = {
+  name = pact_staff_qmd_06
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_06" small = "GFX_pact_staff_qmd_06_small" }
+    civilian = { large = "GFX_pact_staff_qmd_06" small = "GFX_pact_staff_qmd_06_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 5
+    defense_skill = 4
+    planning_skill = 7
+    logistics_skill = 4
+    traits = { brilliant_strategist panzer_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_12 = {
+  name = pact_staff_qmd_12
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_12" small = "GFX_pact_staff_qmd_12_small" }
+    civilian = { large = "GFX_pact_staff_qmd_12" small = "GFX_pact_staff_qmd_12_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 6
+    traits = { winter_specialist organizer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_23 = {
+  name = pact_staff_qmd_23
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_23" small = "GFX_pact_staff_qmd_23_small" }
+    civilian = { large = "GFX_pact_staff_qmd_23" small = "GFX_pact_staff_qmd_23_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 7
+    defense_skill = 6
+    planning_skill = 3
+    logistics_skill = 4
+    traits = { infantry_leader fortress_buster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_15 = {
+  name = pact_staff_qmd_15
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_15" small = "GFX_pact_staff_qmd_15_small" }
+    civilian = { large = "GFX_pact_staff_qmd_15" small = "GFX_pact_staff_qmd_15_small" }
+  }
+  corps_commander = {
+    skill = 6
+    attack_skill = 4
+    defense_skill = 4
+    planning_skill = 5
+    logistics_skill = 7
+    traits = { organizer skilled_staffer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_26 = {
+  name = pact_staff_qmd_26
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_26" small = "GFX_pact_staff_qmd_26_small" }
+    civilian = { large = "GFX_pact_staff_qmd_26" small = "GFX_pact_staff_qmd_26_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 6
+    defense_skill = 5
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { ranger infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmd_13 = {
+  name = pact_staff_qmd_13
+  portraits = {
+    army = { large = "GFX_pact_staff_qmd_13" small = "GFX_pact_staff_qmd_13_small" }
+    civilian = { large = "GFX_pact_staff_qmd_13" small = "GFX_pact_staff_qmd_13_small" }
+  }
+  corps_commander = {
+    skill = 5
+    attack_skill = 3
+    defense_skill = 7
+    planning_skill = 4
+    logistics_skill = 3
+    traits = { infantry_leader organizer }
+    legacy_id = -1
+  }
+ }
+}

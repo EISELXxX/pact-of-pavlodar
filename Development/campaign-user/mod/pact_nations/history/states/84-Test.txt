@@ -1,0 +1,20 @@
+state = {
+    id = 84
+    name = "PACT_STATE_84"
+    manpower = 399800
+    state_category = rural
+    provinces = { 629 635 698 714 786 816 726 827 920 812 907 931 }
+    resources = { aluminium = 4 coal = 3 }
+    history = {
+        victory_points = { 931 1 }
+        victory_points = { 635 3 }
+        owner = QOT
+        add_core_of = QOT
+        
+        buildings = {
+            infrastructure = 2
+            
+            635 = { naval_base = 1 }
+        }
+    }
+}

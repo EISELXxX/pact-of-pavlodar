@@ -1,0 +1,19 @@
+state = {
+    id = 242
+    name = "PACT_STATE_242"
+    manpower = 130800
+    state_category = town
+    provinces = { 2208 2257 2337 2326 }
+    resources = { coal = 4 oil = 4 }
+    history = {
+        victory_points = { 2257 3 }
+        owner = QAB
+        add_core_of = QAB
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

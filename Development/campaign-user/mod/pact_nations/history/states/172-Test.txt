@@ -1,0 +1,19 @@
+state = {
+    id = 172
+    name = "PACT_STATE_172"
+    manpower = 201800
+    state_category = rural
+    provinces = { 1536 1616 1617 1708 1612 1688 1727 1804 1731 1793 1831 1676 }
+    resources = { coal = 3 steel = 3 }
+    history = {
+        victory_points = { 1688 1 }
+        owner = QLP
+        add_core_of = QLP
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

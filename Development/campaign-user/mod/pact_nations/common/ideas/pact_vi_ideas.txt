@@ -1,0 +1,26 @@
+ideas = { country = {
+ pact_vi_repair_debt = { removal_cost = -1 modifier = { repair_speed_factor = -0.25 } }
+ pact_vi_north_workshop = { removal_cost = -1 modifier = { repair_speed_factor = 0.15 } }
+ pact_vi_dock_repair = { removal_cost = -1 modifier = { repair_speed_factor = 0.2 } }
+ pact_vi_help_repair = { removal_cost = -1 modifier = { repair_speed_factor = 0.15 } }
+ pact_vi_two_yards = { removal_cost = -1 modifier = { civilian_factory_use = 2 } }
+ pact_vi_one_yard = { removal_cost = -1 modifier = { civilian_factory_use = 1 } }
+ pact_vi_paid_order = { removal_cost = -1 modifier = { civilian_factory_use = -1 } }
+ pact_vi_observers = { removal_cost = -1 modifier = { spotting_chance = 0.1 } }
+ pact_vi_charter = { removal_cost = -1 modifier = { spotting_chance = 0.15 } }
+ pact_vi_admiral = { removal_cost = -1 modifier = { industrial_capacity_dockyard = 0.15 } }
+ pact_vi_volunteer = { removal_cost = -1 modifier = { industrial_capacity_dockyard = -0.15 } }
+ pact_vi_escort = { removal_cost = -1 modifier = { naval_detection = 0.2 } }
+ pact_vi_closed_staff = { removal_cost = -1 modifier = { invasion_preparation = -0.2 } }
+ pact_vi_delivery = { removal_cost = -1 modifier = { invasion_preparation = -0.2 } }
+ pact_vi_tin_work = { removal_cost = -1 modifier = { repair_speed_factor = -0.2 } }
+ pact_vi_sole_research = { removal_cost = -1 modifier = { research_speed_factor = 0.05 } }
+ pact_vi_port_disruption = { removal_cost = -1 modifier = { civilian_factory_use = 2 } }
+ pact_vi_militia = { removal_cost = -1 modifier = { army_org_factor = 0.07 } }
+ pact_vi_republic_m = { removal_cost = -1 modifier = { production_speed_bunker_factor = 0.15 } }
+ pact_vi_order_defence = { removal_cost = -1 modifier = { army_org_factor = 0.12 army_core_defence_factor = 0.1 } }
+ pact_vi_pass_defence = { removal_cost = -1 modifier = { army_core_defence_factor = 0.12 } }
+ pact_vi_tank_push = { removal_cost = -1 modifier = { breakthrough_factor = 0.1 } }
+ pact_vi_strike = { removal_cost = -1 modifier = { industrial_capacity_factory = -0.15 } }
+ pact_vi_shop_councils = { removal_cost = -1 modifier = { production_factory_max_efficiency_factor = 0.05 } }
+} }

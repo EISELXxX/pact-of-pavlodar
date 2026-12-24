@@ -1,0 +1,12 @@
+units = {
+ fleet = {
+  name = "Флотилия «Лидер Плюс»"
+  naval_base = 476
+  task_force = {
+   name = "Дозорная эскадра «Лицей»"
+   location = 476
+   ship = { name = "Лицей" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QLP version_name = "Тип «Лицей»" } } }
+   ship = { name = "Олимпиада" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QLP version_name = "Тип «Лицей»" } } }
+  }
+ }
+}

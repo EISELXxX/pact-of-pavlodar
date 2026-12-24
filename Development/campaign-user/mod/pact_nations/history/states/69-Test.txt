@@ -1,0 +1,22 @@
+state = {
+    id = 69
+    name = "PACT_STATE_69"
+    manpower = 534900
+    state_category = town
+    provinces = { 516 549 574 576 628 567 678 676 686 533 570 633 }
+    resources = { oil = 5 steel = 4 }
+    history = {
+        victory_points = { 633 1 }
+        victory_points = { 516 5 }
+        victory_points = { 678 2 }
+        owner = QTS
+        add_core_of = QTS
+        
+        buildings = {
+            industrial_complex = 1
+            infrastructure = 3
+            
+            516 = { naval_base = 1 }
+        }
+    }
+}

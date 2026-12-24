@@ -1,0 +1,92 @@
+strategic_region = {
+    id = 66
+    name = "PACT_STRATEGICREGION_66"
+    provinces = { 758 759 771 815 781 839 853 871 922 948 917 947 1040 1079 1154 1090 1196 1249 1170 1258 1277 1359 1159 1276 849 854 874 856 977 1016 951 1071 1115 999 1118 1169 1235 1296 1335 1373 1417 1457 1456 1475 1529 1585 1539 1613 1380 1381 1407 1490 1499 1487 1597 1577 1455 1587 1650 1680 }
+    
+    weather = {
+        period = {
+      between = { 0.0 30.0 }
+      temperature = { -21.0 -9.0 }
+      no_phenomenon = 0.830
+      snow = 0.136
+      blizzard = 0.034
+    }
+        period = {
+      between = { 0.1 27.1 }
+      temperature = { -20.0 -8.0 }
+      no_phenomenon = 0.814
+      snow = 0.149
+      blizzard = 0.037
+    }
+        period = {
+      between = { 0.2 30.2 }
+      temperature = { -16.0 -4.0 }
+      no_phenomenon = 0.781
+      snow = 0.175
+      blizzard = 0.044
+    }
+        period = {
+      between = { 0.3 29.3 }
+      temperature = { -10.0 2.0 }
+      no_phenomenon = 0.765
+      snow = 0.202
+      blizzard = 0.033
+    }
+        period = {
+      between = { 0.4 30.4 }
+      temperature = { -5.0 7.0 }
+      no_phenomenon = 0.781
+      rain_light = 0.188
+      rain_heavy = 0.031
+    }
+        period = {
+      between = { 0.5 29.5 }
+      temperature = { 0.0 12.0 }
+      no_phenomenon = 0.814
+      rain_light = 0.160
+      rain_heavy = 0.026
+    }
+        period = {
+      between = { 0.6 30.6 }
+      temperature = { 1.0 13.0 }
+      no_phenomenon = 0.830
+      rain_light = 0.146
+      rain_heavy = 0.024
+    }
+        period = {
+      between = { 0.7 30.7 }
+      temperature = { 0.0 12.0 }
+      no_phenomenon = 0.814
+      rain_light = 0.160
+      rain_heavy = 0.026
+    }
+        period = {
+      between = { 0.8 29.8 }
+      temperature = { -4.0 8.0 }
+      no_phenomenon = 0.781
+      rain_light = 0.188
+      rain_heavy = 0.031
+    }
+        period = {
+      between = { 0.9 30.9 }
+      temperature = { -10.0 2.0 }
+      no_phenomenon = 0.765
+      snow = 0.202
+      blizzard = 0.033
+    }
+        period = {
+      between = { 0.10 29.10 }
+      temperature = { -16.0 -4.0 }
+      no_phenomenon = 0.781
+      snow = 0.175
+      blizzard = 0.044
+    }
+        period = {
+      between = { 0.11 30.11 }
+      temperature = { -20.0 -8.0 }
+      no_phenomenon = 0.814
+      snow = 0.149
+      blizzard = 0.037
+    }
+    }
+}

@@ -1,0 +1,1179 @@
+focus_tree = {
+ id = pact_tree_qim
+ country = { factor = 0 modifier = { add = 100 original_tag = QIM } }
+ initial_show_position = { focus = pact_x_I01 }
+ continuous_focus_position = { x = 50 y = 2210 }
+ shortcut = { name = pact_x_jump_home target = pact_x_I01 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_narrative target = pact_x_I01 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_projects target = pact_x_I4_1 trigger = { always = yes } }
+ shortcut = { name = pact_x_jump_alliance target = pact_x_G01 trigger = { always = yes } }
+ shared_focus = pact_x_G01
+
+focus = {
+ id = pact_x_I01
+ icon = GFX_pact_x_crown
+ x = 2
+ y = 0
+ cost = 4.00000
+ ai_will_do = { factor = 4 }
+ completion_reward = { set_country_flag = pact_x_senate remove_ideas = pact_regime_qim remove_ideas = pact_x_chair_r remove_ideas = pact_x_chair_i add_timed_idea = { idea = pact_x_chair_y days = 22 } set_variable = { pact_x_chair = 0 } country_event = { id = pact_x.21 days = 21 } if = { limit = { NOT = { has_global_flag = pact_x_story_i2 } } set_global_flag = pact_x_story_i2 if = { limit = { QIM = { exists = yes } } QIM = { country_event = { id = pact_x.356 days = 7 } } } else = { QIM = { country_event = { id = pact_x.356 days = 7 } } } } if = { limit = { NOT = { has_country_flag = pact_x_played_e02 } } set_country_flag = pact_x_played_e02 country_event = { id = pact_x.102 } } }
+}
+
+focus = {
+ id = pact_x_I02
+ icon = GFX_pact_x_hall
+ x = 2
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 120 } set_country_flag = pact_x_rotation_decree }
+}
+
+focus = {
+ id = pact_x_I03
+ icon = GFX_pact_x_sword
+ x = 2
+ y = 2
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I02 }
+ mutually_exclusive = { focus = pact_x_I04 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 } }
+}
+
+focus = {
+ id = pact_x_I04
+ icon = GFX_pact_x_clock
+ x = 4
+ y = 2
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I02 }
+ mutually_exclusive = { focus = pact_x_I03 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_stability = 0.04 add_timed_idea = { idea = pact_x_senate days = 90 } }
+}
+
+focus = {
+ id = pact_x_I05
+ icon = GFX_pact_x_flag
+ x = 2
+ y = 3
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I03 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 }  if = { limit = { NOT = { has_country_flag = pact_x_played_e03 } } set_country_flag = pact_x_played_e03 country_event = { id = pact_x.103 } } }
+}
+
+focus = {
+ id = pact_x_I06
+ icon = GFX_pact_x_pc
+ x = 2
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I04 focus = pact_x_I05 }
+ prerequisite = { focus = pact_x_I10 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 } add_stability = 0.035 }
+}
+
+focus = {
+ id = pact_x_I07
+ icon = GFX_pact_x_star
+ x = 2
+ y = 5
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I06 }
+ mutually_exclusive = { focus = pact_x_I08 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_x_three_towers_autonomous 457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } add_stability = 0.08 }
+}
+
+focus = {
+ id = pact_x_I08
+ icon = GFX_pact_x_sword
+ x = 4
+ y = 5
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I06 }
+ mutually_exclusive = { focus = pact_x_I07 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 90 } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } }  if = { limit = { NOT = { has_country_flag = pact_x_played_e04 } } set_country_flag = pact_x_played_e04 country_event = { id = pact_x.104 } } }
+}
+
+focus = {
+ id = pact_x_I09
+ icon = GFX_pact_x_chip
+ x = 11
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ available = { OR = { AND = { has_country_flag = pact_x_cheap_gpu has_political_power > 19 } has_political_power > 39 } }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { if = { limit = { has_country_flag = pact_x_cheap_gpu } add_political_power = -20 } else = { add_political_power = -40 } set_country_flag = pact_x_gpu add_timed_idea = { idea = pact_x_tooling days = 120 } if = { limit = { NOT = { has_global_flag = pact_x_story_i1 } } set_global_flag = pact_x_story_i1 if = { limit = { QIM = { exists = yes } } QIM = { country_event = { id = pact_x.348 days = 5 } } } else = { QIM = { country_event = { id = pact_x.348 days = 5 } } } } }
+}
+
+focus = {
+ id = pact_x_I10
+ icon = GFX_pact_x_pc
+ x = 11
+ y = 3
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I18 }
+ prerequisite = { focus = pact_x_I19 }
+ available = { has_country_flag = pact_x_gpu has_country_flag = pact_x_processor has_country_flag = pact_x_headset }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_x_finished_pc capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_ideas = pact_x_home_workstations }
+}
+
+focus = {
+ id = pact_x_I11
+ icon = GFX_pact_x_saw
+ x = 13
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_supply days = 90 } }
+}
+
+focus = {
+ id = pact_x_I12
+ icon = GFX_pact_x_book
+ x = 19
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ mutually_exclusive = { focus = pact_x_I13 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } set_country_flag = pact_x_college }
+}
+
+focus = {
+ id = pact_x_I13
+ icon = GFX_pact_x_hall
+ x = 21
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ mutually_exclusive = { focus = pact_x_I12 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_x_school add_timed_idea = { idea = pact_x_reserve days = 120 } }
+}
+
+focus = {
+ id = pact_x_I14
+ icon = GFX_pact_x_flask
+ x = 21
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I12 focus = pact_x_I13 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_variable = { pact_x_imranium = 1 } set_country_flag = pact_x_imranium country_event = { id = pact_x.24 days = 14 } add_timed_idea = { idea = pact_x_labs days = 90 } }
+}
+
+focus = {
+ id = pact_x_I15
+ icon = GFX_pact_x_pillow
+ x = 19
+ y = 3
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I14 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_timed_idea = { idea = pact_x_industry days = 120 } }
+}
+
+focus = {
+ id = pact_x_I16
+ icon = GFX_pact_x_atom
+ x = 21
+ y = 3
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I14 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_x_warning add_timed_idea = { idea = pact_x_defence days = 120 } }
+}
+
+focus = {
+ id = pact_x_I17
+ icon = GFX_pact_x_shell
+ x = 21
+ y = 4
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I15 }
+ prerequisite = { focus = pact_x_I16 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_x_pillow_ready add_timed_idea = { idea = pact_x_supply days = 120 } add_equipment_to_stockpile = { type = infantry_equipment amount = 220 producer = ROOT } }
+}
+
+focus = {
+ id = pact_x_I18
+ icon = GFX_pact_x_chip
+ x = 9
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I09 }
+ available = { has_political_power > 34 }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_political_power = -35 set_country_flag = pact_x_processor add_tech_bonus = { bonus = 0.5 uses = 1 category = electronics } }
+}
+
+focus = {
+ id = pact_x_I19
+ icon = GFX_pact_x_radio
+ x = 11
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I09 }
+ available = { has_political_power > 24 }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_political_power = -25 set_country_flag = pact_x_headset add_timed_idea = { idea = pact_x_screens days = 120 } add_command_power = 10 }
+}
+
+focus = {
+ id = pact_x_I20
+ icon = GFX_pact_x_key
+ x = 0
+ y = 6
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I07 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_timed_idea = { idea = pact_x_lease days = 70 } set_country_flag = pact_x_yegor_builder }
+}
+
+focus = {
+ id = pact_x_I21
+ icon = GFX_pact_x_book
+ x = 2
+ y = 6
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I07 focus = pact_x_I08 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_stability = 0.05 add_timed_idea = { idea = pact_x_senate days = 90 } add_stability = 0.035 if = { limit = { NOT = { has_global_flag = pact_x_story_i9 } } set_global_flag = pact_x_story_i9 if = { limit = { QIM = { exists = yes } } QIM = { country_event = { id = pact_x.524 days = 7 } } } else = { QIM = { country_event = { id = pact_x.524 days = 7 } } } } }
+}
+
+focus = {
+ id = pact_x_I22
+ icon = GFX_pact_x_shield
+ x = 4
+ y = 6
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I08 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_political_power = 35 add_timed_idea = { idea = pact_x_relief days = 90 } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I23
+ icon = GFX_pact_x_crown
+ x = 2
+ y = 7
+ cost = 9.00000
+ prerequisite = { focus = pact_x_I20 focus = pact_x_I22 }
+ prerequisite = { focus = pact_x_I21 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_research_slot = 1 add_ideas = pact_x_dual_assembly  if = { limit = { NOT = { has_country_flag = pact_x_played_e16 } } set_country_flag = pact_x_played_e16 country_event = { id = pact_x.116 } } }
+}
+
+focus = {
+ id = pact_x_I24
+ icon = GFX_pact_x_pillow
+ x = 19
+ y = 5
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I17 }
+ mutually_exclusive = { focus = pact_x_I25 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I25
+ icon = GFX_pact_x_shell
+ x = 21
+ y = 5
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I17 }
+ mutually_exclusive = { focus = pact_x_I24 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_assault days = 60 } add_equipment_to_stockpile = { type = artillery_equipment amount = 32 producer = ROOT } }
+}
+
+focus = {
+ id = pact_x_I26
+ icon = GFX_pact_x_gear
+ x = 21
+ y = 6
+ cost = 8.00000
+ prerequisite = { focus = pact_x_I24 focus = pact_x_I25 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } if = { limit = { has_completed_focus = pact_x_I24 } add_timed_idea = { idea = pact_x_supply days = 180 } } else = { add_timed_idea = { idea = pact_x_industry days = 180 } } }
+}
+
+focus = {
+ id = pact_x_I27
+ icon = GFX_pact_x_map
+ x = 13
+ y = 2
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I11 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 425 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I28
+ icon = GFX_pact_x_gear
+ x = 13
+ y = 3
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I27 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 } }
+}
+
+focus = {
+ id = pact_x_I29
+ icon = GFX_pact_x_saw
+ x = 13
+ y = 4
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I28 }
+ mutually_exclusive = { focus = pact_x_I30 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 120 } }
+}
+
+focus = {
+ id = pact_x_I30
+ icon = GFX_pact_x_book
+ x = 15
+ y = 4
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I28 }
+ mutually_exclusive = { focus = pact_x_I29 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { army_experience = 30 }
+}
+
+focus = {
+ id = pact_x_I31
+ icon = GFX_pact_x_flag
+ x = 13
+ y = 5
+ cost = 8.00000
+ prerequisite = { focus = pact_x_I29 focus = pact_x_I30 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { if = { limit = { controls_province = 4194 has_equipment = { infantry_equipment > 1199 } has_equipment = { support_equipment > 59 } has_manpower > 11999 } add_equipment_to_stockpile = { type = infantry_equipment amount = -1200 producer = ROOT } add_equipment_to_stockpile = { type = support_equipment amount = -60 producer = ROOT } add_manpower = -12000 load_oob = "pact_x_qim_forest" } else = { add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = ROOT } add_timed_idea = { idea = pact_x_reserve days = 120 } } add_ideas = pact_x_territorial_command }
+}
+
+focus = {
+ id = pact_x_I32
+ icon = GFX_pact_x_clock
+ x = 26
+ y = 1
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I01 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_labs days = 90 } }
+}
+
+focus = {
+ id = pact_x_I33
+ icon = GFX_pact_x_wave
+ x = 26
+ y = 2
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I32 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 } }
+}
+
+focus = {
+ id = pact_x_I34
+ icon = GFX_pact_x_anchor
+ x = 26
+ y = 3
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I33 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment amount = 30 producer = ROOT } }
+}
+
+focus = {
+ id = pact_x_I35
+ icon = GFX_pact_x_wing
+ x = 28
+ y = 3
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I33 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 } }
+}
+
+focus = {
+ id = pact_x_I36
+ icon = GFX_pact_x_medal
+ x = 28
+ y = 4
+ cost = 8.00000
+ prerequisite = { focus = pact_x_I34 }
+ prerequisite = { focus = pact_x_I35 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 425 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = motorized_equipment amount = 45 producer = ROOT } add_ideas = pact_x_rail_bureau }
+}
+
+focus = {
+ id = pact_x_I37
+ icon = GFX_pact_x_gear
+ x = 38
+ y = 1
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I01 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 432 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4351 } } } set_country_flag = pact_vi_oil_request QDV = { if = { limit = { check_variable = { pact_vi_steel > 0 } OR = { QDN = { has_country_flag = pact_vi_north_request NOT = { has_country_flag = pact_vi_repair_paid } } QIM = { has_country_flag = pact_vi_oil_request } } NOT = { QDN = { has_country_flag = pact_vi_steel_north_pending } } NOT = { QIM = { has_country_flag = pact_vi_steel_south_pending } } NOT = { has_country_flag = pact_vi_steel_panel } } set_country_flag = pact_vi_steel_panel country_event = { id = pact_vi.1 } } } if = { limit = { NOT = { has_global_flag = pact_x_story_i3 } } set_global_flag = pact_x_story_i3 if = { limit = { QIM = { exists = yes } } QIM = { country_event = { id = pact_x.364 days = 6 } } } else = { QIM = { country_event = { id = pact_x.364 days = 6 } } } } }
+}
+
+focus = {
+ id = pact_x_I38
+ icon = GFX_pact_x_flask
+ x = 36
+ y = 2
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I37 }
+ mutually_exclusive = { focus = pact_x_I41 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } if = { limit = { QDV = { exists = yes NOT = { has_country_flag = pact_vi_optics_pending } NOT = { OR = { has_country_flag = pact_vi_optics_accepted has_country_flag = pact_vi_optics_refused has_country_flag = pact_vi_optics_expired } } } } QDV = { set_country_flag = pact_vi_optics_pending country_event = { id = pact_vi.15 } country_event = { id = pact_vi.115 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I39
+ icon = GFX_pact_x_wave
+ x = 38
+ y = 2
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I37 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ROOT } }
+}
+
+focus = {
+ id = pact_x_I40
+ icon = GFX_pact_x_star
+ x = 38
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I38 }
+ prerequisite = { focus = pact_x_I39 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 }  if = { limit = { NOT = { has_country_flag = pact_x_played_e29 } } set_country_flag = pact_x_played_e29 country_event = { id = pact_x.129 } } }
+}
+
+focus = {
+ id = pact_x_I41
+ icon = GFX_pact_x_key
+ x = 40
+ y = 2
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I37 }
+ mutually_exclusive = { focus = pact_x_I38 focus = pact_x_I42 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } if = { limit = { QAR = { exists = yes NOT = { has_country_flag = pact_vi_transit_pending } NOT = { OR = { has_country_flag = pact_vi_transit_accepted has_country_flag = pact_vi_transit_refused has_country_flag = pact_vi_transit_expired } } } } QAR = { set_country_flag = pact_vi_transit_pending country_event = { id = pact_vi.14 } country_event = { id = pact_vi.114 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I42
+ icon = GFX_pact_x_pillow
+ x = 38
+ y = 4
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I40 }
+ mutually_exclusive = { focus = pact_x_I41 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } 425 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4351 } } } if = { limit = { has_country_flag = pact_x_imranium check_variable = { pact_x_imranium < 3 } } add_to_variable = { pact_x_imranium = 1 } } }
+}
+
+focus = {
+ id = pact_x_I43
+ icon = GFX_pact_x_shield
+ x = 40
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I46 focus = pact_x_I47 }
+ mutually_exclusive = { focus = pact_x_I44 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 4351 } } } if = { limit = { has_country_flag = pact_vi_mad_help_ready QMD = { has_country_flag = pact_vi_mobile_reserve } } QMD = { clr_country_flag = pact_vi_mobile_reserve } add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment amount = 30 producer = ROOT } } }
+}
+
+focus = {
+ id = pact_x_I44
+ icon = GFX_pact_x_flag
+ x = 42
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I46 focus = pact_x_I47 }
+ mutually_exclusive = { focus = pact_x_I43 }
+ available = { controls_state = 432 NOT = { has_war_with = QDN } }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { if = { limit = { NOT = { has_country_flag = pact_vi_south_pending } } if = { limit = { QDN = { exists = yes NOT = { has_country_flag = pact_vi_dock_counter_pending } NOT = { OR = { has_country_flag = pact_vi_dock_counter_accepted has_country_flag = pact_vi_dock_counter_refused has_country_flag = pact_vi_dock_counter_expired } } } } QDN = { set_country_flag = pact_vi_dock_counter_pending country_event = { id = pact_vi.19 } country_event = { id = pact_vi.119 days = 7 } } } } }
+}
+
+focus = {
+ id = pact_x_I45
+ icon = GFX_pact_x_clock
+ x = 50
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I06 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_political_power = 20 add_timed_idea = { idea = pact_x_security days = 90 } add_command_power = 18 }
+}
+
+focus = {
+ id = pact_x_I46
+ icon = GFX_pact_x_key
+ x = 52
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I38 focus = pact_x_I41 }
+ prerequisite = { focus = pact_x_I45 }
+ mutually_exclusive = { focus = pact_x_I47 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_vi_brothers_vote capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } }
+}
+
+focus = {
+ id = pact_x_I47
+ icon = GFX_pact_x_crown
+ x = 54
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I38 focus = pact_x_I41 }
+ prerequisite = { focus = pact_x_I45 }
+ mutually_exclusive = { focus = pact_x_I46 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_vi_sole_rule add_political_power = 70 add_ideas = pact_vi_sole_research }
+}
+
+focus = {
+ id = pact_x_I48
+ icon = GFX_pact_x_pc
+ x = 52
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I46 focus = pact_x_I47 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 1 instant_build = yes } } }   set_variable = { pact_x_crisis_i_trust = 2 } set_variable = { pact_x_crisis_i_readiness = 2 } country_event = { id = pact_x.70 } }
+}
+
+focus = {
+ id = pact_x_I49
+ icon = GFX_pact_x_book
+ x = 52
+ y = 8
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I48 }
+ mutually_exclusive = { focus = pact_x_I50 }
+ available = { has_country_flag = pact_x_crisis_i_settled }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I50
+ icon = GFX_pact_x_sword
+ x = 54
+ y = 8
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I44 }
+ prerequisite = { focus = pact_x_I47 }
+ prerequisite = { focus = pact_x_I48 }
+ mutually_exclusive = { focus = pact_x_I49 }
+ available = { OR = { has_country_flag = pact_vi_brother_recall AND = { has_country_flag = pact_x_crisis_i_rupture has_civil_war = no } } }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_country_flag = pact_vi_brothers_restored }
+}
+
+focus = {
+ id = pact_x_I51
+ icon = GFX_pact_x_hall
+ x = 54
+ y = 9
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I43 focus = pact_x_I44 }
+ prerequisite = { focus = pact_x_I49 focus = pact_x_I50 }
+ mutually_exclusive = { focus = pact_x_I52 }
+ available = { has_civil_war = no OR = { has_country_flag = pact_vi_brothers_vote has_country_flag = pact_vi_brothers_restored has_country_flag = pact_vi_brother_split has_government = democratic } }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = { character = pact_vi_leader_i51 ideology = pact_vi_regime_i51 } set_cosmetic_tag = pact_vi_i51 remove_ideas = pact_vi_sole_research 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I52
+ icon = GFX_pact_x_flag
+ x = 56
+ y = 9
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I43 focus = pact_x_I44 }
+ prerequisite = { focus = pact_x_I47 }
+ prerequisite = { focus = pact_x_I49 focus = pact_x_I50 }
+ mutually_exclusive = { focus = pact_x_I51 }
+ available = { has_civil_war = no has_country_flag = pact_vi_sole_rule NOT = { has_country_flag = pact_vi_brothers_restored } }
+ cancel_if_invalid = no
+ ai_will_do = { factor = 3 }
+ completion_reward = { set_politics = { ruling_party = neutrality elections_allowed = no } promote_character = { character = pact_vi_leader_i52 ideology = pact_vi_regime_i52 } set_cosmetic_tag = pact_vi_i52 425 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I53
+ icon = GFX_pact_x_flask
+ x = 44
+ y = 6
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I45 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_workshop days = 120 } add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT } }
+}
+
+focus = {
+ id = pact_x_I54
+ icon = GFX_pact_x_gear
+ x = 44
+ y = 7
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I53 }
+ mutually_exclusive = { focus = pact_x_I55 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I55
+ icon = GFX_pact_x_pillow
+ x = 46
+ y = 7
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I53 }
+ mutually_exclusive = { focus = pact_x_I54 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I56
+ icon = GFX_pact_x_wave
+ x = 44
+ y = 8
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I54 focus = pact_x_I55 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { navy_experience = 35 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4351 } } } add_ideas = pact_x_port_watch }
+}
+
+focus = {
+ id = pact_x_I57
+ icon = GFX_pact_x_chip
+ x = 44
+ y = 9
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I56 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { country_event = { id = pact_x.37 } add_tech_bonus = { bonus = 0.5 uses = 1 category = industry } }
+}
+
+focus = {
+ id = pact_x_I58
+ icon = GFX_pact_x_star
+ x = 56
+ y = 10
+ cost = 6.00000
+ prerequisite = { focus = pact_x_I51 focus = pact_x_I52 }
+ prerequisite = { focus = pact_x_I57 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 } add_command_power = 18 }
+}
+
+focus = {
+ id = pact_x_I59
+ icon = GFX_pact_x_shield
+ x = 56
+ y = 11
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I58 }
+ mutually_exclusive = { focus = pact_x_I60 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 250 producer = ROOT } remove_ideas = pact_x_defence add_ideas = pact_x_territorial_command }
+}
+
+focus = {
+ id = pact_x_I60
+ icon = GFX_pact_x_crane
+ x = 58
+ y = 11
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I58 }
+ mutually_exclusive = { focus = pact_x_I59 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 4351 } } } navy_experience = 20 add_ideas = pact_x_port_watch }
+}
+
+focus = {
+ id = pact_x_I61
+ icon = GFX_pact_x_shell
+ x = 30
+ y = 12
+ cost = 5.00000
+ prerequisite = { focus = pact_x_I59 focus = pact_x_I60 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 60 } add_command_power = 18 }
+}
+
+focus = {
+ id = pact_x_I62
+ icon = GFX_pact_x_food
+ x = 30
+ y = 13
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I61 }
+ mutually_exclusive = { focus = pact_x_I63 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 180 } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I63
+ icon = GFX_pact_x_saw
+ x = 32
+ y = 13
+ cost = 7.00000
+ prerequisite = { focus = pact_x_I61 }
+ mutually_exclusive = { focus = pact_x_I62 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } }
+}
+
+focus = {
+ id = pact_x_I64
+ icon = GFX_pact_x_star
+ x = 32
+ y = 14
+ cost = 9.00000
+ prerequisite = { focus = pact_x_I62 focus = pact_x_I63 }
+ ai_will_do = { factor = 3 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } remove_ideas = pact_x_industry add_ideas = pact_x_precision_works  if = { limit = { NOT = { has_country_flag = pact_x_played_e44 } } set_country_flag = pact_x_played_e44 country_event = { id = pact_x.144 } } }
+}
+
+focus = {
+ id = pact_x_I4_1
+ icon = GFX_pact_x_saw
+ x = 64
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I11 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_industry days = 60 }    set_variable = { pact_x_progress_i4 = 1 } set_country_flag = pact_x_project_i4 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_I4_2
+ icon = GFX_pact_x_book
+ x = 62
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_1 }
+ mutually_exclusive = { focus = pact_x_I4_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i4 = 1 } set_country_flag = pact_x_project_i4_domestic }
+}
+
+focus = {
+ id = pact_x_I4_3
+ icon = GFX_pact_x_gear
+ x = 64
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_1 }
+ mutually_exclusive = { focus = pact_x_I4_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_supply days = 90 }    add_to_variable = { pact_x_progress_i4 = 1 } set_country_flag = pact_x_project_i4_open }
+}
+
+focus = {
+ id = pact_x_I4_4
+ icon = GFX_pact_x_arrow
+ x = 64
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_2 focus = pact_x_I4_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 90 }    add_to_variable = { pact_x_progress_i4 = 1 } if = { limit = { QAR = { exists = yes NOT = { has_war_with = QIM } } } QAR = { set_country_flag = pact_x_project_i4_pending country_event = { id = pact_x.4902 } country_event = { id = pact_x.4992 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I4_5
+ icon = GFX_pact_x_crane
+ x = 62
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_4 }
+ mutually_exclusive = { focus = pact_x_I4_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i4 = 1 } if = { limit = { has_country_flag = pact_x_project_i4_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_ships days = 60 } } }
+}
+
+focus = {
+ id = pact_x_I4_6
+ icon = GFX_pact_x_shell
+ x = 64
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_4 }
+ mutually_exclusive = { focus = pact_x_I4_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_industry days = 90 }    add_to_variable = { pact_x_progress_i4 = 1 } add_timed_idea = { idea = pact_x_ships days = 120 } }
+}
+
+focus = {
+ id = pact_x_I4_7
+ icon = GFX_pact_x_medal
+ x = 64
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I4_5 focus = pact_x_I4_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ROOT } remove_ideas = pact_x_supply add_ideas = pact_x_rail_bureau    if = { limit = { check_variable = { pact_x_progress_i4 > 3 } } add_timed_idea = { idea = pact_x_ships days = 180 } if = { limit = { has_country_flag = pact_x_project_i4_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_ships days = 60 } } set_country_flag = pact_x_project_i4_closed }
+}
+
+focus = {
+ id = pact_x_I5_1
+ icon = GFX_pact_x_pc
+ x = 71
+ y = 2
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I02 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_security days = 90 }    set_variable = { pact_x_progress_i5 = 1 } set_country_flag = pact_x_project_i5 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_I5_2
+ icon = GFX_pact_x_eye
+ x = 69
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_1 }
+ mutually_exclusive = { focus = pact_x_I5_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 }    add_to_variable = { pact_x_progress_i5 = 1 } set_country_flag = pact_x_project_i5_domestic }
+}
+
+focus = {
+ id = pact_x_I5_3
+ icon = GFX_pact_x_lock
+ x = 71
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_1 }
+ mutually_exclusive = { focus = pact_x_I5_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 }    add_to_variable = { pact_x_progress_i5 = 1 } set_country_flag = pact_x_project_i5_open }
+}
+
+focus = {
+ id = pact_x_I5_4
+ icon = GFX_pact_x_hall
+ x = 69
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_2 focus = pact_x_I5_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 }    add_to_variable = { pact_x_progress_i5 = 1 } if = { limit = { QAR = { exists = yes NOT = { has_war_with = QIM } } } QAR = { set_country_flag = pact_x_project_i5_pending country_event = { id = pact_x.4909 } country_event = { id = pact_x.4999 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I5_5
+ icon = GFX_pact_x_star
+ x = 69
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_4 }
+ prerequisite = { focus = pact_x_I5_2 }
+ mutually_exclusive = { focus = pact_x_I5_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 }    add_to_variable = { pact_x_progress_i5 = 1 } if = { limit = { has_country_flag = pact_x_project_i5_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_relief days = 60 } } }
+}
+
+focus = {
+ id = pact_x_I5_6
+ icon = GFX_pact_x_sword
+ x = 71
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_4 }
+ mutually_exclusive = { focus = pact_x_I5_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_senate days = 90 }    add_to_variable = { pact_x_progress_i5 = 1 } add_timed_idea = { idea = pact_x_relief days = 120 } }
+}
+
+focus = {
+ id = pact_x_I5_7
+ icon = GFX_pact_x_crown
+ x = 71
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I5_5 focus = pact_x_I5_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_stability = 0.06 capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } remove_ideas = pact_x_senate add_ideas = pact_x_charter_courts    if = { limit = { check_variable = { pact_x_progress_i5 > 3 } } add_timed_idea = { idea = pact_x_relief days = 180 } if = { limit = { has_country_flag = pact_x_project_i5_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_relief days = 60 } } set_country_flag = pact_x_project_i5_closed }
+}
+
+focus = {
+ id = pact_x_I6_1
+ icon = GFX_pact_x_pillow
+ x = 78
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I15 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    set_variable = { pact_x_progress_i6 = 1 } set_country_flag = pact_x_project_i6 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_I6_2
+ icon = GFX_pact_x_book
+ x = 76
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_1 }
+ mutually_exclusive = { focus = pact_x_I6_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 30 }    add_to_variable = { pact_x_progress_i6 = 1 } set_country_flag = pact_x_project_i6_domestic }
+}
+
+focus = {
+ id = pact_x_I6_3
+ icon = GFX_pact_x_shield
+ x = 78
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_1 }
+ mutually_exclusive = { focus = pact_x_I6_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    add_to_variable = { pact_x_progress_i6 = 1 } set_country_flag = pact_x_project_i6_open }
+}
+
+focus = {
+ id = pact_x_I6_4
+ icon = GFX_pact_x_anchor
+ x = 78
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_2 focus = pact_x_I6_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i6 = 1 } if = { limit = { QMD = { exists = yes NOT = { has_war_with = QIM } } } QMD = { set_country_flag = pact_x_project_i6_pending country_event = { id = pact_x.4916 } country_event = { id = pact_x.5006 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I6_5
+ icon = GFX_pact_x_arrow
+ x = 76
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_4 }
+ mutually_exclusive = { focus = pact_x_I6_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 }    add_to_variable = { pact_x_progress_i6 = 1 } if = { limit = { has_country_flag = pact_x_project_i6_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_ships days = 60 } } }
+}
+
+focus = {
+ id = pact_x_I6_6
+ icon = GFX_pact_x_gear
+ x = 78
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_4 }
+ mutually_exclusive = { focus = pact_x_I6_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_tooling days = 45 }    add_to_variable = { pact_x_progress_i6 = 1 } add_timed_idea = { idea = pact_x_ships days = 120 } }
+}
+
+focus = {
+ id = pact_x_I6_7
+ icon = GFX_pact_x_star
+ x = 78
+ y = 8
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I6_5 focus = pact_x_I6_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 24 producer = ROOT } navy_experience = 25 remove_ideas = pact_x_landing add_ideas = pact_x_winter_escorts    if = { limit = { check_variable = { pact_x_progress_i6 > 3 } } add_timed_idea = { idea = pact_x_ships days = 180 } if = { limit = { has_country_flag = pact_x_project_i6_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_ships days = 60 } } set_country_flag = pact_x_project_i6_closed }
+}
+
+focus = {
+ id = pact_x_I7_1
+ icon = GFX_pact_x_clock
+ x = 85
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I39 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    set_variable = { pact_x_progress_i7 = 1 } set_country_flag = pact_x_project_i7 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_I7_2
+ icon = GFX_pact_x_gear
+ x = 83
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_1 }
+ mutually_exclusive = { focus = pact_x_I7_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_relief days = 90 }    add_to_variable = { pact_x_progress_i7 = 1 } set_country_flag = pact_x_project_i7_domestic }
+}
+
+focus = {
+ id = pact_x_I7_3
+ icon = GFX_pact_x_arrow
+ x = 85
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_1 }
+ mutually_exclusive = { focus = pact_x_I7_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_engines days = 90 }    add_to_variable = { pact_x_progress_i7 = 1 } set_country_flag = pact_x_project_i7_open }
+}
+
+focus = {
+ id = pact_x_I7_4
+ icon = GFX_pact_x_food
+ x = 85
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_2 focus = pact_x_I7_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_industry days = 60 }    add_to_variable = { pact_x_progress_i7 = 1 } if = { limit = { QAR = { exists = yes NOT = { has_war_with = QIM } } } QAR = { set_country_flag = pact_x_project_i7_pending country_event = { id = pact_x.4923 } country_event = { id = pact_x.5013 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I7_5
+ icon = GFX_pact_x_key
+ x = 83
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_4 }
+ mutually_exclusive = { focus = pact_x_I7_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i7 = 1 } if = { limit = { has_country_flag = pact_x_project_i7_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_security days = 60 } } }
+}
+
+focus = {
+ id = pact_x_I7_6
+ icon = GFX_pact_x_shield
+ x = 85
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_4 }
+ mutually_exclusive = { focus = pact_x_I7_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i7 = 1 } add_timed_idea = { idea = pact_x_security days = 120 } }
+}
+
+focus = {
+ id = pact_x_I7_7
+ icon = GFX_pact_x_star
+ x = 85
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I7_5 focus = pact_x_I7_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = motorized_equipment amount = 35 producer = ROOT } remove_ideas = pact_x_relief add_ideas = pact_x_procurement_board    if = { limit = { check_variable = { pact_x_progress_i7 > 3 } } add_timed_idea = { idea = pact_x_security days = 180 } if = { limit = { has_country_flag = pact_x_project_i7_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_security days = 60 } } set_country_flag = pact_x_project_i7_closed }
+}
+
+focus = {
+ id = pact_x_I8_1
+ icon = GFX_pact_x_radar
+ x = 92
+ y = 3
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I19 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 90 }    set_variable = { pact_x_progress_i8 = 1 } set_country_flag = pact_x_project_i8 add_timed_idea = { idea = pact_x_tooling days = 90 } }
+}
+
+focus = {
+ id = pact_x_I8_2
+ icon = GFX_pact_x_wing
+ x = 90
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_1 }
+ mutually_exclusive = { focus = pact_x_I8_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_labs days = 90 }    add_to_variable = { pact_x_progress_i8 = 1 } set_country_flag = pact_x_project_i8_domestic }
+}
+
+focus = {
+ id = pact_x_I8_3
+ icon = GFX_pact_x_radio
+ x = 92
+ y = 4
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_1 }
+ mutually_exclusive = { focus = pact_x_I8_2 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_security days = 90 }    add_to_variable = { pact_x_progress_i8 = 1 } set_country_flag = pact_x_project_i8_open }
+}
+
+focus = {
+ id = pact_x_I8_4
+ icon = GFX_pact_x_atom
+ x = 92
+ y = 5
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_2 focus = pact_x_I8_3 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_labs days = 90 }    add_to_variable = { pact_x_progress_i8 = 1 } if = { limit = { QDV = { exists = yes NOT = { has_war_with = QIM } } } QDV = { set_country_flag = pact_x_project_i8_pending country_event = { id = pact_x.4930 } country_event = { id = pact_x.5020 days = 14 } } } }
+}
+
+focus = {
+ id = pact_x_I8_5
+ icon = GFX_pact_x_book
+ x = 90
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_4 }
+ mutually_exclusive = { focus = pact_x_I8_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_ships days = 90 }    add_to_variable = { pact_x_progress_i8 = 1 } if = { limit = { has_country_flag = pact_x_project_i8_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_security days = 60 } } }
+}
+
+focus = {
+ id = pact_x_I8_6
+ icon = GFX_pact_x_lock
+ x = 92
+ y = 6
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_4 }
+ mutually_exclusive = { focus = pact_x_I8_5 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { add_timed_idea = { idea = pact_x_civil days = 180 }    add_to_variable = { pact_x_progress_i8 = 1 } add_timed_idea = { idea = pact_x_security days = 120 } }
+}
+
+focus = {
+ id = pact_x_I8_7
+ icon = GFX_pact_x_medal
+ x = 92
+ y = 7
+ cost = 4.00000
+ prerequisite = { focus = pact_x_I8_5 focus = pact_x_I8_6 }
+ ai_will_do = { factor = 2 }
+ completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 1 instant_build = yes } } } add_tech_bonus = { bonus = 0.5 uses = 1 category = radar_tech } remove_ideas = pact_x_screens add_ideas = pact_x_communications_network    if = { limit = { check_variable = { pact_x_progress_i8 > 3 } } add_timed_idea = { idea = pact_x_security days = 180 } if = { limit = { has_country_flag = pact_x_project_i8_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_security days = 60 } } set_country_flag = pact_x_project_i8_closed }
+}
+}

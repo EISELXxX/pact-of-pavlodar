@@ -1,0 +1,22 @@
+state = {
+    id = 264
+    name = "PACT_STATE_264"
+    manpower = 389500
+    state_category = town
+    provinces = { 2411 2509 2562 2582 2564 2734 2749 2639 2750 2436 2567 2733 }
+    resources = { aluminium = 3 steel = 3 chromium = 3 }
+    history = {
+        victory_points = { 2564 4 }
+        owner = QNS
+        add_core_of = QNS
+        
+        buildings = {
+            air_base = 1
+            industrial_complex = 1
+            arms_factory = 1
+            infrastructure = 3
+            
+            
+        }
+    }
+}

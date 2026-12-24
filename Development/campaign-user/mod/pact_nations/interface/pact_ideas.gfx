@@ -1,0 +1,122 @@
+spriteTypes = {
+  spriteType = {
+    name = "GFX_idea_pact_regime_qdn"
+    texturefile = "gfx/interface/ideas/pact_regime_qdn.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QDN"
+    texturefile = "gfx/leaders/PACT/QDN.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qzk"
+    texturefile = "gfx/interface/ideas/pact_regime_qzk.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QZK"
+    texturefile = "gfx/leaders/PACT/QZK.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qad"
+    texturefile = "gfx/interface/ideas/pact_regime_qad.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QAD"
+    texturefile = "gfx/leaders/PACT/QAD.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qmk"
+    texturefile = "gfx/interface/ideas/pact_regime_qmk.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QMK"
+    texturefile = "gfx/leaders/PACT/QMK.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qim"
+    texturefile = "gfx/interface/ideas/pact_regime_qim.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QIM"
+    texturefile = "gfx/leaders/PACT/QIM.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qar"
+    texturefile = "gfx/interface/ideas/pact_regime_qar.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QAR"
+    texturefile = "gfx/leaders/PACT/QAR.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qrs"
+    texturefile = "gfx/interface/ideas/pact_regime_qrs.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QRS"
+    texturefile = "gfx/leaders/PACT/QRS.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qnr"
+    texturefile = "gfx/interface/ideas/pact_regime_qnr.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QNR"
+    texturefile = "gfx/leaders/PACT/QNR.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qot"
+    texturefile = "gfx/interface/ideas/pact_regime_qot.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QOT"
+    texturefile = "gfx/leaders/PACT/QOT.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qab"
+    texturefile = "gfx/interface/ideas/pact_regime_qab.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QAB"
+    texturefile = "gfx/leaders/PACT/QAB.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qmd"
+    texturefile = "gfx/interface/ideas/pact_regime_qmd.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QMD"
+    texturefile = "gfx/leaders/PACT/QMD.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qts"
+    texturefile = "gfx/interface/ideas/pact_regime_qts.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QTS"
+    texturefile = "gfx/leaders/PACT/QTS.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qns"
+    texturefile = "gfx/interface/ideas/pact_regime_qns.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QNS"
+    texturefile = "gfx/leaders/PACT/QNS.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qlp"
+    texturefile = "gfx/interface/ideas/pact_regime_qlp.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QLP"
+    texturefile = "gfx/leaders/PACT/QLP.tga"
+  }
+  spriteType = {
+    name = "GFX_idea_pact_regime_qdv"
+    texturefile = "gfx/interface/ideas/pact_regime_qdv.tga"
+  }
+  spriteType = {
+    name = "GFX_PACT_portrait_QDV"
+    texturefile = "gfx/leaders/PACT/QDV.tga"
+  }
+}

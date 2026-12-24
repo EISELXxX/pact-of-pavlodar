@@ -1,0 +1,26 @@
+units = {
+ fleet = {
+  name = "Четвёртый флот"
+  naval_base = 1844
+  task_force = {
+   name = "Дозорная эскадра «Красный Шпиль»"
+   location = 1844
+   ship = { name = "Красный Шпиль" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAD version_name = "Тип «Красный Шпиль»" } } }
+   ship = { name = "Адамштадт" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAD version_name = "Тип «Красный Шпиль»" } } }
+   ship = { name = "Кронхоф" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAD version_name = "Тип «Красный Шпиль»" } } }
+   ship = { name = "Деревянный Плот" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAD version_name = "Тип «Красный Шпиль»" } } }
+   ship = { name = "Чёрный Уголь" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAD version_name = "Тип «Красный Шпиль»" } } }
+  }
+ }
+ fleet = {
+  name = "Четвёртый флот · подводные силы"
+  naval_base = 3394
+  task_force = {
+   name = "Подводный дивизион «Тень Адмирала»"
+   location = 3394
+   ship = { name = "Тень Адмирала" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = QAD version_name = "Тип «Тень Адмирала»" } } }
+   ship = { name = "Глубинный Дозор" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = QAD version_name = "Тип «Тень Адмирала»" } } }
+   ship = { name = "Когорта" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = QAD version_name = "Тип «Тень Адмирала»" } } }
+  }
+ }
+}

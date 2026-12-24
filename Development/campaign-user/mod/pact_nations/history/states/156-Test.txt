@@ -1,0 +1,22 @@
+state = {
+    id = 156
+    name = "PACT_STATE_156"
+    manpower = 432900
+    state_category = town
+    provinces = { 1332 1382 1464 1478 1506 1496 1559 1489 1579 1463 1564 1624 }
+    resources = { coal = 3 steel = 3 }
+    history = {
+        victory_points = { 1464 5 }
+        owner = QLP
+        add_core_of = QLP
+        
+        buildings = {
+            industrial_complex = 1
+            arms_factory = 1
+            1464 = { naval_base = 1 }
+            infrastructure = 3
+            
+            1579 = { naval_base = 1 }
+        }
+    }
+}

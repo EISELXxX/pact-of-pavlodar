@@ -1,0 +1,21 @@
+state = {
+    id = 470
+    name = "PACT_STATE_470"
+    manpower = 689600
+    state_category = rural
+    provinces = { 4540 4564 4600 4648 4667 4671 4678 4718 4754 4733 4746 4719 }
+    resources = { chromium = 9 coal = 8 tungsten = 9 }
+    history = {
+        victory_points = { 4540 1 }
+        victory_points = { 4648 2 }
+        victory_points = { 4667 2 }
+        owner = QIM
+        add_core_of = QIM
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

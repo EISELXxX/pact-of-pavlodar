@@ -1,0 +1,113 @@
+division_template = {
+ name = "Республиканская дивизия Девятой школы"
+ division_names_group = QNS_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Разведывательный полк Девятого двора"
+ division_names_group = QNS_PACT_START_2
+ regiments = {
+  cavalry = { x = 0 y = 0 }
+  cavalry = { x = 0 y = 1 }
+  cavalry = { x = 0 y = 2 }
+  cavalry = { x = 1 y = 0 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Караул Последнего звонка"
+ division_names_group = QNS_PACT_START_3
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+ }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2225
+  division_template = "Республиканская дивизия Девятой школы"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2347
+  division_template = "Республиканская дивизия Девятой школы"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 2564
+  division_template = "Республиканская дивизия Девятой школы"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 2875
+  division_template = "Республиканская дивизия Девятой школы"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 1653
+  division_template = "Республиканская дивизия Девятой школы"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 3166
+  division_template = "Разведывательный полк Девятого двора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2940
+  division_template = "Разведывательный полк Девятого двора"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 2280
+  division_template = "Караул Последнего звонка"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 1697
+  division_template = "Караул Последнего звонка"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 1845
+  division_template = "Караул Последнего звонка"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QNS } requested_factories = 2 progress = 0.20 efficiency = 40 }
+}

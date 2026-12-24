@@ -1,0 +1,92 @@
+strategic_region = {
+    id = 146
+    name = "PACT_STRATEGICREGION_146"
+    provinces = { 3011 3041 3072 3142 3183 3189 3188 3303 3143 3200 3269 3286 3292 3398 3406 3461 3474 3411 3512 3533 3540 3601 3365 3517 3063 3074 3101 3083 3215 3244 3268 3297 3322 3368 3382 3387 3386 3492 3518 3462 3555 3562 3576 3479 3544 3585 3680 3412 3539 3667 3621 3676 3697 3738 3757 3756 3844 3826 3654 3763 }
+    
+    weather = {
+        period = {
+      between = { 0.0 30.0 }
+      temperature = { -1.0 11.0 }
+      no_phenomenon = 0.825
+      rain_light = 0.150
+      rain_heavy = 0.025
+    }
+        period = {
+      between = { 0.1 27.1 }
+      temperature = { 0.0 12.0 }
+      no_phenomenon = 0.809
+      rain_light = 0.164
+      rain_heavy = 0.027
+    }
+        period = {
+      between = { 0.2 30.2 }
+      temperature = { 4.0 16.0 }
+      no_phenomenon = 0.776
+      rain_light = 0.193
+      rain_heavy = 0.031
+    }
+        period = {
+      between = { 0.3 29.3 }
+      temperature = { 10.0 22.0 }
+      no_phenomenon = 0.760
+      rain_light = 0.206
+      rain_heavy = 0.034
+    }
+        period = {
+      between = { 0.4 30.4 }
+      temperature = { 15.0 27.0 }
+      no_phenomenon = 0.776
+      rain_light = 0.166
+      rain_heavy = 0.058
+    }
+        period = {
+      between = { 0.5 29.5 }
+      temperature = { 20.0 32.0 }
+      no_phenomenon = 0.809
+      rain_light = 0.141
+      rain_heavy = 0.050
+    }
+        period = {
+      between = { 0.6 30.6 }
+      temperature = { 21.0 33.0 }
+      no_phenomenon = 0.825
+      rain_light = 0.129
+      rain_heavy = 0.046
+    }
+        period = {
+      between = { 0.7 30.7 }
+      temperature = { 20.0 32.0 }
+      no_phenomenon = 0.809
+      rain_light = 0.141
+      rain_heavy = 0.050
+    }
+        period = {
+      between = { 0.8 29.8 }
+      temperature = { 16.0 28.0 }
+      no_phenomenon = 0.776
+      rain_light = 0.166
+      rain_heavy = 0.058
+    }
+        period = {
+      between = { 0.9 30.9 }
+      temperature = { 10.0 22.0 }
+      no_phenomenon = 0.760
+      rain_light = 0.206
+      rain_heavy = 0.034
+    }
+        period = {
+      between = { 0.10 29.10 }
+      temperature = { 4.0 16.0 }
+      no_phenomenon = 0.776
+      rain_light = 0.193
+      rain_heavy = 0.031
+    }
+        period = {
+      between = { 0.11 30.11 }
+      temperature = { 0.0 12.0 }
+      no_phenomenon = 0.809
+      rain_light = 0.164
+      rain_heavy = 0.027
+    }
+    }
+}

@@ -1,0 +1,20 @@
+state = {
+    id = 220
+    name = "PACT_STATE_220"
+    manpower = 153700
+    state_category = town
+    provinces = { 1987 }
+    resources = { aluminium = 1 steel = 1 }
+    history = {
+        victory_points = { 1987 3 }
+        owner = QTS
+        add_core_of = QTS
+        
+        buildings = {
+            air_base = 1
+            infrastructure = 2
+            
+            
+        }
+    }
+}

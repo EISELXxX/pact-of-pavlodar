@@ -1,0 +1,23 @@
+state = {
+    id = 178
+    name = "PACT_STATE_178"
+    manpower = 450900
+    state_category = town
+    provinces = { 1610 1641 1739 1679 1764 1689 1780 1820 1675 1773 1851 1860 }
+    resources = { aluminium = 6 tungsten = 5 steel = 5 }
+    history = {
+        victory_points = { 1675 1 }
+        victory_points = { 1820 4 }
+        victory_points = { 1851 2 }
+        owner = QOT
+        add_core_of = QOT
+        
+        buildings = {
+            arms_factory = 1
+            industrial_complex = 1
+            infrastructure = 2
+            
+            
+        }
+    }
+}

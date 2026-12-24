@@ -1,0 +1,32 @@
+capital = 105
+oob = "QLP_test"
+set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 tech_engineers = 1 motorised_infantry = 1 tech_recon = 1 }
+set_stability = 0.7
+set_war_support = 0.36
+set_convoys = 30
+set_politics = { ruling_party = democratic elections_allowed = yes last_election = "1935.1.1" election_frequency = 48 }
+set_popularities = { democratic = 70 neutrality = 10 fascism = 10 communism = 10 }
+recruit_character = QLP_pact_ruler
+add_ideas = pact_regime_qlp
+
+# BEGIN PACT CAMPAIGN START
+set_research_slots = 4
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1155 producer = QLP }
+add_equipment_to_stockpile = { type = support_equipment amount = 105 producer = QLP }
+add_equipment_to_stockpile = { type = motorized_equipment amount = 89 producer = QLP }
+if = {
+ limit = { has_dlc = "Man the Guns" }
+ set_technology = { early_ship_hull_light = 1 }
+ create_equipment_variant = {
+  name = "Тип «Лицей»"
+  type = ship_hull_light_1
+  parent_version = 0
+  modules = { fixed_ship_battery_slot = ship_light_battery_1 fixed_ship_engine_slot = light_ship_engine_1 fixed_ship_torpedo_slot = ship_torpedo_1 rear_1_custom_slot = ship_depth_charge_1 }
+ }
+ set_naval_oob = "QLP_pact_navy_mtg"
+ else = {
+ set_technology = { early_destroyer = 1 }
+  set_naval_oob = "QLP_pact_navy_legacy"
+ }
+}
+# END PACT CAMPAIGN START

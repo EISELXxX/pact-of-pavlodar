@@ -1,0 +1,19 @@
+state = {
+    id = 180
+    name = "PACT_STATE_180"
+    manpower = 81100
+    state_category = rural
+    provinces = { 1620 1625 }
+    resources = { aluminium = 1 oil = 1 }
+    history = {
+        victory_points = { 1625 1 }
+        owner = QMD
+        add_core_of = QMD
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

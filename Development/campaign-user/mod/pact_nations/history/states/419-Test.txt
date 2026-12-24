@@ -1,0 +1,19 @@
+state = {
+    id = 419
+    name = "PACT_STATE_419"
+    manpower = 625700
+    state_category = town
+    provinces = { 4046 4070 4127 4141 4116 4190 4198 4257 4182 4281 4254 4306 }
+    resources = { steel = 4 aluminium = 4 tungsten = 4 }
+    history = {
+        victory_points = { 4116 3 }
+        owner = QDV
+        add_core_of = QDV
+        
+        buildings = {
+            infrastructure = 3
+            
+            
+        }
+    }
+}

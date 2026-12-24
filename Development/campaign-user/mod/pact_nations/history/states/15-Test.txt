@@ -1,0 +1,19 @@
+state = {
+    id = 15
+    name = "PACT_STATE_15"
+    manpower = 283300
+    state_category = rural
+    provinces = { 114 135 }
+    resources = { coal = 2 steel = 1 }
+    history = {
+        victory_points = { 135 2 }
+        owner = QZK
+        add_core_of = QZK
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

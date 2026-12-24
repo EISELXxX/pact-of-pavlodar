@@ -1,0 +1,23 @@
+state = {
+    id = 340
+    name = "PACT_STATE_340"
+    manpower = 912400
+    state_category = town
+    provinces = { 3192 3331 3345 3375 3419 3394 3434 3409 3493 3510 3465 3452 }
+    resources = { oil = 4 coal = 3 }
+    history = {
+        victory_points = { 3331 2 }
+        victory_points = { 3394 5 }
+        owner = QAD
+        add_core_of = QAD
+        
+        buildings = {
+            industrial_complex = 1
+            arms_factory = 1
+            3394 = { naval_base = 1 }
+            infrastructure = 3
+            
+            3345 = { naval_base = 1 }
+        }
+    }
+}

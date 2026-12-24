@@ -1,0 +1,19 @@
+capital = 329
+oob = "QNR_test"
+set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 tech_recon = 1 gw_artillery = 1 }
+set_stability = 0.62
+set_war_support = 0.57
+set_convoys = 24
+set_politics = { ruling_party = communism elections_allowed = no }
+set_popularities = { democratic = 10 neutrality = 10 fascism = 10 communism = 70 }
+recruit_character = QNR_pact_ruler
+add_ideas = pact_regime_qnr
+
+# BEGIN PACT CAMPAIGN START
+set_research_slots = 4
+add_equipment_to_stockpile = { type = infantry_equipment amount = 2520 producer = QNR }
+add_equipment_to_stockpile = { type = support_equipment amount = 105 producer = QNR }
+add_equipment_to_stockpile = { type = artillery_equipment amount = 56 producer = QNR }
+add_opinion_modifier = { target = QRS modifier = pact_start_strained_border }
+add_opinion_modifier = { target = QZK modifier = pact_start_strained_border }
+# END PACT CAMPAIGN START

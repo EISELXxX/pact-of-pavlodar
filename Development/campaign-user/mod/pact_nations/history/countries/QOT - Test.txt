@@ -1,0 +1,23 @@
+capital = 191
+oob = "QOT_test"
+set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 gw_artillery = 1 tech_mountaineers = 1 tech_recon = 1 tech_engineers = 1 }
+set_stability = 0.5
+set_war_support = 0.58
+set_convoys = 24
+set_politics = { ruling_party = fascism elections_allowed = no }
+set_popularities = { democratic = 10 neutrality = 10 fascism = 70 communism = 10 }
+recruit_character = QOT_pact_ruler
+add_ideas = pact_regime_qot
+
+# BEGIN PACT CAMPAIGN START
+set_research_slots = 4
+add_equipment_to_stockpile = { type = infantry_equipment amount = 2205 producer = QOT }
+add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = QOT }
+add_equipment_to_stockpile = { type = artillery_equipment amount = 64 producer = QOT }
+add_opinion_modifier = { target = QAR modifier = pact_start_order_break }
+add_opinion_modifier = { target = QDN modifier = pact_start_refused_the_order }
+add_opinion_modifier = { target = QMK modifier = pact_start_order_candidates }
+add_opinion_modifier = { target = QMD modifier = pact_start_contested_legacy }
+add_opinion_modifier = { target = QZK modifier = pact_start_taiga_order_conflict }
+# END PACT CAMPAIGN START
+recruit_character = QOT_pact_dark_maxim

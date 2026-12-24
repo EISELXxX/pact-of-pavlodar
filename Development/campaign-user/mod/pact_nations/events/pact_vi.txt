@@ -1,0 +1,519 @@
+add_namespace = pact_vi
+
+country_event = {
+ id = pact_vi.6
+ is_triggered_only = yes
+ title = pact_vi.6.t
+ desc = pact_vi.6.d
+ option = { name = pact_vi.6.0 trigger = { has_country_flag = pact_vi_north_pending  } clr_country_flag = pact_vi_north_pending set_country_flag = pact_vi_north_accepted set_country_flag = pact_vi_north_recalled clr_country_flag = pact_vi_south_refused country_event = { id = pact_vi.22 days = 14 } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.6.1 trigger = { has_country_flag = pact_vi_north_pending has_country_flag = pact_vi_repair_paid has_political_power > 49 } clr_country_flag = pact_vi_north_pending set_country_flag = pact_vi_north_accepted add_political_power = -50 set_country_flag = pact_vi_north_volunteers add_timed_idea = { idea = pact_vi_volunteer days = 90 } ai_chance = { factor = 25 } }
+ option = { name = pact_vi.6.2 trigger = { has_country_flag = pact_vi_north_pending controls_state = 149 has_civil_war = no NOT = { capital_scope = { state = 149 } } } clr_country_flag = pact_vi_north_pending set_country_flag = pact_vi_north_accepted set_country_flag = pact_vi_north_split start_civil_war = { ideology = democratic size = 0.22 states = { 149 } } ai_chance = { factor = 8 } }
+ option = { name = pact_vi.6.3 trigger = { NOT = { has_country_flag = pact_vi_north_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.106
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_north_pending set_country_flag = pact_vi_north_expired  }
+ trigger = { has_country_flag = pact_vi_north_pending }
+}
+
+country_event = {
+ id = pact_vi.19
+ is_triggered_only = yes
+ title = pact_vi.19.t
+ desc = pact_vi.19.d
+ option = { name = pact_vi.19.0 trigger = { has_country_flag = pact_vi_dock_counter_pending NOT = { has_war_with = QIM } QIM = { controls_state = 432 } } clr_country_flag = pact_vi_dock_counter_pending set_country_flag = pact_vi_dock_counter_accepted QDN = { set_country_flag = pact_vi_south_deal clr_country_flag = pact_vi_south_refused add_timed_idea = { idea = pact_vi_one_yard days = 180 } add_timed_idea = { idea = pact_vi_dock_repair days = 180 } } QIM = { set_country_flag = pact_vi_south_deal add_timed_idea = { idea = pact_vi_paid_order days = 180 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.19.1 trigger = { has_country_flag = pact_vi_dock_counter_pending  } clr_country_flag = pact_vi_dock_counter_pending set_country_flag = pact_vi_dock_counter_refused clr_country_flag = pact_vi_south_refused ai_chance = { factor = 30 } }
+ option = { name = pact_vi.19.2 trigger = { NOT = { has_country_flag = pact_vi_dock_counter_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.119
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_dock_counter_pending set_country_flag = pact_vi_dock_counter_expired  }
+ trigger = { has_country_flag = pact_vi_dock_counter_pending }
+}
+
+country_event = {
+ id = pact_vi.5
+ is_triggered_only = yes
+ title = pact_vi.5.t
+ desc = pact_vi.5.d
+ option = { name = pact_vi.5.0 trigger = { has_country_flag = pact_vi_south_pending controls_state = 432 NOT = { has_war_with = QDN } } clr_country_flag = pact_vi_south_pending set_country_flag = pact_vi_south_accepted if = { limit = { QDN = { exists = yes NOT = { has_country_flag = pact_vi_dock_counter_pending } NOT = { OR = { has_country_flag = pact_vi_dock_counter_accepted has_country_flag = pact_vi_dock_counter_refused has_country_flag = pact_vi_dock_counter_expired } } } } QDN = { set_country_flag = pact_vi_dock_counter_pending country_event = { id = pact_vi.19 } country_event = { id = pact_vi.119 days = 7 } } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.5.1 trigger = { has_country_flag = pact_vi_south_pending controls_state = 432 NOT = { has_war_with = QDN } has_country_flag = pact_vi_sole_rule QDN = { has_country_flag = pact_vi_south_ultimatum } } clr_country_flag = pact_vi_south_pending set_country_flag = pact_vi_south_accepted set_country_flag = pact_vi_brother_order country_event = { id = pact_vi.43 } country_event = { id = pact_vi.23 days = 7 } ai_chance = { factor = 4 } }
+ option = { name = pact_vi.5.2 trigger = { has_country_flag = pact_vi_south_pending  } clr_country_flag = pact_vi_south_pending set_country_flag = pact_vi_south_refused QDN = { if = { limit = { has_country_flag = pact_vi_south_ultimatum } set_country_flag = pact_vi_south_refused if = { limit = { QDN = { exists = yes NOT = { has_country_flag = pact_vi_north_pending } NOT = { OR = { has_country_flag = pact_vi_north_accepted has_country_flag = pact_vi_north_refused has_country_flag = pact_vi_north_expired } } } } QDN = { set_country_flag = pact_vi_north_pending country_event = { id = pact_vi.6 } country_event = { id = pact_vi.106 days = 7 } } } } } ai_chance = { factor = 45 } }
+ option = { name = pact_vi.5.3 trigger = { NOT = { has_country_flag = pact_vi_south_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.105
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_south_pending set_country_flag = pact_vi_south_expired  }
+ trigger = { has_country_flag = pact_vi_south_pending }
+}
+
+country_event = {
+ id = pact_vi.11
+ is_triggered_only = yes
+ title = pact_vi.11.t
+ desc = pact_vi.11.d
+ option = { name = pact_vi.11.0 trigger = { has_country_flag = pact_vi_steel_north_pending NOT = { has_country_flag = pact_vi_repair_paid } QDV = { check_variable = { pact_vi_steel > 0 } } } clr_country_flag = pact_vi_steel_north_pending set_country_flag = pact_vi_steel_north_accepted set_country_flag = pact_vi_repair_paid remove_ideas = pact_vi_repair_debt QDV = { subtract_from_variable = { pact_vi_steel = 1 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.11.1 trigger = { has_country_flag = pact_vi_steel_north_pending  } clr_country_flag = pact_vi_steel_north_pending set_country_flag = pact_vi_steel_north_refused  ai_chance = { factor = 20 } }
+ option = { name = pact_vi.11.2 trigger = { NOT = { has_country_flag = pact_vi_steel_north_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.111
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_steel_north_pending set_country_flag = pact_vi_steel_north_expired  }
+ trigger = { has_country_flag = pact_vi_steel_north_pending }
+}
+
+country_event = {
+ id = pact_vi.12
+ is_triggered_only = yes
+ title = pact_vi.12.t
+ desc = pact_vi.12.d
+ option = { name = pact_vi.12.0 trigger = { has_country_flag = pact_vi_steel_south_pending controls_state = 457 QDV = { check_variable = { pact_vi_steel > 0 } } } clr_country_flag = pact_vi_steel_south_pending set_country_flag = pact_vi_steel_south_accepted QDV = { subtract_from_variable = { pact_vi_steel = 1 } } country_event = { id = pact_vi.24 days = 35 } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.12.1 trigger = { has_country_flag = pact_vi_steel_south_pending  } clr_country_flag = pact_vi_steel_south_pending set_country_flag = pact_vi_steel_south_refused  ai_chance = { factor = 20 } }
+ option = { name = pact_vi.12.2 trigger = { NOT = { has_country_flag = pact_vi_steel_south_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.112
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_steel_south_pending set_country_flag = pact_vi_steel_south_expired  }
+ trigger = { has_country_flag = pact_vi_steel_south_pending }
+}
+
+country_event = {
+ id = pact_vi.1
+ is_triggered_only = yes
+ title = pact_vi.1.t
+ desc = pact_vi.1.d
+ trigger = { check_variable = { pact_vi_steel > 0 } }
+ immediate = { clr_country_flag = pact_vi_steel_panel set_country_flag = pact_vi_steel_discussed }
+ option = { name = pact_vi.1.0 trigger = { QDN = { has_country_flag = pact_vi_north_request NOT = { has_country_flag = pact_vi_repair_paid } NOT = { OR = { has_country_flag = pact_vi_steel_north_accepted has_country_flag = pact_vi_steel_north_refused has_country_flag = pact_vi_steel_north_expired } } } } if = { limit = { QDN = { exists = yes NOT = { has_country_flag = pact_vi_steel_north_pending } NOT = { OR = { has_country_flag = pact_vi_steel_north_accepted has_country_flag = pact_vi_steel_north_refused has_country_flag = pact_vi_steel_north_expired } } } } QDN = { set_country_flag = pact_vi_steel_north_pending country_event = { id = pact_vi.11 } country_event = { id = pact_vi.111 days = 7 } } } ai_chance = { factor = 75 } }
+ option = { name = pact_vi.1.1 trigger = { QIM = { has_country_flag = pact_vi_oil_request NOT = { OR = { has_country_flag = pact_vi_steel_south_accepted has_country_flag = pact_vi_steel_south_refused has_country_flag = pact_vi_steel_south_expired } } } } if = { limit = { QIM = { exists = yes NOT = { has_country_flag = pact_vi_steel_south_pending } NOT = { OR = { has_country_flag = pact_vi_steel_south_accepted has_country_flag = pact_vi_steel_south_refused has_country_flag = pact_vi_steel_south_expired } } } } QIM = { set_country_flag = pact_vi_steel_south_pending country_event = { id = pact_vi.12 } country_event = { id = pact_vi.112 days = 14 } } } ai_chance = { factor = 65 } }
+ option = { name = pact_vi.1.2  ai_chance = { factor = 15 } }
+}
+
+country_event = {
+ id = pact_vi.13
+ is_triggered_only = yes
+ title = pact_vi.13.t
+ desc = pact_vi.13.d
+ option = { name = pact_vi.13.0 trigger = { has_country_flag = pact_vi_oath_reply_pending NOT = { has_war_with = QDN } } clr_country_flag = pact_vi_oath_reply_pending set_country_flag = pact_vi_oath_reply_accepted if = { limit = { QDN = { has_country_flag = pact_vi_oath_charter } } set_country_flag = pact_vi_charter_agreed QDN = { set_country_flag = pact_vi_charter_agreed } } else = { if = { limit = { QDN = { has_country_flag = pact_vi_oath_personal } } set_country_flag = pact_vi_oath_agreed QDN = { set_country_flag = pact_vi_oath_agreed } } else = { set_country_flag = pact_vi_observer_agreed QDN = { set_country_flag = pact_vi_observer_agreed } } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.13.1 trigger = { has_country_flag = pact_vi_oath_reply_pending  } clr_country_flag = pact_vi_oath_reply_pending set_country_flag = pact_vi_oath_reply_accepted set_country_flag = pact_vi_observer_agreed QDN = { set_country_flag = pact_vi_observer_agreed } ai_chance = { factor = 25 } }
+ option = { name = pact_vi.13.2 trigger = { has_country_flag = pact_vi_oath_reply_pending  } clr_country_flag = pact_vi_oath_reply_pending set_country_flag = pact_vi_oath_reply_refused QDN = { set_country_flag = pact_vi_oath_failed } ai_chance = { factor = 15 } }
+ option = { name = pact_vi.13.3 trigger = { NOT = { has_country_flag = pact_vi_oath_reply_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.113
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_oath_reply_pending set_country_flag = pact_vi_oath_reply_expired QDN = { set_country_flag = pact_vi_oath_failed } }
+ trigger = { has_country_flag = pact_vi_oath_reply_pending }
+}
+
+country_event = {
+ id = pact_vi.2
+ is_triggered_only = yes
+ title = pact_vi.2.t
+ desc = pact_vi.2.d
+ option = { name = pact_vi.2.0 trigger = { has_country_flag = pact_vi_oath_pending has_government = democratic } clr_country_flag = pact_vi_oath_pending set_country_flag = pact_vi_oath_accepted set_country_flag = pact_vi_oath_charter if = { limit = { QDV = { exists = yes NOT = { has_country_flag = pact_vi_oath_reply_pending } NOT = { OR = { has_country_flag = pact_vi_oath_reply_accepted has_country_flag = pact_vi_oath_reply_refused has_country_flag = pact_vi_oath_reply_expired } } } } QDV = { set_country_flag = pact_vi_oath_reply_pending country_event = { id = pact_vi.13 } country_event = { id = pact_vi.113 days = 14 } } } ai_chance = { factor = 75 } }
+ option = { name = pact_vi.2.1 trigger = { has_country_flag = pact_vi_oath_pending  } clr_country_flag = pact_vi_oath_pending set_country_flag = pact_vi_oath_accepted set_country_flag = pact_vi_oath_personal if = { limit = { QDV = { exists = yes NOT = { has_country_flag = pact_vi_oath_reply_pending } NOT = { OR = { has_country_flag = pact_vi_oath_reply_accepted has_country_flag = pact_vi_oath_reply_refused has_country_flag = pact_vi_oath_reply_expired } } } } QDV = { set_country_flag = pact_vi_oath_reply_pending country_event = { id = pact_vi.13 } country_event = { id = pact_vi.113 days = 14 } } } ai_chance = { factor = 25 } }
+ option = { name = pact_vi.2.2 trigger = { has_country_flag = pact_vi_oath_pending  } clr_country_flag = pact_vi_oath_pending set_country_flag = pact_vi_oath_accepted set_country_flag = pact_vi_oath_observer if = { limit = { QDV = { exists = yes NOT = { has_country_flag = pact_vi_oath_reply_pending } NOT = { OR = { has_country_flag = pact_vi_oath_reply_accepted has_country_flag = pact_vi_oath_reply_refused has_country_flag = pact_vi_oath_reply_expired } } } } QDV = { set_country_flag = pact_vi_oath_reply_pending country_event = { id = pact_vi.13 } country_event = { id = pact_vi.113 days = 14 } } } ai_chance = { factor = 20 } }
+ option = { name = pact_vi.2.3 trigger = { NOT = { has_country_flag = pact_vi_oath_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.102
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_oath_pending set_country_flag = pact_vi_oath_expired set_country_flag = pact_vi_oath_failed }
+ trigger = { has_country_flag = pact_vi_oath_pending }
+}
+
+country_event = {
+ id = pact_vi.3
+ is_triggered_only = yes
+ title = pact_vi.3.t
+ desc = pact_vi.3.d
+ option = { name = pact_vi.3.0 trigger = { has_country_flag = pact_vi_scope_pending  } clr_country_flag = pact_vi_scope_pending set_country_flag = pact_vi_scope_accepted set_country_flag = pact_vi_defensive_scope QDN = { set_country_flag = pact_vi_defensive_scope } if = { limit = { is_in_faction = no QDN = { is_in_faction = no } NOT = { has_war_with = QDN } } create_faction = "Пакт двух печатей" add_to_faction = QDN } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.3.1 trigger = { has_country_flag = pact_vi_scope_pending  } clr_country_flag = pact_vi_scope_pending set_country_flag = pact_vi_scope_refused add_timed_idea = { idea = pact_vi_observers days = 90 } ai_chance = { factor = 30 } }
+ option = { name = pact_vi.3.2 trigger = { NOT = { has_country_flag = pact_vi_scope_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.103
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_scope_pending set_country_flag = pact_vi_scope_expired  }
+ trigger = { has_country_flag = pact_vi_scope_pending }
+}
+
+country_event = {
+ id = pact_vi.14
+ is_triggered_only = yes
+ title = pact_vi.14.t
+ desc = pact_vi.14.d
+ option = { name = pact_vi.14.0 trigger = { has_country_flag = pact_vi_transit_pending QIM = { has_equipment = { motorized_equipment > 29 } } NOT = { has_war_with = QIM } } clr_country_flag = pact_vi_transit_pending set_country_flag = pact_vi_transit_accepted QIM = { add_equipment_to_stockpile = { type = motorized_equipment amount = -30 producer = ROOT } QAR = { add_equipment_to_stockpile = { type = motorized_equipment amount = 30 producer = ROOT } } set_country_flag = { flag = pact_vi_oil_corridor days = 180 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.14.1 trigger = { has_country_flag = pact_vi_transit_pending  } clr_country_flag = pact_vi_transit_pending set_country_flag = pact_vi_transit_refused QIM = { set_country_flag = { flag = pact_vi_local_stores days = 30 } } ai_chance = { factor = 25 } }
+ option = { name = pact_vi.14.2 trigger = { NOT = { has_country_flag = pact_vi_transit_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.114
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_transit_pending set_country_flag = pact_vi_transit_expired QIM = { set_country_flag = { flag = pact_vi_local_stores days = 30 } } }
+ trigger = { has_country_flag = pact_vi_transit_pending }
+}
+
+country_event = {
+ id = pact_vi.15
+ is_triggered_only = yes
+ title = pact_vi.15.t
+ desc = pact_vi.15.d
+ option = { name = pact_vi.15.0 trigger = { has_country_flag = pact_vi_optics_pending  } clr_country_flag = pact_vi_optics_pending set_country_flag = pact_vi_optics_accepted add_timed_idea = { idea = pact_vi_one_yard days = 35 } country_event = { id = pact_vi.25 days = 35 } QIM = { country_event = { id = pact_vi.26 days = 35 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.15.1 trigger = { has_country_flag = pact_vi_optics_pending  } clr_country_flag = pact_vi_optics_pending set_country_flag = pact_vi_optics_refused QIM = { country_event = { id = pact_vi.27 } } ai_chance = { factor = 30 } }
+ option = { name = pact_vi.15.2 trigger = { NOT = { has_country_flag = pact_vi_optics_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.115
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_optics_pending set_country_flag = pact_vi_optics_expired QIM = { country_event = { id = pact_vi.27 } } }
+ trigger = { has_country_flag = pact_vi_optics_pending }
+}
+
+country_event = {
+ id = pact_vi.16
+ is_triggered_only = yes
+ title = pact_vi.16.t
+ desc = pact_vi.16.d
+ option = { name = pact_vi.16.0 trigger = { has_country_flag = pact_vi_mad_help_pending  } clr_country_flag = pact_vi_mad_help_pending set_country_flag = pact_vi_mad_help_accepted set_country_flag = pact_vi_mad_help_ready ai_chance = { factor = 60 } }
+ option = { name = pact_vi.16.1 trigger = { has_country_flag = pact_vi_mad_help_pending  } clr_country_flag = pact_vi_mad_help_pending set_country_flag = pact_vi_mad_help_refused QMD = { clr_country_flag = pact_vi_reserved_for_imran } ai_chance = { factor = 20 } }
+ option = { name = pact_vi.16.2 trigger = { NOT = { has_country_flag = pact_vi_mad_help_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.116
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_mad_help_pending set_country_flag = pact_vi_mad_help_expired  }
+ trigger = { has_country_flag = pact_vi_mad_help_pending }
+}
+
+country_event = {
+ id = pact_vi.17
+ is_triggered_only = yes
+ title = pact_vi.17.t
+ desc = pact_vi.17.d
+ option = { name = pact_vi.17.0 trigger = { has_country_flag = pact_vi_mad_dock_pending NOT = { has_country_flag = pact_vi_repair_paid } } clr_country_flag = pact_vi_mad_dock_pending set_country_flag = pact_vi_mad_dock_accepted set_country_flag = pact_vi_repair_paid remove_ideas = pact_vi_repair_debt add_timed_idea = { idea = pact_vi_help_repair days = 120 } QMD = { clr_country_flag = pact_vi_mobile_reserve 1 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes province = 77 } } } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.17.1 trigger = { has_country_flag = pact_vi_mad_dock_pending  } clr_country_flag = pact_vi_mad_dock_pending set_country_flag = pact_vi_mad_dock_refused  ai_chance = { factor = 20 } }
+ option = { name = pact_vi.17.2 trigger = { NOT = { has_country_flag = pact_vi_mad_dock_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.117
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_mad_dock_pending set_country_flag = pact_vi_mad_dock_expired  }
+ trigger = { has_country_flag = pact_vi_mad_dock_pending }
+}
+
+country_event = {
+ id = pact_vi.18
+ is_triggered_only = yes
+ title = pact_vi.18.t
+ desc = pact_vi.18.d
+ option = { name = pact_vi.18.0 trigger = { has_country_flag = pact_vi_adam_steel_pending NOT = { has_war_with = QAD } } clr_country_flag = pact_vi_adam_steel_pending set_country_flag = pact_vi_adam_steel_accepted set_country_flag = pact_vi_repair_paid remove_ideas = pact_vi_repair_debt add_timed_idea = { idea = pact_vi_one_yard days = 180 } QAD = { add_timed_idea = { idea = pact_vi_paid_order days = 180 } set_country_flag = { flag = pact_vi_adam_trade_active days = 180 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.18.1 trigger = { has_country_flag = pact_vi_adam_steel_pending  } clr_country_flag = pact_vi_adam_steel_pending set_country_flag = pact_vi_adam_steel_refused  ai_chance = { factor = 25 } }
+ option = { name = pact_vi.18.2 trigger = { NOT = { has_country_flag = pact_vi_adam_steel_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.118
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_adam_steel_pending set_country_flag = pact_vi_adam_steel_expired  }
+ trigger = { has_country_flag = pact_vi_adam_steel_pending }
+}
+
+country_event = {
+ id = pact_vi.9
+ is_triggered_only = yes
+ title = pact_vi.9.t
+ desc = pact_vi.9.d
+ option = { name = pact_vi.9.0 trigger = { has_country_flag = pact_vi_west_pending controls_state = 267 } clr_country_flag = pact_vi_west_pending set_country_flag = pact_vi_west_accepted QAD = { add_timed_idea = { idea = pact_vi_dock_repair days = 180 } clr_country_flag = pact_vi_west_refused } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.9.1 trigger = { has_country_flag = pact_vi_west_pending  } clr_country_flag = pact_vi_west_pending set_country_flag = pact_vi_west_mediation QAD = { if = { limit = { QDN = { exists = yes NOT = { has_country_flag = pact_vi_adam_steel_pending } NOT = { OR = { has_country_flag = pact_vi_adam_steel_accepted has_country_flag = pact_vi_adam_steel_refused has_country_flag = pact_vi_adam_steel_expired } } } } QDN = { set_country_flag = pact_vi_adam_steel_pending country_event = { id = pact_vi.18 } country_event = { id = pact_vi.118 days = 14 } } } } ai_chance = { factor = 55 } }
+ option = { name = pact_vi.9.2 trigger = { has_country_flag = pact_vi_west_pending  } clr_country_flag = pact_vi_west_pending set_country_flag = pact_vi_west_refused QAD = { set_country_flag = pact_vi_west_refused } QDV = { set_country_flag = pact_vi_western_warning } add_timed_idea = { idea = pact_vi_escort days = 90 } ai_chance = { factor = 45 } }
+ option = { name = pact_vi.9.3 trigger = { NOT = { has_country_flag = pact_vi_west_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.109
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_west_pending set_country_flag = pact_vi_west_expired  }
+ trigger = { has_country_flag = pact_vi_west_pending }
+}
+
+country_event = {
+ id = pact_vi.20
+ is_triggered_only = yes
+ title = pact_vi.20.t
+ desc = pact_vi.20.d
+ option = { name = pact_vi.20.0 trigger = { has_country_flag = pact_vi_maxim_pending  } clr_country_flag = pact_vi_maxim_pending set_country_flag = pact_vi_maxim_accepted QMD = { set_country_flag = pact_vi_maxim_public } QOT = { add_ideas = pact_vi_order_defence } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.20.1 trigger = { has_country_flag = pact_vi_maxim_pending  } clr_country_flag = pact_vi_maxim_pending set_country_flag = pact_vi_maxim_refused QMD = { set_country_flag = pact_vi_maxim_declined } ai_chance = { factor = 25 } }
+ option = { name = pact_vi.20.2 trigger = { NOT = { has_country_flag = pact_vi_maxim_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.120
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_maxim_pending set_country_flag = pact_vi_maxim_expired  }
+ trigger = { has_country_flag = pact_vi_maxim_pending }
+}
+
+country_event = {
+ id = pact_vi.21
+ is_triggered_only = yes
+ title = pact_vi.21.t
+ desc = pact_vi.21.d
+ option = { name = pact_vi.21.0 trigger = { has_country_flag = pact_vi_imran_aid_pending controls_state = 432 } clr_country_flag = pact_vi_imran_aid_pending set_country_flag = pact_vi_imran_aid_accepted country_event = { id = pact_vi.28 days = 35 } QDV = { if = { limit = { has_equipment = { infantry_equipment > 499 } } add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT } QIM = { add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT } } } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.21.1 trigger = { has_country_flag = pact_vi_imran_aid_pending  } clr_country_flag = pact_vi_imran_aid_pending set_country_flag = pact_vi_imran_aid_refused  ai_chance = { factor = 25 } }
+ option = { name = pact_vi.21.2 trigger = { NOT = { has_country_flag = pact_vi_imran_aid_pending } }  ai_chance = { factor = 1 } }
+}
+
+country_event = {
+ id = pact_vi.121
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_imran_aid_pending set_country_flag = pact_vi_imran_aid_expired  }
+ trigger = { has_country_flag = pact_vi_imran_aid_pending }
+}
+
+country_event = {
+ id = pact_vi.4
+ is_triggered_only = yes
+ title = pact_vi.4.t
+ desc = pact_vi.4.d
+ option = { name = pact_vi.4.0 set_country_flag = pact_vi_promise_imran ai_chance = { factor = 60 } }
+ option = { name = pact_vi.4.1 set_country_flag = pact_vi_promise_daniyal ai_chance = { factor = 45 } }
+ option = { name = pact_vi.4.2 set_country_flag = pact_vi_promise_home ai_chance = { factor = 30 } }
+}
+
+country_event = {
+ id = pact_vi.7
+ is_triggered_only = yes
+ title = pact_vi.7.t
+ desc = pact_vi.7.d
+ option = { name = pact_vi.7.0 trigger = { has_country_flag = pact_vi_maxim_public } set_country_flag = pact_vi_pass_mediation QZK = { country_event = { id = pact_vi.29 } } ai_chance = { factor = 70 } }
+ option = { name = pact_vi.7.1 set_country_flag = pact_vi_pass_ready QOT = { add_timed_idea = { idea = pact_vi_pass_defence days = 45 } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.7.2 set_country_flag = pact_vi_evacuation_requested ai_chance = { factor = 45 } }
+}
+
+country_event = {
+ id = pact_vi.8
+ is_triggered_only = yes
+ title = pact_vi.8.t
+ desc = pact_vi.8.d
+ option = { name = pact_vi.8.0 trigger = { OR = { has_equipment = { light_tank_chassis_0 > 29 } has_equipment = { light_tank_chassis_1 > 29 } has_equipment = { gw_tank_equipment > 29 } has_equipment = { light_tank_equipment_1 > 29 } has_equipment = { medium_tank_chassis_1 > 29 } has_equipment = { medium_tank_equipment_1 > 29 } } } QMK = { country_event = { id = pact_vi.30 } } ai_chance = { factor = 35 } }
+ option = { name = pact_vi.8.1 army_experience = 15 ai_chance = { factor = 70 } }
+ option = { name = pact_vi.8.2 trigger = { has_equipment = { motorized_equipment > 39 } has_country_flag = pact_vi_public_report } QMK = { country_event = { id = pact_vi.31 } } ai_chance = { factor = 50 } }
+}
+
+country_event = {
+ id = pact_vi.10
+ is_triggered_only = yes
+ title = pact_vi.10.t
+ desc = pact_vi.10.d
+ trigger = { QDV = { has_country_flag = pact_vi_cargo_sailing } }
+ option = { name = pact_vi.10.0 QDV = { set_country_flag = pact_vi_cargo_frozen set_country_flag = pact_vi_cargo_hearing country_event = { id = pact_vi.32 } } ai_chance = { factor = 70 } }
+ option = { name = pact_vi.10.1 QDV = { country_event = { id = pact_vi.32 } } ai_chance = { factor = 55 } }
+ option = { name = pact_vi.10.2 QDV = { set_country_flag = pact_vi_cargo_recorded } ai_chance = { factor = 35 } }
+}
+
+country_event = {
+ id = pact_vi.22
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { add_stability = 0.06 }
+}
+
+country_event = {
+ id = pact_vi.23
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_brother_order if = { limit = { has_country_flag = pact_vi_brother_recall } set_country_flag = pact_vi_brothers_restored } else = { if = { limit = { has_country_flag = pact_vi_brother_order_confirmed has_civil_war = no controls_state = 457 NOT = { capital_scope = { state = 457 } } } set_country_flag = pact_vi_brother_split start_civil_war = { ideology = democratic size = 0.18 states = { 457 } } } else = { add_timed_idea = { idea = pact_vi_strike days = 21 } country_event = { id = pact_vi.33 days = 21 } } } }
+ trigger = { has_country_flag = pact_vi_brother_order }
+}
+
+country_event = {
+ id = pact_vi.24
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { if = { limit = { controls_state = 457 } set_country_flag = pact_vi_second_terminal 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes } } } QDV = { add_timed_idea = { idea = pact_vi_paid_order days = 90 } } } }
+}
+
+country_event = {
+ id = pact_vi.25
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { add_tech_bonus = { bonus = 1 uses = 1 category = radar_tech } }
+}
+
+country_event = {
+ id = pact_vi.26
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 1 instant_build = yes } } } }
+}
+
+country_event = {
+ id = pact_vi.27
+ is_triggered_only = yes
+ title = pact_vi.27.t
+ desc = pact_vi.27.d
+ option = { name = pact_vi.27.0 trigger = { has_political_power > 34 } add_political_power = -35 country_event = { id = pact_vi.26 days = 60 } ai_chance = { factor = 55 } }
+ option = { name = pact_vi.27.1  ai_chance = { factor = 35 } }
+}
+
+country_event = {
+ id = pact_vi.28
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 4351 } } } }
+}
+
+country_event = {
+ id = pact_vi.29
+ is_triggered_only = yes
+ title = pact_vi.29.t
+ desc = pact_vi.29.d
+ option = { name = pact_vi.29.0 army_experience = -15 QMK = { army_experience = -15 } QMD = { set_country_flag = pact_vi_pass_peace } ai_chance = { factor = 65 } }
+ option = { name = pact_vi.29.1 QMD = { set_country_flag = pact_vi_pass_ready } ai_chance = { factor = 35 } }
+}
+
+country_event = {
+ id = pact_vi.30
+ is_triggered_only = yes
+ title = pact_vi.30.t
+ desc = pact_vi.30.d
+ option = { name = pact_vi.30.0 trigger = { QAD = { OR = { has_equipment = { light_tank_chassis_0 > 29 } has_equipment = { light_tank_chassis_1 > 29 } has_equipment = { gw_tank_equipment > 29 } has_equipment = { light_tank_equipment_1 > 29 } has_equipment = { medium_tank_chassis_1 > 29 } has_equipment = { medium_tank_equipment_1 > 29 } } } } QAD = { if = { limit = { has_equipment = { light_tank_chassis_0 > 29 } } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 30 producer = ROOT } } } else = { if = { limit = { has_equipment = { light_tank_chassis_1 > 29 } } add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 30 producer = ROOT } } } else = { if = { limit = { has_equipment = { gw_tank_equipment > 29 } } add_equipment_to_stockpile = { type = gw_tank_equipment amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 30 producer = ROOT } } } else = { if = { limit = { has_equipment = { light_tank_equipment_1 > 29 } } add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 30 producer = ROOT } } } else = { if = { limit = { has_equipment = { medium_tank_chassis_1 > 29 } } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 30 producer = ROOT } } } else = { if = { limit = { has_equipment = { medium_tank_equipment_1 > 29 } } add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = -30 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 30 producer = ROOT } } } } } } } } } ai_chance = { factor = 65 } }
+ option = { name = pact_vi.30.1  ai_chance = { factor = 35 } }
+}
+
+country_event = {
+ id = pact_vi.31
+ is_triggered_only = yes
+ title = pact_vi.31.t
+ desc = pact_vi.31.d
+ option = { name = pact_vi.31.0 trigger = { QAD = { has_equipment = { motorized_equipment > 39 } } } QAD = { add_equipment_to_stockpile = { type = motorized_equipment amount = -40 producer = ROOT } QMK = { add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ROOT } } } ai_chance = { factor = 60 } }
+ option = { name = pact_vi.31.1  ai_chance = { factor = 40 } }
+}
+
+country_event = {
+ id = pact_vi.32
+ is_triggered_only = yes
+ title = pact_vi.32.t
+ desc = pact_vi.32.d
+ trigger = { has_country_flag = pact_vi_cargo_sailing }
+ option = { name = pact_vi.32.0 trigger = { has_political_power > 39 } add_political_power = -40 set_country_flag = pact_vi_cargo_recalled set_country_flag = pact_vi_cargo_hearing ai_chance = { factor = 60 } }
+ option = { name = pact_vi.32.1 set_country_flag = pact_vi_cargo_recalled ai_chance = { factor = 35 } }
+ option = { name = pact_vi.32.2 set_country_flag = pact_vi_cargo_hearing ai_chance = { factor = 20 } }
+}
+
+country_event = {
+ id = pact_vi.33
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { set_country_flag = pact_vi_brothers_restored clr_country_flag = pact_vi_sole_rule }
+}
+
+country_event = {
+ id = pact_vi.34
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { if = { limit = { NOT = { has_country_flag = pact_vi_repair_paid } } add_ideas = pact_vi_repair_debt } }
+}
+
+country_event = {
+ id = pact_vi.35
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { 149 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = dockyard level = 1 instant_build = yes } } } add_ideas = pact_vi_north_workshop }
+}
+
+country_event = {
+ id = pact_vi.36
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { add_to_variable = { pact_vi_steel = 1 } add_timed_idea = { idea = pact_vi_tin_work days = 35 } if = { limit = { check_variable = { pact_vi_steel > 0 } OR = { QDN = { has_country_flag = pact_vi_north_request NOT = { has_country_flag = pact_vi_repair_paid } } QIM = { has_country_flag = pact_vi_oil_request } } NOT = { QDN = { has_country_flag = pact_vi_steel_north_pending } } NOT = { QIM = { has_country_flag = pact_vi_steel_south_pending } } NOT = { has_country_flag = pact_vi_steel_panel } } set_country_flag = pact_vi_steel_panel country_event = { id = pact_vi.1 } } }
+}
+
+country_event = {
+ id = pact_vi.37
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_cargo_sailing if = { limit = { OR = { has_country_flag = pact_vi_cargo_recalled has_country_flag = pact_vi_cargo_frozen NOT = { QDN = { exists = yes } } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment amount = 20 producer = ROOT } } else = { QDN = { add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment amount = 20 producer = ROOT } add_timed_idea = { idea = pact_vi_delivery days = 45 } } set_country_flag = pact_vi_cargo_delivered country_event = { id = pact_vi.38 days = 14 } } }
+}
+
+country_event = {
+ id = pact_vi.38
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { set_country_flag = pact_vi_cargo_hearing }
+}
+
+country_event = {
+ id = pact_vi.39
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { if = { limit = { controls_state = 304 } if = { limit = { has_tech = gwtank_chassis } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 30 producer = ROOT } } else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 30 producer = ROOT } } set_country_flag = pact_vi_tank_order_delivered } else = { clr_country_flag = pact_vi_tank_order_started } }
+}
+
+country_event = {
+ id = pact_vi.40
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { if = { limit = { has_country_flag = pact_vi_garrison_model_0 } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_0 } if = { limit = { has_country_flag = pact_vi_garrison_model_1 } add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_1 } if = { limit = { has_country_flag = pact_vi_garrison_model_2 } add_equipment_to_stockpile = { type = gw_tank_equipment amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_2 } if = { limit = { has_country_flag = pact_vi_garrison_model_3 } add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_3 } if = { limit = { has_country_flag = pact_vi_garrison_model_4 } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_4 } if = { limit = { has_country_flag = pact_vi_garrison_model_5 } add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 30 producer = ROOT } clr_country_flag = pact_vi_garrison_model_5 } set_country_flag = pact_vi_guard_finished }
+}
+
+country_event = {
+ id = pact_vi.41
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { if = { limit = { has_equipment = { light_tank_chassis_0 > 29 } } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_0 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { has_equipment = { light_tank_chassis_1 > 29 } } add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_1 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { has_equipment = { gw_tank_equipment > 29 } } add_equipment_to_stockpile = { type = gw_tank_equipment amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_2 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { has_equipment = { light_tank_equipment_1 > 29 } } add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_3 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { has_equipment = { medium_tank_chassis_1 > 29 } } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_4 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { has_equipment = { medium_tank_equipment_1 > 29 } } add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = -30 producer = ROOT } set_country_flag = pact_vi_garrison_model_5 set_country_flag = pact_vi_guard_ready country_event = { id = pact_vi.40 days = 60 } } else = { if = { limit = { controls_state = 304 has_civil_war = no NOT = { capital_scope = { state = 304 } } } set_country_flag = pact_vi_adam_split start_civil_war = { ideology = communism size = 0.18 states = { 304 } } } else = { add_timed_idea = { idea = pact_vi_strike days = 21 } set_country_flag = pact_vi_public_report } } } } } } } }
+ trigger = { NOT = { has_country_flag = pact_vi_public_report } }
+}
+
+country_event = {
+ id = pact_vi.42
+ is_triggered_only = yes
+ hidden = yes
+ immediate = { clr_country_flag = pact_vi_oil_guarantee diplomatic_relation = { country = QIM relation = guarantee active = no } }
+ trigger = { has_country_flag = pact_vi_oil_guarantee }
+}
+
+country_event = {
+ id = pact_vi.43
+ is_triggered_only = yes
+ title = pact_vi.43.t
+ desc = pact_vi.43.d
+ trigger = { has_country_flag = pact_vi_brother_order }
+ option = { name = pact_vi.43.0 set_country_flag = pact_vi_brother_recall clr_country_flag = pact_vi_sole_rule remove_ideas = pact_vi_sole_research if = { limit = { has_political_power > 49 } add_political_power = -50 } else = { add_timed_idea = { idea = pact_vi_one_yard days = 90 } } ai_chance = { factor = 65 } }
+ option = { name = pact_vi.43.1 set_country_flag = pact_vi_brother_order_confirmed ai_chance = { factor = 35 } }
+}

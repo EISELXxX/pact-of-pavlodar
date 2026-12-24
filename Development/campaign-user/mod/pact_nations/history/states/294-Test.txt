@@ -1,0 +1,21 @@
+state = {
+    id = 294
+    name = "PACT_STATE_294"
+    manpower = 672000
+    state_category = rural
+    provinces = { 2753 2832 2833 2913 2880 2938 2974 2996 2819 2894 3009 3030 }
+    resources = { aluminium = 4 tungsten = 4 }
+    history = {
+        victory_points = { 2753 1 }
+        victory_points = { 2913 2 }
+        victory_points = { 2894 2 }
+        owner = QMK
+        add_core_of = QMK
+        
+        buildings = {
+            infrastructure = 3
+            
+            
+        }
+    }
+}

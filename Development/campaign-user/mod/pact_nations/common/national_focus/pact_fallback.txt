@@ -1,0 +1,6 @@
+focus_tree = {
+ id = pact_fallback
+ default = yes
+ continuous_focus_position = { x = 50 y = 1170 }
+ shared_focus = pact_x_G01
+}

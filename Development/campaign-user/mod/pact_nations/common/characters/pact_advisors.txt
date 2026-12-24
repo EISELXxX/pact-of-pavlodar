@@ -1,0 +1,300 @@
+characters = {
+ pact_advisor_qdv_01 = {
+  name = pact_advisor_qdv_01
+  portraits = { civilian = { large = "GFX_pact_advisor_qdv_01" small = "GFX_pact_advisor_qdv_01_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qdv_01
+   allowed = { original_tag = QDV }
+   traits = { silent_workhorse }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdv_07 = {
+  name = pact_advisor_qdv_07
+  portraits = { civilian = { large = "GFX_pact_advisor_qdv_07" small = "GFX_pact_advisor_qdv_07_small" } }
+  advisor = {
+   slot = army_chief
+   idea_token = pact_advisor_qdv_07
+   allowed = { original_tag = QDV }
+   traits = { army_chief_offensive_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdv_24 = {
+  name = pact_advisor_qdv_24
+  portraits = { civilian = { large = "GFX_pact_advisor_qdv_24" small = "GFX_pact_advisor_qdv_24_small" } }
+  advisor = {
+   slot = air_chief
+   idea_token = pact_advisor_qdv_24
+   allowed = { original_tag = QDV }
+   traits = { air_chief_reform_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdv_22 = {
+  name = pact_advisor_qdv_22
+  portraits = { civilian = { large = "GFX_pact_advisor_qdv_22" small = "GFX_pact_advisor_qdv_22_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qdv_22
+   allowed = { original_tag = QDV }
+   traits = { army_armored_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdv_13 = {
+  name = pact_advisor_qdv_13
+  portraits = { civilian = { large = "GFX_pact_advisor_qdv_13" small = "GFX_pact_advisor_qdv_13_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qdv_13
+   allowed = { original_tag = QDV }
+   traits = { captain_of_industry }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qad_09 = {
+  name = pact_advisor_qad_09
+  portraits = { civilian = { large = "GFX_pact_advisor_qad_09" small = "GFX_pact_advisor_qad_09_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qad_09
+   allowed = { original_tag = QAD }
+   traits = { silent_workhorse }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qad_23 = {
+  name = pact_advisor_qad_23
+  portraits = { civilian = { large = "GFX_pact_advisor_qad_23" small = "GFX_pact_advisor_qad_23_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qad_23
+   allowed = { original_tag = QAD }
+   traits = { war_industrialist }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qad_26 = {
+  name = pact_advisor_qad_26
+  portraits = { civilian = { large = "GFX_pact_advisor_qad_26" small = "GFX_pact_advisor_qad_26_small" } }
+  advisor = {
+   slot = army_chief
+   idea_token = pact_advisor_qad_26
+   allowed = { original_tag = QAD }
+   traits = { army_chief_defensive_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qad_16 = {
+  name = pact_advisor_qad_16
+  portraits = { civilian = { large = "GFX_pact_advisor_qad_16" small = "GFX_pact_advisor_qad_16_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qad_16
+   allowed = { original_tag = QAD }
+   traits = { army_infantry_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qad_29 = {
+  name = pact_advisor_qad_29
+  portraits = { civilian = { large = "GFX_pact_advisor_qad_29" small = "GFX_pact_advisor_qad_29_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qad_29
+   allowed = { original_tag = QAD }
+   traits = { army_logistics_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdn_04 = {
+  name = pact_advisor_qdn_04
+  portraits = { civilian = { large = "GFX_pact_advisor_qdn_04" small = "GFX_pact_advisor_qdn_04_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qdn_04
+   allowed = { original_tag = QDN }
+   traits = { compassionate_gentleman }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdn_11 = {
+  name = pact_advisor_qdn_11
+  portraits = { civilian = { large = "GFX_pact_advisor_qdn_11" small = "GFX_pact_advisor_qdn_11_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qdn_11
+   allowed = { original_tag = QDN }
+   traits = { captain_of_industry }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdn_03 = {
+  name = pact_advisor_qdn_03
+  portraits = { civilian = { large = "GFX_pact_advisor_qdn_03" small = "GFX_pact_advisor_qdn_03_small" } }
+  advisor = {
+   slot = navy_chief
+   idea_token = pact_advisor_qdn_03
+   allowed = { original_tag = QDN }
+   traits = { navy_chief_maneuver_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdn_12 = {
+  name = pact_advisor_qdn_12
+  portraits = { civilian = { large = "GFX_pact_advisor_qdn_12" small = "GFX_pact_advisor_qdn_12_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qdn_12
+   allowed = { original_tag = QDN }
+   traits = { army_commando_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qdn_20 = {
+  name = pact_advisor_qdn_20
+  portraits = { civilian = { large = "GFX_pact_advisor_qdn_20" small = "GFX_pact_advisor_qdn_20_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qdn_20
+   allowed = { original_tag = QDN }
+   traits = { silent_workhorse }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qim_21 = {
+  name = pact_advisor_qim_21
+  portraits = { civilian = { large = "GFX_pact_advisor_qim_21" small = "GFX_pact_advisor_qim_21_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qim_21
+   allowed = { original_tag = QIM }
+   traits = { silent_workhorse }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qim_27 = {
+  name = pact_advisor_qim_27
+  portraits = { civilian = { large = "GFX_pact_advisor_qim_27" small = "GFX_pact_advisor_qim_27_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qim_27
+   allowed = { original_tag = QIM }
+   traits = { captain_of_industry }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qim_25 = {
+  name = pact_advisor_qim_25
+  portraits = { civilian = { large = "GFX_pact_advisor_qim_25" small = "GFX_pact_advisor_qim_25_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qim_25
+   allowed = { original_tag = QIM }
+   traits = { army_logistics_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qim_02 = {
+  name = pact_advisor_qim_02
+  portraits = { civilian = { large = "GFX_pact_advisor_qim_02" small = "GFX_pact_advisor_qim_02_small" } }
+  advisor = {
+   slot = army_chief
+   idea_token = pact_advisor_qim_02
+   allowed = { original_tag = QIM }
+   traits = { army_chief_offensive_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qmd_18 = {
+  name = pact_advisor_qmd_18
+  portraits = { civilian = { large = "GFX_pact_advisor_qmd_18" small = "GFX_pact_advisor_qmd_18_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qmd_18
+   allowed = { original_tag = QMD }
+   traits = { compassionate_gentleman }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qmd_14 = {
+  name = pact_advisor_qmd_14
+  portraits = { civilian = { large = "GFX_pact_advisor_qmd_14" small = "GFX_pact_advisor_qmd_14_small" } }
+  advisor = {
+   slot = political_advisor
+   idea_token = pact_advisor_qmd_14
+   allowed = { original_tag = QMD }
+   traits = { captain_of_industry }
+   cost = 125
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qmd_17 = {
+  name = pact_advisor_qmd_17
+  portraits = { civilian = { large = "GFX_pact_advisor_qmd_17" small = "GFX_pact_advisor_qmd_17_small" } }
+  advisor = {
+   slot = high_command
+   idea_token = pact_advisor_qmd_17
+   allowed = { original_tag = QMD }
+   traits = { army_commando_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+
+ pact_advisor_qmd_15 = {
+  name = pact_advisor_qmd_15
+  portraits = { civilian = { large = "GFX_pact_advisor_qmd_15" small = "GFX_pact_advisor_qmd_15_small" } }
+  advisor = {
+   slot = army_chief
+   idea_token = pact_advisor_qmd_15
+   allowed = { original_tag = QMD }
+   traits = { army_chief_defensive_2 }
+   cost = 100
+   ai_will_do = { factor = 1 }
+  }
+ }
+}

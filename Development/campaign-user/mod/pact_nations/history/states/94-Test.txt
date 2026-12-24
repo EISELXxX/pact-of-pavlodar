@@ -1,0 +1,19 @@
+state = {
+    id = 94
+    name = "PACT_STATE_94"
+    manpower = 297600
+    state_category = rural
+    provinces = { 718 740 799 744 807 833 841 881 896 736 804 889 }
+    resources = { coal = 3 steel = 2 }
+    history = {
+        victory_points = { 718 2 }
+        owner = QLP
+        add_core_of = QLP
+        
+        buildings = {
+            infrastructure = 2
+            
+            718 = { naval_base = 1 }
+        }
+    }
+}

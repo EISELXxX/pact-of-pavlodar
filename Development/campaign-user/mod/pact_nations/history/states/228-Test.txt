@@ -1,0 +1,27 @@
+state = {
+    id = 228
+    name = "PACT_STATE_228"
+    manpower = 607600
+    state_category = town
+    provinces = { 2081 2141 2186 2146 2231 2159 2239 2156 2250 2118 2155 2253 }
+    resources = { oil = 9 tungsten = 9 }
+    history = {
+        victory_points = { 2250 5 }
+        victory_points = { 2081 5 }
+        victory_points = { 2159 3 }
+        victory_points = { 2231 2 }
+        victory_points = { 2118 2 }
+        owner = QAB
+        add_core_of = QAB
+        
+        buildings = {
+            arms_factory = 1
+            air_base = 1
+            industrial_complex = 1
+            2250 = { naval_base = 1 }
+            infrastructure = 2
+            
+            2081 = { naval_base = 1 }
+        }
+    }
+}

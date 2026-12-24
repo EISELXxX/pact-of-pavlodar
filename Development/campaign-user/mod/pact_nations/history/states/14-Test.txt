@@ -1,0 +1,21 @@
+state = {
+    id = 14
+    name = "PACT_STATE_14"
+    manpower = 833100
+    state_category = town
+    provinces = { 113 129 137 153 159 132 150 120 145 188 151 }
+    resources = { oil = 6 coal = 2 steel = 1 }
+    history = {
+        victory_points = { 153 5 }
+        owner = QDN
+        add_core_of = QDN
+        
+        buildings = {
+            industrial_complex = 2
+            arms_factory = 1
+            infrastructure = 3
+            
+            153 = { naval_base = 1 }
+        }
+    }
+}

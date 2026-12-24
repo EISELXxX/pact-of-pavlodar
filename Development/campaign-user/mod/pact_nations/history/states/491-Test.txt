@@ -1,0 +1,19 @@
+state = {
+    id = 491
+    name = "PACT_STATE_491"
+    manpower = 104900
+    state_category = rural
+    provinces = { 4809 4813 }
+    resources = { rubber = 2 steel = 2 }
+    history = {
+        victory_points = { 4813 1 }
+        owner = QDV
+        add_core_of = QDV
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

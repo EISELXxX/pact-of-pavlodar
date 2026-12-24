@@ -1,0 +1,121 @@
+division_template = {
+ name = "Дивизия охраны Консорциума"
+ division_names_group = QLP_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { engineer = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Моторизованная группа Олимпиад"
+ division_names_group = QLP_PACT_START_2
+ regiments = {
+  motorized = { x = 0 y = 0 }
+  motorized = { x = 0 y = 1 }
+  motorized = { x = 0 y = 2 }
+  motorized = { x = 1 y = 0 }
+  motorized = { x = 1 y = 1 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Лицейский портовый караул"
+ division_names_group = QLP_PACT_START_3
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+ }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 1014
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 2064
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 490
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 286
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 3196
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 1336
+  division_template = "Дивизия охраны Консорциума"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 460
+  division_template = "Моторизованная группа Олимпиад"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 285
+  division_template = "Моторизованная группа Олимпиад"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 1464
+  division_template = "Лицейский портовый караул"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 476
+  division_template = "Лицейский портовый караул"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 2350
+  division_template = "Лицейский портовый караул"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QLP } requested_factories = 2 progress = 0.20 efficiency = 40 }
+}

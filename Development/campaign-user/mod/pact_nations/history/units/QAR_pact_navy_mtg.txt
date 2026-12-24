@@ -1,0 +1,12 @@
+units = {
+ fleet = {
+  name = "Шахская морская стража"
+  naval_base = 4665
+  task_force = {
+   name = "Дозорная эскадра «Три Ковра»"
+   location = 4665
+   ship = { name = "Три Ковра" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAR version_name = "Тип «Три Ковра»" } } }
+   ship = { name = "Арыс" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QAR version_name = "Тип «Три Ковра»" } } }
+  }
+ }
+}

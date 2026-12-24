@@ -1,0 +1,4 @@
+division_template = { name = "Гвардия последнего звонка" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } } }
+units = {
+ division = { name = "Гвардия последнего звонка 1" location = 2487 division_template = "Гвардия последнего звонка" start_experience_factor = 0.15 start_equipment_factor = 1.0 }
+}

@@ -1,0 +1,16 @@
+bookmarks = {
+    bookmark = {
+        name = "PACT_TEST_BOOKMARK"
+        desc = "PACT_TEST_DESC"
+        date = 1936.1.1.12
+        picture = "GFX_select_date_1936"
+        default_country = "QDV"
+        default = yes
+        "QDV" = { ideology = neutrality history = "QDV_PACT_HISTORY" }
+        "QIM" = { ideology = neutrality history = "QIM_PACT_HISTORY" }
+        "QDN" = { ideology = democratic history = "QDN_PACT_HISTORY" }
+        "QAD" = { ideology = communism history = "QAD_PACT_HISTORY" }
+        "QMD" = { ideology = neutrality history = "QMD_PACT_HISTORY" }
+        "---" = { history = "OTHER_GATHERING_STORM_DESC" }
+    }
+}

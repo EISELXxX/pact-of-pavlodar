@@ -1,0 +1,22 @@
+state = {
+    id = 296
+    name = "PACT_STATE_296"
+    manpower = 493700
+    state_category = town
+    provinces = { 2775 2779 2788 2825 2842 2824 2868 2896 2901 2950 2873 2924 }
+    resources = { coal = 6 steel = 6 }
+    history = {
+        victory_points = { 2901 1 }
+        victory_points = { 2842 4 }
+        victory_points = { 2824 2 }
+        owner = QRS
+        add_core_of = QRS
+        
+        buildings = {
+            air_base = 1
+            infrastructure = 3
+            
+            
+        }
+    }
+}

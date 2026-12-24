@@ -1,0 +1,19 @@
+state = {
+    id = 171
+    name = "PACT_STATE_171"
+    manpower = 562000
+    state_category = rural
+    provinces = { 1497 1552 1575 1608 1661 1662 1647 1711 1717 1694 1718 1703 }
+    resources = { oil = 3 steel = 3 }
+    history = {
+        victory_points = { 1497 2 }
+        owner = QZK
+        add_core_of = QZK
+        
+        buildings = {
+            infrastructure = 2
+            
+            1647 = { naval_base = 1 }
+        }
+    }
+}

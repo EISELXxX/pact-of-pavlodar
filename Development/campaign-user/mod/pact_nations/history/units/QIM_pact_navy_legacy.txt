@@ -1,0 +1,13 @@
+units = {
+ fleet = {
+  name = "Королевская эскадра Трёх домов"
+  naval_base = 4739
+  task_force = {
+   name = "Дозорная эскадра «Имран»"
+   location = 4739
+   ship = { name = "Имран" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QIM } } }
+   ship = { name = "Егор" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QIM } } }
+   ship = { name = "Руслан" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QIM } } }
+  }
+ }
+}

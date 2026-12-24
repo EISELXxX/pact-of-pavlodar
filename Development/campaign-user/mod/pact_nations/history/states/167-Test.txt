@@ -1,0 +1,23 @@
+state = {
+    id = 167
+    name = "PACT_STATE_167"
+    manpower = 540100
+    state_category = town
+    provinces = { 1451 1512 1546 1583 1600 1488 1541 1517 1533 1568 1629 1623 }
+    resources = { coal = 5 aluminium = 4 }
+    history = {
+        victory_points = { 1629 4 }
+        victory_points = { 1512 2 }
+        victory_points = { 1541 2 }
+        owner = QTS
+        add_core_of = QTS
+        
+        buildings = {
+            industrial_complex = 1
+            arms_factory = 1
+            infrastructure = 2
+            
+            
+        }
+    }
+}

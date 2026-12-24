@@ -1,0 +1,9 @@
+ideas = { country = {
+pact_waiting_misha = { removal_cost = -1 modifier = { planning_speed = -0.15 } }
+pact_steppe_banners = { removal_cost = -1 modifier = { army_speed_factor = 0.08 supply_consumption_factor = -0.1 } }
+pact_new_pc = { removal_cost = -1 modifier = { research_speed_factor = 0.05 production_factory_max_efficiency_factor = 0.04 } }
+pact_tower_signal = { removal_cost = -1 modifier = { production_factory_max_efficiency_factor = 0.05 } }
+pact_crisis = { removal_cost = -1 modifier = { stability_factor = -0.06 political_power_gain = -0.1 } }
+pact_charter = { removal_cost = -1 modifier = { navy_org_factor = 0.08 stability_factor = 0.03 } }
+pact_observers = { removal_cost = -1 modifier = { navy_org_factor = 0.05 } }
+} }

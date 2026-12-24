@@ -1,0 +1,20 @@
+state = {
+    id = 199
+    name = "PACT_STATE_199"
+    manpower = 302300
+    state_category = rural
+    provinces = { 1817 1875 1876 1954 1951 1964 2082 2096 2144 2153 2133 2196 }
+    resources = { coal = 2 steel = 2 }
+    history = {
+        victory_points = { 1964 1 }
+        victory_points = { 2144 1 }
+        owner = QMD
+        add_core_of = QMD
+        
+        buildings = {
+            infrastructure = 2
+            
+            1875 = { naval_base = 1 }
+        }
+    }
+}

@@ -1,0 +1,2 @@
+pact_x_cabinet = { visible = { tag = QIM has_country_flag = pact_x_senate } }
+pact_x_tournament = { visible = { tag = QDN has_completed_focus = pact_x_D23 } }

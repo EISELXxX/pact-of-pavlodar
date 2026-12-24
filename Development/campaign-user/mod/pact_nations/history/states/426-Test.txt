@@ -1,0 +1,19 @@
+state = {
+    id = 426
+    name = "PACT_STATE_426"
+    manpower = 428500
+    state_category = town
+    provinces = { 4140 4178 4222 4226 4277 4263 4336 4296 4369 4396 4233 4335 }
+    resources = { oil = 5 coal = 4 }
+    history = {
+        victory_points = { 4233 4 }
+        owner = QNR
+        add_core_of = QNR
+        
+        buildings = {
+            infrastructure = 3
+            
+            4226 = { naval_base = 1 }
+        }
+    }
+}

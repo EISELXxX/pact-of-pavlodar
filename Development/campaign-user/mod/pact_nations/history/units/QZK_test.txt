@@ -1,0 +1,290 @@
+division_template = {
+ name = "Новосибирская ударная стрелковая дивизия"
+ division_names_group = QZK_PACT_START_1
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+  infantry = { x = 2 y = 0 }
+  infantry = { x = 2 y = 1 }
+  infantry = { x = 2 y = 2 }
+ }
+ support = { artillery = { x = 0 y = 0 } engineer = { x = 0 y = 1 } }
+}
+
+division_template = {
+ name = "Барнаульская таёжная бригада"
+ division_names_group = QZK_PACT_START_2
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+  infantry = { x = 1 y = 2 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+division_template = {
+ name = "Кедровый конный разъезд"
+ division_names_group = QZK_PACT_START_3
+ regiments = {
+  cavalry = { x = 0 y = 0 }
+  cavalry = { x = 0 y = 1 }
+  cavalry = { x = 0 y = 2 }
+  cavalry = { x = 1 y = 0 }
+  cavalry = { x = 1 y = 1 }
+ }
+ support = { recon = { x = 0 y = 0 } }
+}
+
+units = {
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 1433
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 1479
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 1755
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 1040
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 2249
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 429
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 1577
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 95
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 842
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 10 }
+  location = 1215
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 11 }
+  location = 92
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 12 }
+  location = 135
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 13 }
+  location = 1077
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 14 }
+  location = 528
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 15 }
+  location = 758
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 16 }
+  location = 894
+  division_template = "Новосибирская ударная стрелковая дивизия"
+  start_experience_factor = 0.3
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 1097
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 1100
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 1158
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 1255
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 1413
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 1454
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 7 }
+  location = 1497
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 8 }
+  location = 1632
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 9 }
+  location = 1701
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 10 }
+  location = 1734
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 11 }
+  location = 1838
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 12 }
+  location = 1910
+  division_template = "Барнаульская таёжная бригада"
+  start_experience_factor = 0.22
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 1 }
+  location = 927
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 2 }
+  location = 270
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 3 }
+  location = 121
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 4 }
+  location = 618
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 5 }
+  location = 682
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+ division = {
+  division_name = { is_name_ordered = yes name_order = 6 }
+  location = 785
+  division_template = "Кедровый конный разъезд"
+  start_experience_factor = 0.15
+  start_equipment_factor = 1.0
+ }
+}
+
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_0 creator = QZK } requested_factories = 4 progress = 0.20 efficiency = 40 }
+ add_equipment_production = { equipment = { type = artillery_equipment_1 creator = QZK } requested_factories = 1 progress = 0.20 efficiency = 40 }
+ add_equipment_production = { equipment = { type = support_equipment_1 creator = QZK } requested_factories = 1 progress = 0.20 efficiency = 40 }
+}

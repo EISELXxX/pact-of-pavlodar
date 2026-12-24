@@ -1,0 +1,26 @@
+units = {
+ fleet = {
+  name = "Флот свободных кантонов"
+  naval_base = 2430
+  task_force = {
+   name = "Дозорная эскадра «Уайтхолм»"
+   location = 2430
+   ship = { name = "Уайтхолм" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Белая Кошка" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Монро" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Вельдфьорд" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Голос Кантонов" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Северная Чайка" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QDN } } }
+  }
+ }
+ fleet = {
+  name = "Флот свободных кантонов · подводные силы"
+  naval_base = 196
+  task_force = {
+   name = "Подводный дивизион «Тихая Лапа»"
+   location = 196
+   ship = { name = "Тихая Лапа" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QDN } } }
+   ship = { name = "Морской Устав" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QDN } } }
+  }
+ }
+}

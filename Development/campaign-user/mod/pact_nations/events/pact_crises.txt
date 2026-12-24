@@ -1,0 +1,756 @@
+add_namespace = pact_crisis
+
+country_event = {
+ id = pact_crisis.100
+ title = pact_crisis.100.t
+ desc = pact_crisis.100.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QAD = { exists = yes } NOT = { OR = { has_war_with = QAD is_in_faction_with = QAD has_truce_with = QAD has_non_aggression_pact_with = QAD } } }
+ option = {
+  name = pact_crisis.100.o1
+  ai_chance = { factor = 65 }
+  QAD = { set_country_flag = pact_crisis_sea_refused } add_timed_idea = { idea = pact_crisis_shelter days = 180 } QAD = { country_event = { id = pact_crisis.101 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.100.o2
+  trigger = { 267 = { is_owned_by = QDN } NOT = { OR = { has_war_with = QAD is_in_faction_with = QAD has_truce_with = QAD has_non_aggression_pact_with = QAD } } }
+  ai_chance = { factor = 35 }
+  QAD = { transfer_state = 267 add_state_claim = 267 } QAD = { set_country_flag = pact_crisis_sea_resolved set_truce = { target = QDN days = 300 } } QAD = { country_event = { id = pact_crisis.102 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.101
+ title = pact_crisis.101.t
+ desc = pact_crisis.101.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.101.o1
+  ai_chance = { factor = 10 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.102
+ title = pact_crisis.102.t
+ desc = pact_crisis.102.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.102.o1
+  ai_chance = { factor = 10 }
+  add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.103
+ title = pact_crisis.103.t
+ desc = pact_crisis.103.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_war_with = QAD NOT = { any_country = { NOT = { tag = QAD } has_war_with = ROOT } } QAD = { has_war_with = QDN NOT = { any_country = { NOT = { tag = QDN } has_war_with = ROOT } } } }
+ option = {
+  name = pact_crisis.103.o1
+  ai_chance = { factor = 15 }
+  add_war_support = 0.03
+ }
+ option = {
+  name = pact_crisis.103.o2
+  trigger = { QAD = { controls_state = 267 } 267 = { is_owned_by = QDN } }
+  ai_chance = { factor = 85 }
+  QAD = { white_peace = QDN set_country_flag = pact_crisis_sea_resolved set_truce = { target = QDN days = 300 } } QAD = { transfer_state = 267 add_state_claim = 267 }
+ }
+ option = {
+  name = pact_crisis.103.o3
+  trigger = { NOT = { QAD = { controls_state = 267 } } }
+  ai_chance = { factor = 85 }
+  QAD = { white_peace = QDN set_country_flag = pact_crisis_sea_resolved set_truce = { target = QDN days = 300 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.110
+ title = pact_crisis.110.t
+ desc = pact_crisis.110.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QNR = { exists = yes } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+ option = {
+  name = pact_crisis.110.o1
+  ai_chance = { factor = 65 }
+  QNR = { set_country_flag = pact_crisis_steppe_one_refused } add_timed_idea = { idea = pact_crisis_watch days = 180 } QNR = { country_event = { id = pact_crisis.111 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.110.o2
+  trigger = { 316 = { is_owned_by = QRS } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+  ai_chance = { factor = 35 }
+  QNR = { transfer_state = 316 add_state_claim = 316 } QNR = { set_country_flag = pact_crisis_steppe_one_resolved set_truce = { target = QRS days = 300 } } QNR = { country_event = { id = pact_crisis.112 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.111
+ title = pact_crisis.111.t
+ desc = pact_crisis.111.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.111.o1
+  ai_chance = { factor = 10 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.112
+ title = pact_crisis.112.t
+ desc = pact_crisis.112.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.112.o1
+  ai_chance = { factor = 10 }
+  add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.113
+ title = pact_crisis.113.t
+ desc = pact_crisis.113.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } QNR = { has_war_with = QRS NOT = { any_country = { NOT = { tag = QRS } has_war_with = ROOT } } } }
+ option = {
+  name = pact_crisis.113.o1
+  ai_chance = { factor = 15 }
+  add_war_support = 0.03
+ }
+ option = {
+  name = pact_crisis.113.o2
+  trigger = { QNR = { controls_state = 316 } 316 = { is_owned_by = QRS } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QRS set_country_flag = pact_crisis_steppe_one_resolved set_truce = { target = QRS days = 300 } } QNR = { transfer_state = 316 add_state_claim = 316 }
+ }
+ option = {
+  name = pact_crisis.113.o3
+  trigger = { NOT = { QNR = { controls_state = 316 } } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QRS set_country_flag = pact_crisis_steppe_one_resolved set_truce = { target = QRS days = 300 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.120
+ title = pact_crisis.120.t
+ desc = pact_crisis.120.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QNR = { exists = yes } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+ option = {
+  name = pact_crisis.120.o1
+  ai_chance = { factor = 65 }
+  QNR = { set_country_flag = pact_crisis_steppe_two_refused } add_timed_idea = { idea = pact_crisis_watch days = 180 } QNR = { country_event = { id = pact_crisis.121 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.120.o2
+  trigger = { 413 = { is_owned_by = QAR } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+  ai_chance = { factor = 35 }
+  QNR = { transfer_state = 413 add_state_claim = 413 } QNR = { set_country_flag = pact_crisis_steppe_two_resolved set_truce = { target = QAR days = 300 } } QNR = { country_event = { id = pact_crisis.122 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.121
+ title = pact_crisis.121.t
+ desc = pact_crisis.121.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.121.o1
+  ai_chance = { factor = 10 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.122
+ title = pact_crisis.122.t
+ desc = pact_crisis.122.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.122.o1
+  ai_chance = { factor = 10 }
+  add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.123
+ title = pact_crisis.123.t
+ desc = pact_crisis.123.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } QNR = { has_war_with = QAR NOT = { any_country = { NOT = { tag = QAR } has_war_with = ROOT } } } }
+ option = {
+  name = pact_crisis.123.o1
+  ai_chance = { factor = 15 }
+  add_war_support = 0.03
+ }
+ option = {
+  name = pact_crisis.123.o2
+  trigger = { QNR = { controls_state = 413 } 413 = { is_owned_by = QAR } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QAR set_country_flag = pact_crisis_steppe_two_resolved set_truce = { target = QAR days = 300 } } QNR = { transfer_state = 413 add_state_claim = 413 }
+ }
+ option = {
+  name = pact_crisis.123.o3
+  trigger = { NOT = { QNR = { controls_state = 413 } } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QAR set_country_flag = pact_crisis_steppe_two_resolved set_truce = { target = QAR days = 300 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.150
+ title = pact_crisis.150.t
+ desc = pact_crisis.150.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.150.o1
+  trigger = { command_power > 9 }
+  ai_chance = { factor = 45 }
+  add_command_power = -10 add_timed_idea = { idea = pact_crisis_watch days = 75 }
+ }
+ option = {
+  name = pact_crisis.150.o2
+  ai_chance = { factor = 55 }
+  army_experience = 5
+ }
+}
+
+country_event = {
+ id = pact_crisis.130
+ title = pact_crisis.130.t
+ desc = pact_crisis.130.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QNR = { exists = yes } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+ option = {
+  name = pact_crisis.130.o1
+  ai_chance = { factor = 65 }
+  QNR = { set_country_flag = pact_crisis_steppe_three_refused } add_timed_idea = { idea = pact_crisis_watch days = 180 } QNR = { country_event = { id = pact_crisis.131 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.130.o2
+  trigger = { 302 = { is_owned_by = QMK } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+  ai_chance = { factor = 35 }
+  QNR = { transfer_state = 302 add_state_claim = 302 } QNR = { set_country_flag = pact_crisis_steppe_three_resolved set_truce = { target = QMK days = 300 } } QNR = { country_event = { id = pact_crisis.132 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.131
+ title = pact_crisis.131.t
+ desc = pact_crisis.131.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.131.o1
+  ai_chance = { factor = 10 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.132
+ title = pact_crisis.132.t
+ desc = pact_crisis.132.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.132.o1
+  ai_chance = { factor = 10 }
+  add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.133
+ title = pact_crisis.133.t
+ desc = pact_crisis.133.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_war_with = QNR NOT = { any_country = { NOT = { tag = QNR } has_war_with = ROOT } } QNR = { has_war_with = QMK NOT = { any_country = { NOT = { tag = QMK } has_war_with = ROOT } } } }
+ option = {
+  name = pact_crisis.133.o1
+  ai_chance = { factor = 15 }
+  add_war_support = 0.03
+ }
+ option = {
+  name = pact_crisis.133.o2
+  trigger = { QNR = { controls_state = 302 } 302 = { is_owned_by = QMK } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QMK set_country_flag = pact_crisis_steppe_three_resolved set_truce = { target = QMK days = 300 } } QNR = { transfer_state = 302 add_state_claim = 302 }
+ }
+ option = {
+  name = pact_crisis.133.o3
+  trigger = { NOT = { QNR = { controls_state = 302 } } }
+  ai_chance = { factor = 85 }
+  QNR = { white_peace = QMK set_country_flag = pact_crisis_steppe_three_resolved set_truce = { target = QMK days = 300 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.151
+ title = pact_crisis.151.t
+ desc = pact_crisis.151.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QNR = { exists = yes } NOT = { OR = { has_war_with = QNR is_in_faction_with = QNR has_truce_with = QNR has_non_aggression_pact_with = QNR } } }
+ option = {
+  name = pact_crisis.151.o1
+  ai_chance = { factor = 30 }
+  QNR = { set_country_flag = pact_crisis_steppe_passage_denied }
+ }
+ option = {
+  name = pact_crisis.151.o2
+  ai_chance = { factor = 70 }
+  give_military_access = QNR QNR = { set_country_flag = pact_crisis_steppe_access }
+ }
+}
+
+country_event = {
+ id = pact_crisis.140
+ title = pact_crisis.140.t
+ desc = pact_crisis.140.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QZK = { exists = yes } NOT = { OR = { has_war_with = QZK is_in_faction_with = QZK has_truce_with = QZK has_non_aggression_pact_with = QZK } } }
+ option = {
+  name = pact_crisis.140.o1
+  ai_chance = { factor = 65 }
+  QZK = { set_country_flag = pact_crisis_taiga_war_refused } add_timed_idea = { idea = pact_crisis_watch days = 180 } QZK = { country_event = { id = pact_crisis.141 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.140.o2
+  trigger = { 211 = { is_owned_by = QOT } NOT = { OR = { has_war_with = QZK is_in_faction_with = QZK has_truce_with = QZK has_non_aggression_pact_with = QZK } } }
+  ai_chance = { factor = 35 }
+  QZK = { transfer_state = 211 add_state_claim = 211 } QZK = { set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { country_event = { id = pact_crisis.142 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.141
+ title = pact_crisis.141.t
+ desc = pact_crisis.141.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.141.o1
+  ai_chance = { factor = 10 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.142
+ title = pact_crisis.142.t
+ desc = pact_crisis.142.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.142.o1
+  ai_chance = { factor = 10 }
+  add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.143
+ title = pact_crisis.143.t
+ desc = pact_crisis.143.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_war_with = QZK NOT = { any_country = { NOT = { tag = QZK } has_war_with = ROOT } } QZK = { has_war_with = QOT NOT = { any_country = { NOT = { tag = QOT } has_war_with = ROOT } } } }
+ option = {
+  name = pact_crisis.143.o1
+  ai_chance = { factor = 15 }
+  add_war_support = 0.03
+ }
+ option = {
+  name = pact_crisis.143.o2
+  trigger = { QZK = { controls_state = 211 } 211 = { is_owned_by = QOT } }
+  ai_chance = { factor = 85 }
+  QZK = { white_peace = QOT set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { transfer_state = 211 add_state_claim = 211 }
+ }
+ option = {
+  name = pact_crisis.143.o3
+  trigger = { NOT = { QZK = { controls_state = 211 } } }
+  ai_chance = { factor = 85 }
+  QZK = { white_peace = QOT set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.200
+ title = pact_crisis.200.t
+ desc = pact_crisis.200.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.200.o1
+  ai_chance = { factor = 65 }
+  add_timed_idea = { idea = pact_crisis_regency days = 365 }
+ }
+ option = {
+  name = pact_crisis.200.o2
+  trigger = { has_civil_war = no controls_state = 457 457 = { is_owned_by = QIM } NOT = { has_government = democratic } NOT = { capital_scope = { state = 457 } } }
+  ai_chance = { factor = 35 }
+  set_country_flag = pact_crisis_brother_war start_civil_war = { ideology = democratic size = 0.30 states = { 457 } } QDV = { country_event = { id = pact_crisis.201 days = 3 } } QDN = { country_event = { id = pact_crisis.202 days = 3 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.201
+ title = pact_crisis.201.t
+ desc = pact_crisis.201.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QIM = { exists = yes has_civil_war = yes } }
+ option = {
+  name = pact_crisis.201.o1
+  ai_chance = { factor = 30 }
+  add_stability = 0.01
+ }
+ option = {
+  name = pact_crisis.201.o2
+  trigger = { has_equipment = { infantry_equipment > 349 } }
+  ai_chance = { factor = 55 }
+  add_equipment_to_stockpile = { type = infantry_equipment amount = -350 producer = ROOT } QIM = { add_equipment_to_stockpile = { type = infantry_equipment amount = 350 producer = ROOT } add_timed_idea = { idea = pact_crisis_supply_mission days = 140 } }
+ }
+ option = {
+  name = pact_crisis.201.o3
+  trigger = { has_equipment = { infantry_equipment > 349 } any_country = { original_tag = QIM NOT = { tag = QIM } has_war_with = QIM } }
+  ai_chance = { factor = 15 }
+  add_equipment_to_stockpile = { type = infantry_equipment amount = -350 producer = ROOT } random_country = { limit = { original_tag = QIM NOT = { tag = QIM } has_war_with = QIM } add_equipment_to_stockpile = { type = infantry_equipment amount = 350 producer = ROOT } add_timed_idea = { idea = pact_crisis_supply_mission days = 140 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.202
+ title = pact_crisis.202.t
+ desc = pact_crisis.202.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QIM = { exists = yes has_civil_war = yes } }
+ option = {
+  name = pact_crisis.202.o1
+  ai_chance = { factor = 30 }
+  add_stability = 0.01
+ }
+ option = {
+  name = pact_crisis.202.o2
+  trigger = { has_equipment = { infantry_equipment > 349 } }
+  ai_chance = { factor = 20 }
+  add_equipment_to_stockpile = { type = infantry_equipment amount = -350 producer = ROOT } QIM = { add_equipment_to_stockpile = { type = infantry_equipment amount = 350 producer = ROOT } add_timed_idea = { idea = pact_crisis_supply_mission days = 140 } }
+ }
+ option = {
+  name = pact_crisis.202.o3
+  trigger = { has_equipment = { infantry_equipment > 349 } any_country = { original_tag = QIM NOT = { tag = QIM } has_war_with = QIM } }
+  ai_chance = { factor = 50 }
+  add_equipment_to_stockpile = { type = infantry_equipment amount = -350 producer = ROOT } random_country = { limit = { original_tag = QIM NOT = { tag = QIM } has_war_with = QIM } add_equipment_to_stockpile = { type = infantry_equipment amount = 350 producer = ROOT } add_timed_idea = { idea = pact_crisis_supply_mission days = 140 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.210
+ title = pact_crisis.210.t
+ desc = pact_crisis.210.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } }
+ option = {
+  name = pact_crisis.210.o1
+  ai_chance = { factor = 65 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 } QOT = { country_event = { id = pact_crisis.211 days = 1 } }
+ }
+ option = {
+  name = pact_crisis.210.o2
+  trigger = { is_subject = no has_war = no is_in_faction = no QOT = { exists = yes is_subject = no } }
+  ai_chance = { factor = 35 }
+  set_cosmetic_tag = PACT_ORDER_CROWN QOT = { puppet = QMK set_cosmetic_tag = PACT_DARK_ORDER QOT_pact_dark_maxim = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = pact_government_qot expire = "1965.1.1.1" } } } add_ideas = pact_crisis_crown } if = { limit = { QAD = { exists = yes } } QAD = { country_event = { id = pact_crisis.212 days = 1 } } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.211
+ title = pact_crisis.211.t
+ desc = pact_crisis.211.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.211.o1
+  ai_chance = { factor = 10 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 }
+ }
+}
+
+country_event = {
+ id = pact_crisis.212
+ title = pact_crisis.212.t
+ desc = pact_crisis.212.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.212.o1
+  ai_chance = { factor = 60 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 }
+ }
+ option = {
+  name = pact_crisis.212.o2
+  trigger = { 302 = { is_owned_by = QMK } }
+  ai_chance = { factor = 40 }
+  add_state_claim = 302 add_war_support = 0.05
+ }
+}
+
+country_event = {
+ id = pact_crisis.220
+ title = pact_crisis.220.t
+ desc = pact_crisis.220.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QMD = { exists = yes } NOT = { OR = { has_war_with = QMD is_in_faction_with = QMD has_truce_with = QMD has_non_aggression_pact_with = QMD } } OR = { is_in_faction = no is_faction_leader = yes } }
+ option = {
+  name = pact_crisis.220.o1
+  ai_chance = { factor = 35 }
+  QMD = { set_country_flag = pact_crisis_oath_rejected }
+ }
+ option = {
+  name = pact_crisis.220.o2
+  trigger = { is_subject = no QMD = { exists = yes is_subject = no is_in_faction = no } }
+  ai_chance = { factor = 65 }
+  QOT = { if = { limit = { is_in_faction = no } create_faction = pact_crisis_old_order_faction } add_to_faction = QMD } add_ideas = pact_crisis_dojo QMD = { add_ideas = pact_crisis_dojo set_country_flag = pact_crisis_old_order }
+ }
+}
+
+country_event = {
+ id = pact_crisis.221
+ title = pact_crisis.221.t
+ desc = pact_crisis.221.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QMD = { exists = yes } NOT = { OR = { has_war_with = QMD is_in_faction_with = QMD has_truce_with = QMD has_non_aggression_pact_with = QMD } } }
+ option = {
+  name = pact_crisis.221.o1
+  ai_chance = { factor = 30 }
+  add_timed_idea = { idea = pact_crisis_watch days = 150 }
+ }
+ option = {
+  name = pact_crisis.221.o2
+  trigger = { is_subject = no is_in_faction = no QMD = { exists = yes is_subject = no is_in_faction = no } }
+  ai_chance = { factor = 70 }
+  QMD = { if = { limit = { is_in_faction = no } create_faction = pact_crisis_new_order_faction } add_to_faction = QAR } add_ideas = pact_crisis_dojo QMD = { add_ideas = pact_crisis_dojo set_country_flag = pact_crisis_new_order } if = { limit = { QOT = { exists = yes } } QOT = { country_event = { id = pact_crisis.222 days = 1 } } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.222
+ title = pact_crisis.222.t
+ desc = pact_crisis.222.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.222.o1
+  ai_chance = { factor = 55 }
+  add_timed_idea = { idea = pact_crisis_watch days = 210 }
+ }
+ option = {
+  name = pact_crisis.222.o2
+  trigger = { NOT = { OR = { has_war_with = QMD is_in_faction_with = QMD has_truce_with = QMD has_non_aggression_pact_with = QMD } } NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } }
+  ai_chance = { factor = 45 }
+  set_truce = { target = QMD days = 180 } set_truce = { target = QAR days = 180 }
+ }
+}
+
+country_event = {
+ id = pact_crisis.230
+ title = pact_crisis.230.t
+ desc = pact_crisis.230.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = pact_crisis.230.o1
+  ai_chance = { factor = 60 }
+  add_timed_idea = { idea = pact_crisis_quarantine days = 210 }
+ }
+ option = {
+  name = pact_crisis.230.o2
+  ai_chance = { factor = 40 }
+  set_cosmetic_tag = PACT_MANTI set_country_flag = pact_crisis_mutant_rule add_stability = -0.12 add_ideas = pact_crisis_mutants add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = ROOT } add_manpower = 6000 QAD = { country_event = { id = pact_crisis.231 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.231
+ title = pact_crisis.231.t
+ desc = pact_crisis.231.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QMD = { exists = yes } }
+ option = {
+  name = pact_crisis.231.o1
+  ai_chance = { factor = 65 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 }
+ }
+ option = {
+  name = pact_crisis.231.o2
+  trigger = { NOT = { OR = { has_war_with = QMD is_in_faction_with = QMD has_truce_with = QMD has_non_aggression_pact_with = QMD } } }
+  ai_chance = { factor = 35 }
+  QMD = { country_event = { id = pact_crisis.232 days = 1 } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.232
+ title = pact_crisis.232.t
+ desc = pact_crisis.232.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QAD = { exists = yes } }
+ option = {
+  name = pact_crisis.232.o1
+  trigger = { NOT = { OR = { has_war_with = QAD is_in_faction_with = QAD has_truce_with = QAD has_non_aggression_pact_with = QAD } } }
+  ai_chance = { factor = 65 }
+  set_truce = { target = QAD days = 180 }
+ }
+ option = {
+  name = pact_crisis.232.o2
+  ai_chance = { factor = 35 }
+  add_war_support = 0.02
+ }
+}
+
+country_event = {
+ id = pact_crisis.240
+ title = pact_crisis.240.t
+ desc = pact_crisis.240.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QDV = { exists = yes } NOT = { OR = { has_war_with = QDV is_in_faction_with = QDV has_truce_with = QDV has_non_aggression_pact_with = QDV } } }
+ option = {
+  name = pact_crisis.240.o1
+  ai_chance = { factor = 25 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 }
+ }
+ option = {
+  name = pact_crisis.240.o2
+  ai_chance = { factor = 75 }
+  give_guarantee = QDV QDV = { set_country_flag = pact_crisis_umbrella_rise give_guarantee = QAB add_timed_idea = { idea = pact_crisis_umbrella days = 730 } } add_timed_idea = { idea = pact_crisis_umbrella days = 365 } if = { limit = { QDN = { exists = yes } } QDN = { country_event = { id = pact_crisis.241 days = 5 } } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.241
+ title = pact_crisis.241.t
+ desc = pact_crisis.241.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QDV = { exists = yes } }
+ option = {
+  name = pact_crisis.241.o1
+  ai_chance = { factor = 30 }
+  add_timed_idea = { idea = pact_crisis_watch days = 180 }
+ }
+ option = {
+  name = pact_crisis.241.o2
+  trigger = { is_subject = no OR = { is_in_faction = no is_faction_leader = yes } }
+  ai_chance = { factor = 70 }
+  set_country_flag = pact_crisis_league_leader if = { limit = { is_in_faction = no } create_faction = pact_crisis_league } add_timed_idea = { idea = pact_crisis_resistance days = 365 } if = { limit = { QIM = { exists = yes } } QIM = { country_event = { id = pact_crisis.242 days = 3 } } } if = { limit = { QMD = { exists = yes } } QMD = { country_event = { id = pact_crisis.243 days = 3 } } } if = { limit = { QZK = { exists = yes } } QZK = { country_event = { id = pact_crisis.244 days = 3 } } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.242
+ title = pact_crisis.242.t
+ desc = pact_crisis.242.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QDN = { exists = yes has_country_flag = pact_crisis_league_leader } }
+ option = {
+  name = pact_crisis.242.o1
+  ai_chance = { factor = 25 }
+  add_stability = 0.01
+ }
+ option = {
+  name = pact_crisis.242.o2
+  trigger = { is_subject = no is_in_faction = no NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } QDN = { is_faction_leader = yes } }
+  ai_chance = { factor = 65 }
+  QDN = { if = { limit = { is_in_faction = no } create_faction = pact_crisis_league } add_to_faction = QIM } add_timed_idea = { idea = pact_crisis_resistance days = 365 }
+ }
+ option = {
+  name = pact_crisis.242.o3
+  trigger = { NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } }
+  ai_chance = { factor = 35 }
+  add_timed_idea = { idea = pact_crisis_resistance days = 180 } QDN = { add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = ROOT } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.243
+ title = pact_crisis.243.t
+ desc = pact_crisis.243.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QDN = { exists = yes has_country_flag = pact_crisis_league_leader } }
+ option = {
+  name = pact_crisis.243.o1
+  ai_chance = { factor = 25 }
+  add_stability = 0.01
+ }
+ option = {
+  name = pact_crisis.243.o2
+  trigger = { is_subject = no is_in_faction = no NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } QDN = { is_faction_leader = yes } }
+  ai_chance = { factor = 65 }
+  QDN = { if = { limit = { is_in_faction = no } create_faction = pact_crisis_league } add_to_faction = QMD } add_timed_idea = { idea = pact_crisis_resistance days = 365 }
+ }
+ option = {
+  name = pact_crisis.243.o3
+  trigger = { NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } }
+  ai_chance = { factor = 35 }
+  add_timed_idea = { idea = pact_crisis_resistance days = 180 } QDN = { add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = ROOT } }
+ }
+}
+
+country_event = {
+ id = pact_crisis.244
+ title = pact_crisis.244.t
+ desc = pact_crisis.244.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { QDN = { exists = yes has_country_flag = pact_crisis_league_leader } }
+ option = {
+  name = pact_crisis.244.o1
+  ai_chance = { factor = 25 }
+  add_stability = 0.01
+ }
+ option = {
+  name = pact_crisis.244.o2
+  trigger = { is_subject = no is_in_faction = no NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } QDN = { is_faction_leader = yes } }
+  ai_chance = { factor = 65 }
+  QDN = { if = { limit = { is_in_faction = no } create_faction = pact_crisis_league } add_to_faction = QZK } add_timed_idea = { idea = pact_crisis_resistance days = 365 }
+ }
+ option = {
+  name = pact_crisis.244.o3
+  trigger = { NOT = { OR = { has_war_with = QDN is_in_faction_with = QDN has_truce_with = QDN has_non_aggression_pact_with = QDN } } }
+  ai_chance = { factor = 35 }
+  add_timed_idea = { idea = pact_crisis_resistance days = 180 } QDN = { add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = ROOT } }
+ }
+}

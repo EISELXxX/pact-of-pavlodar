@@ -1,0 +1,12 @@
+units = {
+ fleet = {
+  name = "Дозор Академического союза"
+  naval_base = 516
+  task_force = {
+   name = "Дозорная эскадра «Академия»"
+   location = 516
+   ship = { name = "Академия" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QTS version_name = "Тип «Академия»" } } }
+   ship = { name = "Полевой Опыт" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QTS version_name = "Тип «Академия»" } } }
+  }
+ }
+}

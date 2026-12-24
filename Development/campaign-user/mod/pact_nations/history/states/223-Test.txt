@@ -1,0 +1,18 @@
+state = {
+    id = 223
+    name = "PACT_STATE_223"
+    manpower = 64300
+    state_category = rural
+    provinces = { 2011 }
+    resources = { oil = 1 rubber = 1 }
+    history = {
+        owner = QDN
+        add_core_of = QDN
+        
+        buildings = {
+            infrastructure = 2
+            
+            
+        }
+    }
+}

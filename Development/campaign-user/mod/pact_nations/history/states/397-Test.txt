@@ -1,0 +1,19 @@
+state = {
+    id = 397
+    name = "PACT_STATE_397"
+    manpower = 528500
+    state_category = rural
+    provinces = { 3821 3856 3912 3937 3968 3995 4044 4015 4067 4111 4137 4122 }
+    resources = { oil = 4 chromium = 3 }
+    history = {
+        victory_points = { 3995 3 }
+        owner = QAR
+        add_core_of = QAR
+        
+        buildings = {
+            infrastructure = 3
+            
+            3995 = { naval_base = 1 }
+        }
+    }
+}

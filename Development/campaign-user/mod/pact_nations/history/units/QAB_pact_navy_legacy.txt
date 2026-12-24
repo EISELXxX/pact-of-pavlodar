@@ -1,0 +1,22 @@
+units = {
+ fleet = {
+  name = "Рифовая флотилия Амбреллы"
+  naval_base = 2250
+  task_force = {
+   name = "Дозорная эскадра «Карантин»"
+   location = 2250
+   ship = { name = "Карантин" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAB } } }
+   ship = { name = "Белый Док" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAB } } }
+  }
+ }
+ fleet = {
+  name = "Рифовая флотилия Амбреллы · подводные силы"
+  naval_base = 3388
+  task_force = {
+   name = "Подводный дивизион «Красный Зонт»"
+   location = 3388
+   ship = { name = "Красный Зонт" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QAB } } }
+   ship = { name = "Чёрный Риф" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QAB } } }
+  }
+ }
+}

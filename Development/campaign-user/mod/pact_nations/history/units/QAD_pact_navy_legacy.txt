@@ -1,0 +1,26 @@
+units = {
+ fleet = {
+  name = "Четвёртый флот"
+  naval_base = 1844
+  task_force = {
+   name = "Дозорная эскадра «Красный Шпиль»"
+   location = 1844
+   ship = { name = "Красный Шпиль" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Адамштадт" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Кронхоф" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Деревянный Плот" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Чёрный Уголь" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QAD } } }
+  }
+ }
+ fleet = {
+  name = "Четвёртый флот · подводные силы"
+  naval_base = 3394
+  task_force = {
+   name = "Подводный дивизион «Тень Адмирала»"
+   location = 3394
+   ship = { name = "Тень Адмирала" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Глубинный Дозор" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QAD } } }
+   ship = { name = "Когорта" definition = submarine equipment = { submarine_1 = { amount = 1 owner = QAD } } }
+  }
+ }
+}

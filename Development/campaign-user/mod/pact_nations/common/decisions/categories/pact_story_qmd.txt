@@ -1,0 +1,2 @@
+pact_qmd_belts = { icon = generic_political_actions priority = 296 visible = { tag = QMD has_country_flag = pact_qmd_belts check_variable = { pact_belt < 6 } } }
+pact_qmd_deeds = { icon = generic_foreign_policy priority = 295 visible = { tag = QMD } }

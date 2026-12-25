@@ -22,3 +22,16 @@ pact_qdn_votes_panel = {
 		pact_canton_icon_7 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_7 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_7 controls_state = 213 } GFX_pact_canton_off = yes }
 	}
 }
+pact_qmd_belts_panel = {
+	window_name = pact_qmd_belts_window
+	internal = yes
+	visible = { tag = QMD }
+	scripted_images = {
+		pact_belt_icon_1 = { GFX_pact_belt_1 = { check_variable = { pact_belt > 0 } } GFX_pact_belt_1_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 0 } } GFX_pact_belt_1_off = yes }
+		pact_belt_icon_2 = { GFX_pact_belt_2 = { check_variable = { pact_belt > 1 } } GFX_pact_belt_2_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 1 } } GFX_pact_belt_2_off = yes }
+		pact_belt_icon_3 = { GFX_pact_belt_3 = { check_variable = { pact_belt > 2 } } GFX_pact_belt_3_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 2 } } GFX_pact_belt_3_off = yes }
+		pact_belt_icon_4 = { GFX_pact_belt_4 = { check_variable = { pact_belt > 3 } } GFX_pact_belt_4_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 3 } } GFX_pact_belt_4_off = yes }
+		pact_belt_icon_5 = { GFX_pact_belt_5 = { check_variable = { pact_belt > 4 } } GFX_pact_belt_5_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 4 } } GFX_pact_belt_5_off = yes }
+		pact_belt_icon_6 = { GFX_pact_belt_6 = { check_variable = { pact_belt > 5 } } GFX_pact_belt_6_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 5 } } GFX_pact_belt_6_off = yes }
+	}
+}

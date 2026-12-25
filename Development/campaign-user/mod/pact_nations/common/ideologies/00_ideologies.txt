@@ -87,6 +87,7 @@ ideologies = {
 	communism = {
 
 		types = {
+ pact_qmd_regime_kettle = { can_be_randomly_selected = no }
  pact_vi_regime_a51 = { can_be_randomly_selected = no }
  pact_iv_regime_a51 = { can_be_randomly_selected = no }
 			pact_government_qad = { can_be_randomly_selected = no }
@@ -158,6 +159,7 @@ ideologies = {
 	fascism = {
 
 		types = {
+ pact_qmd_regime_protect = { can_be_randomly_selected = no }
  pact_vi_regime_a52 = { can_be_randomly_selected = no }
  pact_vi_regime_a38 = { can_be_randomly_selected = no }
  pact_vi_regime_d49 = { can_be_randomly_selected = no }
@@ -228,6 +230,7 @@ ideologies = {
 	neutrality = {
 
 		types = {
+ pact_qmd_regime_hall = { can_be_randomly_selected = no }
  pact_vi_regime_m51 = { can_be_randomly_selected = no }
  pact_vi_regime_p50 = { can_be_randomly_selected = no }
  pact_vi_regime_i52 = { can_be_randomly_selected = no }

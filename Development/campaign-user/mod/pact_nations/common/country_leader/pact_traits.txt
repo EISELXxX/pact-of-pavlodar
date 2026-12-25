@@ -1,0 +1,178 @@
+# Уникальные черты правителей. Каждая усиливает сильную сторону своей страны
+leader_traits = {
+	pact_trait_qim = {
+		random = no
+		research_speed_factor = 0.06
+		production_factory_max_efficiency_factor = 0.06
+		encryption_factor = 0.10
+	}
+	pact_trait_qdv = {
+		random = no
+		encryption_factor = 0.20
+		decryption_factor = 0.10
+		justify_war_goal_time = -0.15
+		air_mission_efficiency = 0.05
+	}
+	pact_trait_qdn = {
+		random = no
+		industrial_capacity_dockyard = 0.10
+		navy_org_factor = 0.10
+		convoy_escort_efficiency = 0.10
+	}
+	pact_trait_qad = {
+		random = no
+		army_armor_attack_factor = 0.10
+		army_armor_speed_factor = 0.05
+		production_factory_start_efficiency_factor = 0.10
+	}
+	pact_trait_qmd = {
+		random = no
+		training_time_army_factor = -0.10
+		army_core_defence_factor = 0.08
+		experience_gain_army_factor = 0.10
+	}
+	pact_trait_qzk = {
+		random = no
+		winter_attrition_factor = -0.25
+		production_speed_infrastructure_factor = 0.15
+		local_resources_factor = 0.10
+	}
+	pact_trait_qnr = {
+		random = no
+		army_speed_factor = 0.08
+		cavalry_attack_factor = 0.15
+		cavalry_defence_factor = 0.10
+	}
+	pact_trait_qot = {
+		random = no
+		special_forces_attack_factor = 0.10
+		special_forces_defence_factor = 0.10
+		max_dig_in = 2
+	}
+	pact_trait_qmk = {
+		random = no
+		political_power_factor = 0.12
+		army_morale_factor = 0.05
+		drift_defence_factor = 0.20
+	}
+	pact_trait_qar = {
+		random = no
+		training_time_army_factor = -0.10
+		army_org_factor = 0.05
+		command_power_gain_mult = 0.15
+	}
+	pact_trait_qrs = {
+		random = no
+		stability_factor = 0.08
+		production_speed_buildings_factor = 0.05
+		trade_opinion_factor = 0.15
+	}
+	pact_trait_qab = {
+		random = no
+		research_speed_factor = 0.06
+		decryption_factor = 0.15
+		special_forces_cap = 0.03
+	}
+	pact_trait_qts = {
+		random = no
+		research_speed_factor = 0.08
+		land_doctrine_cost_factor = -0.10
+	}
+	pact_trait_qns = {
+		random = no
+		decryption_factor = 0.15
+		encryption_factor = 0.15
+		stability_factor = 0.04
+	}
+	pact_trait_qlp = {
+		random = no
+		consumer_goods_factor = -0.05
+		trade_opinion_factor = 0.25
+		production_speed_industrial_complex_factor = 0.05
+	}
+	pact_trait_qim_i51 = {
+		random = no
+		stability_factor = 0.06
+		research_speed_factor = 0.08
+		production_speed_buildings_factor = 0.08
+	}
+	pact_trait_qim_i52 = {
+		random = no
+		industrial_capacity_factory = 0.12
+		research_speed_factor = 0.05
+		army_org_factor = 0.03
+	}
+	pact_trait_qdn_d41 = {
+		random = no
+		stability_factor = 0.08
+		industrial_capacity_dockyard = 0.10
+		political_power_factor = 0.10
+	}
+	pact_trait_qdn_d55 = {
+		random = no
+		industrial_capacity_dockyard = 0.15
+		convoy_escort_efficiency = 0.20
+		trade_opinion_factor = 0.20
+	}
+	pact_trait_qdn_d49 = {
+		random = no
+		naval_damage_factor = 0.08
+		navy_org_factor = 0.10
+		amphibious_invasion = 0.15
+		justify_war_goal_time = -0.20
+	}
+	pact_trait_qdv_p50 = {
+		random = no
+		stability_factor = 0.08
+		encryption_factor = 0.20
+		air_mission_efficiency = 0.08
+	}
+	pact_trait_qad_a38 = {
+		random = no
+		war_support_factor = 0.10
+		army_armor_attack_factor = 0.10
+		political_power_factor = 0.10
+	}
+	pact_trait_qad_a39 = {
+		random = no
+		production_factory_max_efficiency_factor = 0.08
+		stability_factor = 0.06
+		consumer_goods_factor = -0.03
+	}
+	pact_trait_qad_a51 = {
+		random = no
+		industrial_capacity_factory = 0.12
+		production_factory_start_efficiency_factor = 0.10
+		stability_factor = 0.05
+	}
+	pact_trait_qad_a52 = {
+		random = no
+		army_armor_attack_factor = 0.15
+		breakthrough_factor = 0.08
+		army_armor_speed_factor = 0.05
+	}
+	pact_trait_qmd_m52 = {
+		random = no
+		political_power_factor = 0.10
+		research_speed_factor = 0.06
+		army_core_defence_factor = 0.08
+	}
+	pact_trait_qmd_hall = {
+		random = no
+		training_time_army_factor = -0.15
+		planning_speed = 0.10
+		experience_gain_army_factor = 0.15
+	}
+	pact_trait_qmd_kettle = {
+		random = no
+		supply_consumption_factor = -0.10
+		army_core_defence_factor = 0.08
+		industrial_capacity_factory = 0.08
+	}
+	pact_trait_qmd_protect = {
+		random = no
+		army_attack_factor = 0.06
+		training_time_army_factor = -0.10
+		justify_war_goal_time = -0.15
+	}
+}

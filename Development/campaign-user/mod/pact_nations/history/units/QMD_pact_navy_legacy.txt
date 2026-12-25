@@ -1,10 +1,10 @@
 units = {
  fleet = {
   name = "Дозор Морского Доджана"
-  naval_base = 380
+  naval_base = 1266
   task_force = {
    name = "Дозорная эскадра «Тульбулак»"
-   location = 380
+   location = 1266
    ship = { name = "Тульбулак" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QMD } } }
    ship = { name = "Адлет" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QMD } } }
    ship = { name = "Белый Пояс" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = QMD } } }

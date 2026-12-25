@@ -5,7 +5,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE=os.path.dirname(os.path.abspath(__file__))
 MOD=os.path.join(HERE,'..','campaign-user','mod','pact_nations')
 GAME=sys.argv[1] if len(sys.argv)>1 else r'D:\SteamLibrary\steamapps\common\Hearts of Iron IV'
-STORY_TREES=['pact_qim.txt','pact_qdn.txt']
+STORY_TREES=['pact_qim.txt','pact_qdn.txt','pact_qmd.txt']
 TOK=re.compile(r'"(?:[^"\\]|\\.)*"|[{}]|[<>!]?=|[<>]|[^\s{}=<>"#]+')
 rd=lambda p:open(p,encoding='utf-8-sig',errors='replace').read()
 errors=[];warns=[]
@@ -153,7 +153,7 @@ for a,b_ in(('russian','english'),):
         w=q.replace(a,b_)
         if not os.path.exists(w) or rd(w).split('\n')[1:]!=rd(q).split('\n')[1:]: err(q,'английская копия отличается')
 used='\n'.join(rd(q) for q in story)
-for e_ in sorted(x for x in events if x and re.match(r'pact_(lobby|qim|qdn)\.',x)):
+for e_ in sorted(x for x in events if x and re.match(r'pact_(lobby|qim|qdn|qmd)\.',x)):
     if not re.search(re.escape(e_)+r'(?!\d)',re.sub(r'(country|news)_event = \{\s*id = '+re.escape(e_)+r'\s+(title|is_trig)','',used)): warns.append(f'событие никто не вызывает: {e_}')
 for x in sorted(set(errors)): print('ОШИБКА',x)
 for x in warns: print('заметка',x)

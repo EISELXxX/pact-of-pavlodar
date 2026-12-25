@@ -1,4 +1,4 @@
-capital = 143
+capital = 268
 oob = "QZK_test"
 set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 gw_artillery = 1 tech_engineers = 1 tech_recon = 1 basic_machine_tools = 1 }
 set_stability = 0.58

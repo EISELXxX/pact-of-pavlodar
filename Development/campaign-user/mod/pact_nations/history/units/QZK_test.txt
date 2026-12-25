@@ -45,238 +45,238 @@ division_template = {
 units = {
  division = {
   division_name = { is_name_ordered = yes name_order = 1 }
-  location = 1433
+  location = 2683
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 2 }
-  location = 1479
+  location = 754
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 3 }
-  location = 1755
+  location = 198
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 4 }
-  location = 1040
+  location = 702
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 5 }
-  location = 2249
+  location = 1444
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 6 }
-  location = 429
+  location = 867
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 7 }
-  location = 1577
+  location = 1668
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 8 }
-  location = 95
+  location = 76
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 9 }
-  location = 842
+  location = 79
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 10 }
-  location = 1215
+  location = 380
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 11 }
-  location = 92
+  location = 1877
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 12 }
-  location = 135
+  location = 385
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 13 }
-  location = 1077
+  location = 595
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 14 }
-  location = 528
+  location = 1339
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 15 }
-  location = 758
+  location = 972
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 16 }
-  location = 894
+  location = 277
   division_template = "Новосибирская ударная стрелковая дивизия"
   start_experience_factor = 0.3
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 1 }
-  location = 1097
+  location = 614
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 2 }
-  location = 1100
+  location = 2781
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 3 }
-  location = 1158
+  location = 427
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 4 }
-  location = 1255
+  location = 172
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 5 }
-  location = 1413
+  location = 1124
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 6 }
-  location = 1454
+  location = 902
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 7 }
-  location = 1497
+  location = 1384
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 8 }
-  location = 1632
+  location = 1304
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 9 }
-  location = 1701
+  location = 2318
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 10 }
-  location = 1734
+  location = 956
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 11 }
-  location = 1838
+  location = 1782
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 12 }
-  location = 1910
+  location = 1178
   division_template = "Барнаульская таёжная бригада"
   start_experience_factor = 0.22
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 1 }
-  location = 927
+  location = 77
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 2 }
-  location = 270
+  location = 649
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 3 }
-  location = 121
+  location = 190
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 4 }
-  location = 618
+  location = 291
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 5 }
-  location = 682
+  location = 360
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0
  }
  division = {
   division_name = { is_name_ordered = yes name_order = 6 }
-  location = 785
+  location = 354
   division_template = "Кедровый конный разъезд"
   start_experience_factor = 0.15
   start_equipment_factor = 1.0

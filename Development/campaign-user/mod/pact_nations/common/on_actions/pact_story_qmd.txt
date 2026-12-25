@@ -1,0 +1,4 @@
+on_actions = {
+	on_startup = { effect = { QMD = { add_ideas = pact_qmd_i_newbie add_ideas = pact_qmd_i_belt_0 set_variable = { pact_belt = 0 } } } }
+	on_daily_QMD = { effect = { pact_qmd_daily = yes } }
+}

@@ -219,7 +219,7 @@ focus_tree = {
 		y = 7
 		cost = 10
 		prerequisite = { focus = pact_qim_first_shift }
-		available = { OR = { controls_state = 308 controls_state = 267 controls_state = 340 controls_state = 170 } }
+		available = { OR = { controls_state = 308 controls_state = 267 controls_state = 340 controls_state = 187 } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
 		completion_reward = { set_country_flag = pact_fast_capture custom_effect_tooltip = pact_qim_no_exit_tt hidden_effect = { pact_qim_wake_parts = yes } }

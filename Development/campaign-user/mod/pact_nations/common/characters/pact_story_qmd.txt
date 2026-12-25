@@ -1,0 +1,17 @@
+characters = {
+	pact_qmd_leader_hall = {
+		name = pact_qmd_leader_hall
+		portraits = { civilian = { large = "GFX_PACT_portrait_QMD_hall" } }
+		country_leader = { ideology = pact_qmd_regime_hall traits = { pact_trait_qmd_hall } expire = "1965.1.1.1" id = -1 }
+	}
+	pact_qmd_leader_kettle = {
+		name = pact_qmd_leader_kettle
+		portraits = { civilian = { large = "GFX_PACT_portrait_QMD_kettle" } }
+		country_leader = { ideology = pact_qmd_regime_kettle traits = { pact_trait_qmd_kettle } expire = "1965.1.1.1" id = -1 }
+	}
+	pact_qmd_leader_protect = {
+		name = pact_qmd_leader_protect
+		portraits = { civilian = { large = "GFX_PACT_portrait_QMD_protect" } }
+		country_leader = { ideology = pact_qmd_regime_protect traits = { pact_trait_qmd_protect } expire = "1965.1.1.1" id = -1 }
+	}
+}

@@ -266,7 +266,7 @@ country_event = {
 	}
 	option = {
 		name = pact_qdn.13.o3
-		trigger = { QMD = { exists = yes controls_state = 170 owns_state = 170 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
+		trigger = { QMD = { exists = yes controls_state = 187 owns_state = 187 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 15 }
 		custom_effect_tooltip = pact_qdn_court_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qdn.14 } } }
 	}

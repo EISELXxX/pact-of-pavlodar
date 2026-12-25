@@ -52,4 +52,26 @@ guiTypes = {
 		instantTextBoxType = { name = "pact_canton_name_7" position = { x = 658 y = 114 } font = "hoi_16mbs" text = "pact_canton_7" maxWidth = 112 maxHeight = 44 format = center }
 		instantTextBoxType = { name = "pact_votes_status" position = { x = 24 y = 172 } font = "hoi_18mbs" context_aware_text = [GetPactVotesStatus] maxWidth = 732 maxHeight = 72 format = center }
 	}
+	# Панель поясов в дереве Мадияра
+	containerWindowType = {
+		name = "pact_qmd_belts_window"
+		position = { x = 0 y = 0 }
+		size = { width = 700 height = 236 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
+		instantTextBoxType = { name = "pact_belts_title" position = { x = 20 y = 8 } font = "hoi_24header" text = "pact_qmd_belts_title" maxWidth = 660 maxHeight = 30 format = center }
+		iconType = { name = "pact_belt_icon_1" spriteType = "GFX_pact_belt_1_off" position = { x = 26 y = 44 } pdx_tooltip = "pact_belt_1_tip" }
+		instantTextBoxType = { name = "pact_belt_name_1" position = { x = 18 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_1" maxWidth = 112 maxHeight = 24 format = center }
+		iconType = { name = "pact_belt_icon_2" spriteType = "GFX_pact_belt_2_off" position = { x = 138 y = 44 } pdx_tooltip = "pact_belt_2_tip" }
+		instantTextBoxType = { name = "pact_belt_name_2" position = { x = 130 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_2" maxWidth = 112 maxHeight = 24 format = center }
+		iconType = { name = "pact_belt_icon_3" spriteType = "GFX_pact_belt_3_off" position = { x = 250 y = 44 } pdx_tooltip = "pact_belt_3_tip" }
+		instantTextBoxType = { name = "pact_belt_name_3" position = { x = 242 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_3" maxWidth = 112 maxHeight = 24 format = center }
+		iconType = { name = "pact_belt_icon_4" spriteType = "GFX_pact_belt_4_off" position = { x = 362 y = 44 } pdx_tooltip = "pact_belt_4_tip" }
+		instantTextBoxType = { name = "pact_belt_name_4" position = { x = 354 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_4" maxWidth = 112 maxHeight = 24 format = center }
+		iconType = { name = "pact_belt_icon_5" spriteType = "GFX_pact_belt_5_off" position = { x = 474 y = 44 } pdx_tooltip = "pact_belt_5_tip" }
+		instantTextBoxType = { name = "pact_belt_name_5" position = { x = 466 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_5" maxWidth = 112 maxHeight = 24 format = center }
+		iconType = { name = "pact_belt_icon_6" spriteType = "GFX_pact_belt_6_off" position = { x = 586 y = 44 } pdx_tooltip = "pact_belt_6_tip" }
+		instantTextBoxType = { name = "pact_belt_name_6" position = { x = 578 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_6" maxWidth = 112 maxHeight = 24 format = center }
+		instantTextBoxType = { name = "pact_belts_status" position = { x = 24 y = 152 } font = "hoi_18mbs" context_aware_text = [GetQmdBeltStatus] maxWidth = 652 maxHeight = 74 format = center }
+	}
 }

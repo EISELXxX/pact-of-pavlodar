@@ -1,0 +1,54 @@
+# ===== Каждый день Мадияра =====
+pact_qmd_daily = {
+	# Новичка не бьют до сентября 1937 года или до его первой наступательной войны
+	if = { limit = { has_idea = pact_qmd_i_newbie OR = { date > 1937.8.31 has_offensive_war = yes } } remove_ideas = pact_qmd_i_newbie }
+	if = { limit = { date > 1937.7.31 NOT = { has_country_flag = pact_qmd_story_36 } has_idea = pact_qmd_i_newbie } set_country_flag = pact_qmd_story_36 country_event = { id = pact_qmd.36 } }
+	if = { limit = { date > 1936.6.20 NOT = { has_country_flag = pact_qmd_story_63 } QDN = { exists = yes } NOT = { has_war_with = QDN } } set_country_flag = pact_qmd_story_63 country_event = { id = pact_qmd.63 } }
+	if = { limit = { date > 1936.10.5 NOT = { has_country_flag = pact_qmd_story_60 } } set_country_flag = pact_qmd_story_60 country_event = { id = pact_qmd.60 } }
+	if = { limit = { date > 1936.12.18 NOT = { has_country_flag = pact_qmd_story_64 } controls_state = 49 } set_country_flag = pact_qmd_story_64 country_event = { id = pact_qmd.64 } }
+	if = { limit = { date > 1937.4.12 NOT = { has_country_flag = pact_qmd_story_61 } controls_state = 110 } set_country_flag = pact_qmd_story_61 country_event = { id = pact_qmd.61 } }
+	if = { limit = { date > 1937.11.15 NOT = { has_country_flag = pact_qmd_story_65 } controls_state = 187 } set_country_flag = pact_qmd_story_65 country_event = { id = pact_qmd.65 } }
+	if = { limit = { has_defensive_war = yes NOT = { has_country_flag = pact_qmd_attacked } } set_country_flag = pact_qmd_attacked country_event = { id = pact_qmd.34 } }
+	if = { limit = { has_war = yes surrender_progress > 0.25 NOT = { has_country_flag = pact_qmd_rescued } } set_country_flag = pact_qmd_rescued country_event = { id = pact_qmd.35 } }
+	# Подсказки видит только живой игрок
+	if = {
+		limit = { is_ai = no }
+		if = { limit = { date > 1936.2.1 NOT = { has_country_flag = pact_qmd_story_30 } } set_country_flag = pact_qmd_story_30 country_event = { id = pact_qmd.30 } }
+		if = { limit = { date > 1936.3.10 has_political_power > 220 NOT = { has_country_flag = pact_qmd_tip_31 } } set_country_flag = { flag = pact_qmd_tip_31 value = 1 days = 300 } country_event = { id = pact_qmd.31 } }
+		if = { limit = { date > 1936.3.1 NOT = { has_equipment = { infantry_equipment > 99 } } NOT = { has_country_flag = pact_qmd_tip_32 } } set_country_flag = { flag = pact_qmd_tip_32 value = 1 days = 240 } country_event = { id = pact_qmd.32 } }
+		if = { limit = { has_equipment = { infantry_equipment > 6000 } NOT = { has_country_flag = pact_qmd_tip_33 } } set_country_flag = { flag = pact_qmd_tip_33 value = 1 days = 365 } country_event = { id = pact_qmd.33 } }
+	}
+}
+# ===== Экзамены =====
+pact_qmd_pass = {
+	add_to_variable = { pact_belt = 1 }
+	if = { limit = { check_variable = { pact_belt = 1 } } remove_ideas = pact_qmd_i_belt_0 add_ideas = pact_qmd_i_belt_1 country_event = { id = pact_qmd.41 } }
+	if = { limit = { check_variable = { pact_belt = 2 } } swap_ideas = { remove_idea = pact_qmd_i_belt_1 add_idea = pact_qmd_i_belt_2 } country_event = { id = pact_qmd.42 } }
+	if = { limit = { check_variable = { pact_belt = 3 } } swap_ideas = { remove_idea = pact_qmd_i_belt_2 add_idea = pact_qmd_i_belt_3 } country_event = { id = pact_qmd.43 } }
+	if = { limit = { check_variable = { pact_belt = 4 } } swap_ideas = { remove_idea = pact_qmd_i_belt_3 add_idea = pact_qmd_i_belt_4 } country_event = { id = pact_qmd.44 } }
+	if = { limit = { check_variable = { pact_belt = 5 } } swap_ideas = { remove_idea = pact_qmd_i_belt_4 add_idea = pact_qmd_i_belt_5 } country_event = { id = pact_qmd.45 } }
+	if = { limit = { check_variable = { pact_belt = 6 } } swap_ideas = { remove_idea = pact_qmd_i_belt_5 add_idea = pact_qmd_i_belt_6 } set_country_flag = pact_doubled country_event = { id = pact_qmd.46 } }
+}
+# ===== Новый подопечный сохраняет своего правителя: игра сама меняет ему строй на строй хозяина =====
+pact_restore_ruler = {
+	if = { limit = { OR = { original_tag = QDN original_tag = QRS original_tag = QNS original_tag = QLP } NOT = { has_government = democratic } } set_politics = { ruling_party = democratic elections_allowed = yes } }
+	if = { limit = { OR = { original_tag = QAD original_tag = QNR } NOT = { has_government = communism } } set_politics = { ruling_party = communism elections_allowed = no } }
+	if = { limit = { original_tag = QOT NOT = { has_government = fascism } } set_politics = { ruling_party = fascism elections_allowed = no } }
+	if = { limit = { OR = { original_tag = QIM original_tag = QDV original_tag = QMD original_tag = QZK original_tag = QMK original_tag = QAR original_tag = QAB original_tag = QTS } NOT = { has_government = neutrality } } set_politics = { ruling_party = neutrality elections_allowed = no } }
+}
+# ===== Корабли =====
+pact_qmd_add_destroyers = { if = { limit = { has_dlc = "Man the Guns" } create_ship = { type = ship_hull_light_1 equipment_variant = "Тип «Тульбулак»" creator = QMD amount = 3 } } else = { create_ship = { type = destroyer_1 creator = QMD amount = 3 } } }
+# ===== Самолёты =====
+pact_qmd_add_fighters = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = { iw_small_airframe = 1 aircraft_construction = 1 popup = no }
+		create_equipment_variant = {
+			name = "Тренчолёт"
+			type = small_plane_airframe_0
+			modules = { fixed_main_weapon_slot = light_mg_2x engine_type_slot = engine_1_1x special_type_slot_1 = empty }
+		}
+		add_equipment_to_stockpile = { type = small_plane_airframe_0 amount = 80 producer = QMD variant_name = "Тренчолёт" }
+	}
+	else = { set_technology = { early_fighter = 1 popup = no } add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 80 producer = QMD } }
+}

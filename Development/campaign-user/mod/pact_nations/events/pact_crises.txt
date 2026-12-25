@@ -340,9 +340,9 @@ country_event = {
  }
  option = {
   name = pact_crisis.140.o2
-  trigger = { 211 = { is_owned_by = QOT } NOT = { OR = { has_war_with = QZK is_in_faction_with = QZK has_truce_with = QZK has_non_aggression_pact_with = QZK } } }
+  trigger = { 137 = { is_owned_by = QOT } NOT = { OR = { has_war_with = QZK is_in_faction_with = QZK has_truce_with = QZK has_non_aggression_pact_with = QZK } } }
   ai_chance = { factor = 35 }
-  QZK = { transfer_state = 211 add_state_claim = 211 } QZK = { set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { country_event = { id = pact_crisis.142 days = 1 } }
+  QZK = { transfer_state = 137 add_state_claim = 137 } QZK = { set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { country_event = { id = pact_crisis.142 days = 1 } }
  }
 }
 
@@ -386,13 +386,13 @@ country_event = {
  }
  option = {
   name = pact_crisis.143.o2
-  trigger = { QZK = { controls_state = 211 } 211 = { is_owned_by = QOT } }
+  trigger = { QZK = { controls_state = 137 } 137 = { is_owned_by = QOT } }
   ai_chance = { factor = 85 }
-  QZK = { white_peace = QOT set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { transfer_state = 211 add_state_claim = 211 }
+  QZK = { white_peace = QOT set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } } QZK = { transfer_state = 137 add_state_claim = 137 }
  }
  option = {
   name = pact_crisis.143.o3
-  trigger = { NOT = { QZK = { controls_state = 211 } } }
+  trigger = { NOT = { QZK = { controls_state = 137 } } }
   ai_chance = { factor = 85 }
   QZK = { white_peace = QOT set_country_flag = pact_crisis_taiga_war_resolved set_truce = { target = QOT days = 300 } }
  }
@@ -485,7 +485,7 @@ country_event = {
   name = pact_crisis.210.o2
   trigger = { is_subject = no has_war = no is_in_faction = no QOT = { exists = yes is_subject = no } }
   ai_chance = { factor = 35 }
-  set_cosmetic_tag = PACT_ORDER_CROWN QOT = { puppet = QMK set_cosmetic_tag = PACT_DARK_ORDER QOT_pact_dark_maxim = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = pact_government_qot expire = "1965.1.1.1" } } } add_ideas = pact_crisis_crown } if = { limit = { QAD = { exists = yes } } QAD = { country_event = { id = pact_crisis.212 days = 1 } } }
+  set_cosmetic_tag = PACT_ORDER_CROWN QOT = { puppet = QMK set_cosmetic_tag = PACT_DARK_ORDER QOT_pact_dark_maxim = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = pact_government_qot expire = "1965.1.1.1" } } } add_ideas = pact_crisis_crown } hidden_effect = { pact_restore_ruler = yes } if = { limit = { QAD = { exists = yes } } QAD = { country_event = { id = pact_crisis.212 days = 1 } } }
  }
 }
 

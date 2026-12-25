@@ -1,0 +1,35 @@
+defined_text = {
+	name = GetQmdBeltStatus
+	text = { trigger = { NOT = { has_country_flag = pact_qmd_belts } } localization_key = pact_qmd_status_off }
+	text = { trigger = { check_variable = { pact_belt = 0 } pact_qmd_exam_1 = yes } localization_key = pact_qmd_status_ready_0 }
+	text = { trigger = { check_variable = { pact_belt = 0 } } localization_key = pact_qmd_status_0 }
+	text = { trigger = { check_variable = { pact_belt = 1 } pact_qmd_exam_2 = yes } localization_key = pact_qmd_status_ready_1 }
+	text = { trigger = { check_variable = { pact_belt = 1 } } localization_key = pact_qmd_status_1 }
+	text = { trigger = { check_variable = { pact_belt = 2 } pact_qmd_exam_3 = yes } localization_key = pact_qmd_status_ready_2 }
+	text = { trigger = { check_variable = { pact_belt = 2 } } localization_key = pact_qmd_status_2 }
+	text = { trigger = { check_variable = { pact_belt = 3 } pact_qmd_exam_4 = yes } localization_key = pact_qmd_status_ready_3 }
+	text = { trigger = { check_variable = { pact_belt = 3 } } localization_key = pact_qmd_status_3 }
+	text = { trigger = { check_variable = { pact_belt = 4 } pact_qmd_exam_5 = yes } localization_key = pact_qmd_status_ready_4 }
+	text = { trigger = { check_variable = { pact_belt = 4 } } localization_key = pact_qmd_status_4 }
+	text = { trigger = { check_variable = { pact_belt = 5 } pact_qmd_exam_6 = yes } localization_key = pact_qmd_status_ready_5 }
+	text = { trigger = { check_variable = { pact_belt = 5 } } localization_key = pact_qmd_status_5 }
+	text = { trigger = { always = yes } localization_key = pact_qmd_status_6 }
+}
+defined_text = {
+	name = GetQmdAdvice
+	text = { trigger = { has_war = yes surrender_progress > 0.15 } localization_key = pact_qmd_adv_0 }
+	text = { trigger = { has_war = yes NOT = { has_equipment = { infantry_equipment > 300 } } } localization_key = pact_qmd_adv_1 }
+	text = { trigger = { has_war = yes } localization_key = pact_qmd_adv_2 }
+	text = { trigger = { NOT = { has_completed_focus = pact_qmd_lesson } } localization_key = pact_qmd_adv_3 }
+	text = { trigger = { has_political_power > 149 } localization_key = pact_qmd_adv_4 }
+	text = { trigger = { NOT = { has_equipment = { infantry_equipment > 500 } } } localization_key = pact_qmd_adv_5 }
+	text = { trigger = {  OR = { AND = { check_variable = { pact_belt = 0 } pact_qmd_exam_1 = yes } AND = { check_variable = { pact_belt = 1 } pact_qmd_exam_2 = yes } AND = { check_variable = { pact_belt = 2 } pact_qmd_exam_3 = yes } AND = { check_variable = { pact_belt = 3 } pact_qmd_exam_4 = yes } AND = { check_variable = { pact_belt = 4 } pact_qmd_exam_5 = yes } AND = { check_variable = { pact_belt = 5 } pact_qmd_exam_6 = yes } } } localization_key = pact_qmd_adv_6 }
+	text = { trigger = { num_divisions < 30 } localization_key = pact_qmd_adv_7 }
+	text = { trigger = { NOT = { has_manpower > 9000 } } localization_key = pact_qmd_adv_8 }
+	text = { trigger = { num_of_civilian_factories < 14 date < 1938.1.1 } localization_key = pact_qmd_adv_9 }
+	text = { trigger = { num_of_military_factories < 12 } localization_key = pact_qmd_adv_10 }
+	text = { trigger = { has_completed_focus = pact_qmd_question NOT = { OR = { has_completed_focus = pact_qmd_hall has_completed_focus = pact_qmd_republic has_completed_focus = pact_qmd_kettle has_completed_focus = pact_qmd_protectorate } } } localization_key = pact_qmd_adv_11 }
+	text = { trigger = { is_in_faction = no } localization_key = pact_qmd_adv_12 }
+	text = { trigger = { has_country_flag = pact_doubled } localization_key = pact_qmd_adv_13 }
+	text = { trigger = { always = yes } localization_key = pact_qmd_adv_14 }
+}

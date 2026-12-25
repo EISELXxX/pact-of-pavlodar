@@ -6,10 +6,10 @@ pact_iv_leader_m03 = { name = pact_iv_leader_m03 portraits = { civilian = { larg
 pact_iv_leader_m06 = { name = pact_iv_leader_m06 portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } } country_leader = { ideology = pact_iv_regime_m06 expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_m51 = { name = pact_iv_leader_m51 portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } } country_leader = { ideology = pact_iv_regime_m51 expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_m52 = { name = pact_iv_leader_m52 portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } } country_leader = { ideology = pact_iv_regime_m52 expire = "1965.1.1.1" id = -1 } }
-pact_iv_leader_d41 = { name = pact_iv_leader_d41 portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } } country_leader = { ideology = pact_iv_regime_d41 expire = "1965.1.1.1" id = -1 } }
+pact_iv_leader_d41 = { name = pact_iv_leader_d41 portraits = { civilian = { large = "GFX_PACT_portrait_QDN_d41" } } country_leader = { ideology = pact_iv_regime_d41 traits = { pact_trait_qdn_d41 } expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_d48 = { name = pact_iv_leader_d48 portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } } country_leader = { ideology = pact_iv_regime_d48 expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_d49 = { name = pact_iv_leader_d49 portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } } country_leader = { ideology = pact_iv_regime_d49 expire = "1965.1.1.1" id = -1 } }
-pact_iv_leader_d55 = { name = pact_iv_leader_d55 portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } } country_leader = { ideology = pact_iv_regime_d55 expire = "1965.1.1.1" id = -1 } }
+pact_iv_leader_d55 = { name = pact_iv_leader_d55 portraits = { civilian = { large = "GFX_PACT_portrait_QDN_d55" } } country_leader = { ideology = pact_iv_regime_d55 traits = { pact_trait_qdn_d55 } expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_p51 = { name = pact_iv_leader_p51 portraits = { civilian = { large = "GFX_PACT_portrait_QDV" } } country_leader = { ideology = pact_iv_regime_p51 expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_p52 = { name = pact_iv_leader_p52 portraits = { civilian = { large = "GFX_PACT_portrait_QDV" } } country_leader = { ideology = pact_iv_regime_p52 expire = "1965.1.1.1" id = -1 } }
 pact_iv_leader_a38 = { name = pact_iv_leader_a38 portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } } country_leader = { ideology = pact_iv_regime_a38 expire = "1965.1.1.1" id = -1 } }

@@ -364,7 +364,7 @@ country_event = {
  id = pact_x.78
  is_triggered_only = yes
  hidden = yes
- immediate = { if = { limit = { NOT = { has_country_flag = pact_x_crisis_m_resolved } } set_country_flag = pact_x_crisis_m_resolved if = { limit = { check_variable = { pact_x_crisis_m_trust > 2 } check_variable = { pact_x_crisis_m_readiness > 2 } } set_country_flag = pact_x_crisis_m_settled add_timed_idea = { idea = pact_x_coalition days = 120 } country_event = { id = pact_x.79 } } else = { set_country_flag = pact_x_crisis_m_rupture add_timed_idea = { idea = pact_x_poor days = 90 } if = { limit = { controls_state = 170 has_civil_war = no NOT = { capital_scope = { state = 170 } } NOT = { has_government = democratic } } start_civil_war = { ideology = democratic size = 0.18 states = { 170 } } } } } }
+ immediate = { if = { limit = { NOT = { has_country_flag = pact_x_crisis_m_resolved } } set_country_flag = pact_x_crisis_m_resolved if = { limit = { check_variable = { pact_x_crisis_m_trust > 2 } check_variable = { pact_x_crisis_m_readiness > 2 } } set_country_flag = pact_x_crisis_m_settled add_timed_idea = { idea = pact_x_coalition days = 120 } country_event = { id = pact_x.79 } } else = { set_country_flag = pact_x_crisis_m_rupture add_timed_idea = { idea = pact_x_poor days = 90 } if = { limit = { controls_state = 187 has_civil_war = no NOT = { capital_scope = { state = 187 } } NOT = { has_government = democratic } } start_civil_war = { ideology = democratic size = 0.18 states = { 170 } } } } } }
 }
 
 country_event = {

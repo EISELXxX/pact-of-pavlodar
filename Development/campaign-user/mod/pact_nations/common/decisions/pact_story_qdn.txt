@@ -299,7 +299,7 @@ pact_qdn_deeds = {
 		targets = { QIM QDV QAD QMD QZK }
 		target_trigger = { FROM = { exists = yes } }
 		allowed = { tag = QDN }
-		visible = { has_country_flag = pact_qdn_orders check_variable = { pact_order = 0 } FROM = { OR = { AND = { tag = QIM owns_state = 432 } AND = { tag = QDV owns_state = 308 } AND = { tag = QAD owns_state = 340 } AND = { tag = QMD owns_state = 170 } AND = { tag = QZK owns_state = 77 } } } }
+		visible = { has_country_flag = pact_qdn_orders check_variable = { pact_order = 0 } FROM = { OR = { AND = { tag = QIM owns_state = 432 } AND = { tag = QDV owns_state = 308 } AND = { tag = QAD owns_state = 340 } AND = { tag = QMD owns_state = 187 } AND = { tag = QZK owns_state = 39 } } } }
 		available = { NOT = { is_in_faction_with = FROM } NOT = { has_truce_with = FROM } has_civil_war = no }
 		cost = 35
 		ai_will_do = { factor = 6 modifier = { factor = 0 has_war = yes } modifier = { factor = 3 FROM = { OR = { tag = QAD tag = QZK } } } }

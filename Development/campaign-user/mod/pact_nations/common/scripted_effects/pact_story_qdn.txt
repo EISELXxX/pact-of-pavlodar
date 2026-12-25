@@ -175,8 +175,8 @@ pact_qdn_start_order = {
 	if = { limit = { FROM = { tag = QIM } } set_variable = { pact_order = 1 } add_state_claim = 432 create_wargoal = { type = take_claimed_state target = QIM generator = { 432 } } }
 	if = { limit = { FROM = { tag = QDV } } set_variable = { pact_order = 2 } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = QDV generator = { 308 } } }
 	if = { limit = { FROM = { tag = QAD } } set_variable = { pact_order = 4 } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = QAD generator = { 340 } } }
-	if = { limit = { FROM = { tag = QMD } } set_variable = { pact_order = 5 } add_state_claim = 170 create_wargoal = { type = take_claimed_state target = QMD generator = { 170 } } }
-	if = { limit = { FROM = { tag = QZK } } set_variable = { pact_order = 6 } add_state_claim = 77 create_wargoal = { type = take_claimed_state target = QZK generator = { 77 } } }
+	if = { limit = { FROM = { tag = QMD } } set_variable = { pact_order = 5 } add_state_claim = 187 create_wargoal = { type = take_claimed_state target = QMD generator = { 187 } } }
+	if = { limit = { FROM = { tag = QZK } } set_variable = { pact_order = 6 } add_state_claim = 39 create_wargoal = { type = take_claimed_state target = QZK generator = { 39 } } }
 	activate_mission = pact_qdn_order_mission
 }
 pact_qdn_set_rank = {

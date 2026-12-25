@@ -37,3 +37,6 @@ __pycache__/
 /Development/network-editor-overlay/
 /Development/living-atlas/original/
 /Development/living-atlas/release/
+
+# Картинки для Astra: образцы и готовые рисунки лежат только на этом компьютере
+/Development/astra/

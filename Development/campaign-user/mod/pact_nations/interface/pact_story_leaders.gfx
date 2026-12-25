@@ -1,0 +1,16 @@
+spriteTypes = {
+	spriteType = { name = "GFX_PACT_portrait_QIM_i51" texturefile = "gfx/leaders/PACT/QIM_i51.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QIM_i52" texturefile = "gfx/leaders/PACT/QIM_i52.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QDN_d41" texturefile = "gfx/leaders/PACT/QDN_d41.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QDN_d55" texturefile = "gfx/leaders/PACT/QDN_d55.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QDN_d49" texturefile = "gfx/leaders/PACT/QDN_d49.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QDV_p50" texturefile = "gfx/leaders/PACT/QDV_p50.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QAD_a38" texturefile = "gfx/leaders/PACT/QAD_a38.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QAD_a39" texturefile = "gfx/leaders/PACT/QAD_a39.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QAD_a51" texturefile = "gfx/leaders/PACT/QAD_a51.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QAD_a52" texturefile = "gfx/leaders/PACT/QAD_a52.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QMD_m52" texturefile = "gfx/leaders/PACT/QMD_m52.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QMD_hall" texturefile = "gfx/leaders/PACT/QMD_hall.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QMD_kettle" texturefile = "gfx/leaders/PACT/QMD_kettle.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QMD_protect" texturefile = "gfx/leaders/PACT/QMD_protect.tga" }
+}

@@ -1,0 +1,842 @@
+add_namespace = pact_qmd
+
+country_event = {
+	id = pact_qmd.1
+	title = pact_qmd.1.t
+	desc = pact_qmd.1.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.1.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_gift_div_tt hidden_effect = { division_template = { name = "Первый набор" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } } } 143 = { create_unit = { division = "name = \"Первый набор\" division_template = \"Первый набор\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = ROOT count = 2 } } }
+	}
+	option = {
+		name = pact_qmd.1.o1
+		ai_chance = { factor = 20 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qmd.1.o2
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } add_political_power = 75
+	}
+}
+
+country_event = {
+	id = pact_qmd.2
+	title = pact_qmd.2.t
+	desc = pact_qmd.2.d
+	picture = GFX_report_event_chinese_army_training
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.2.o0
+		ai_chance = { factor = 10 }
+		add_manpower = 10000 add_political_power = 25
+	}
+	option = {
+		name = pact_qmd.2.o1
+		ai_chance = { factor = 5 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qmd.3
+	title = pact_qmd.3.t
+	desc = pact_qmd.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.3.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 100
+	}
+	option = {
+		name = pact_qmd.3.o1
+		ai_chance = { factor = 5 }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = pact_qmd.4
+	title = pact_qmd.4.t
+	desc = pact_qmd.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.4.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_seller
+	}
+	option = {
+		name = pact_qmd.4.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_silent
+	}
+}
+
+country_event = {
+	id = pact_qmd.5
+	title = pact_qmd.5.t
+	desc = pact_qmd.5.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.5.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_clones
+	}
+	option = {
+		name = pact_qmd.5.o1
+		ai_chance = { factor = 12 }
+		add_ideas = pact_qmd_i_cloned_lab
+	}
+}
+
+country_event = {
+	id = pact_qmd.6
+	title = pact_qmd.6.t
+	desc = pact_qmd.6.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.6.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_w_only
+	}
+	option = {
+		name = pact_qmd.6.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_w_wall
+	}
+}
+
+country_event = {
+	id = pact_qmd.7
+	title = pact_qmd.7.t
+	desc = pact_qmd.7.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.7.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_karate custom_effect_tooltip = pact_qmd_karate_div_tt hidden_effect = { division_template = { name = "Каратисты" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } } } 187 = { create_unit = { division = "name = \"Каратисты\" division_template = \"Каратисты\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ROOT count = 2 } } }
+	}
+	option = {
+		name = pact_qmd.7.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_karate_teach army_experience = 25
+	}
+}
+
+country_event = {
+	id = pact_qmd.8
+	title = pact_qmd.8.t
+	desc = pact_qmd.8.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.8.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_first_people
+	}
+	option = {
+		name = pact_qmd.8.o1
+		ai_chance = { factor = 12 }
+		add_ideas = pact_qmd_i_first_army
+	}
+}
+
+country_event = {
+	id = pact_qmd.9
+	title = pact_qmd.9.t
+	desc = pact_qmd.9.d
+	picture = GFX_report_event_generic_bombers
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.9.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_air_belt
+	}
+	option = {
+		name = pact_qmd.9.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_air_ground
+	}
+}
+
+country_event = {
+	id = pact_qmd.10
+	title = pact_qmd.10.t
+	desc = pact_qmd.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.10.o0
+		trigger = { is_in_faction = no is_subject = no NOT = { has_war_with = FROM } FROM = { is_faction_leader = yes } }
+		ai_chance = { factor = 75 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT } capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } FROM = { add_to_faction = ROOT } hidden_effect = { add_ai_strategy = { type = alliance id = "QMD" value = 250 } } hidden_effect = { FROM = { country_event = { id = pact_qmd.20 days = 1 } } }
+	}
+	option = {
+		name = pact_qmd.10.o1
+		ai_chance = { factor = 25 }
+		add_political_power = 25 hidden_effect = { FROM = { country_event = { id = pact_qmd.21 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.11
+	title = pact_qmd.11.t
+	desc = pact_qmd.11.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.11.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = ROOT }
+	}
+	option = {
+		name = pact_qmd.11.o1
+		ai_chance = { factor = 10 }
+		add_political_power = 200
+	}
+}
+
+country_event = {
+	id = pact_qmd.12
+	title = pact_qmd.12.t
+	desc = pact_qmd.12.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.12.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_min_adlet
+	}
+	option = {
+		name = pact_qmd.12.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qmd_i_min_cook
+	}
+	option = {
+		name = pact_qmd.12.o2
+		ai_chance = { factor = 14 }
+		add_ideas = pact_qmd_i_min_book
+	}
+}
+
+country_event = {
+	id = pact_qmd.13
+	title = pact_qmd.13.t
+	desc = pact_qmd.13.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.13.o0
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qmd.13.o1
+		ai_chance = { factor = 10 }
+		add_manpower = 40000 add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.14
+	title = pact_qmd.14.t
+	desc = pact_qmd.14.d
+	picture = GFX_report_event_michael_letter
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.14.o0
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { factor = 85 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = ROOT } FROM = { add_ideas = pact_connected } hidden_effect = { FROM = { country_event = { id = pact_qmd.22 days = 1 } } }
+	}
+	option = {
+		name = pact_qmd.14.o1
+		ai_chance = { factor = 15 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } hidden_effect = { FROM = { country_event = { id = pact_qmd.24 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.15
+	title = pact_qmd.15.t
+	desc = pact_qmd.15.d
+	picture = GFX_report_event_JAP_workers_celebrating
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.15.o0
+		ai_chance = { factor = 10 }
+		158 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qmd.15.o1
+		ai_chance = { factor = 12 }
+		112 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.16
+	title = pact_qmd.16.t
+	desc = pact_qmd.16.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.16.o0
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { factor = 80 }
+		add_ideas = pact_qmd_i_joint FROM = { add_ideas = pact_qmd_i_joint } hidden_effect = { FROM = { country_event = { id = pact_qmd.23 days = 1 } } }
+	}
+	option = {
+		name = pact_qmd.16.o1
+		ai_chance = { factor = 20 }
+		add_political_power = 25 hidden_effect = { FROM = { country_event = { id = pact_qmd.24 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.17
+	title = pact_qmd.17.t
+	desc = pact_qmd.17.d
+	picture = GFX_report_event_JAP_kodoha_coup_attempt_preparation
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.17.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_seniors_div_tt hidden_effect = { division_template = { name = "Чёрная форма" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } artillery_brigade = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } 143 = { create_unit = { division = "name = \"Чёрная форма\" division_template = \"Чёрная форма\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = ROOT count = 2 } } }
+	}
+	option = {
+		name = pact_qmd.17.o1
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.18
+	title = pact_qmd.18.t
+	desc = pact_qmd.18.d
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.18.o0
+		ai_chance = { factor = 10 }
+		army_experience = 20 add_command_power = 20
+	}
+	option = {
+		name = pact_qmd.18.o1
+		ai_chance = { factor = 8 }
+		add_manpower = 25000
+	}
+}
+
+country_event = {
+	id = pact_qmd.19
+	title = pact_qmd.19.t
+	desc = pact_qmd.19.d
+	picture = GFX_report_event_finnish_letter
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.19.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_advice_done_tt
+	}
+}
+
+country_event = {
+	id = pact_qmd.20
+	title = pact_qmd.20.t
+	desc = pact_qmd.20.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.20.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 25 add_war_support = 0.02
+	}
+	option = {
+		name = pact_qmd.20.o1
+		ai_chance = { factor = 8 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qmd.21
+	title = pact_qmd.21.t
+	desc = pact_qmd.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.21.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = pact_qmd.22
+	title = pact_qmd.22.t
+	desc = pact_qmd.22.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.22.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.03
+	}
+	option = {
+		name = pact_qmd.22.o1
+		ai_chance = { factor = 10 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = pact_qmd.23
+	title = pact_qmd.23.t
+	desc = pact_qmd.23.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.23.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = ROOT }
+	}
+	option = {
+		name = pact_qmd.23.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 120 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.24
+	title = pact_qmd.24.t
+	desc = pact_qmd.24.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.24.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = pact_qmd.30
+	title = pact_qmd.30.t
+	desc = pact_qmd.30.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.30.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = pact_qmd.31
+	title = pact_qmd.31.t
+	desc = pact_qmd.31.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.31.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_reminder_tt
+	}
+}
+
+country_event = {
+	id = pact_qmd.32
+	title = pact_qmd.32.t
+	desc = pact_qmd.32.d
+	picture = GFX_report_event_bulgarian_soldiers
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.32.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.33
+	title = pact_qmd.33.t
+	desc = pact_qmd.33.d
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.33.o0
+		ai_chance = { factor = 10 }
+		add_manpower = 10000
+	}
+}
+
+country_event = {
+	id = pact_qmd.34
+	title = pact_qmd.34.t
+	desc = pact_qmd.34.d
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.34.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT } add_command_power = 40 add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qmd.35
+	title = pact_qmd.35.t
+	desc = pact_qmd.35.d
+	picture = GFX_report_event_spr_republican_old_volunteers
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.35.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_rescue_tt hidden_effect = { capital_scope = { save_event_target_as = pact_qmd_cap } division_template = { name = "Бывшие ученики" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } event_target:pact_qmd_cap = { create_unit = { division = "name = \"Бывшие ученики\" division_template = \"Бывшие ученики\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ROOT count = 4 } } } add_war_support = 0.10
+	}
+}
+
+country_event = {
+	id = pact_qmd.36
+	title = pact_qmd.36.t
+	desc = pact_qmd.36.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.36.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } 187 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.41
+	title = pact_qmd.41.t
+	desc = pact_qmd.41.d
+	picture = GFX_report_event_chinese_army_training
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.41.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.42
+	title = pact_qmd.42.t
+	desc = pact_qmd.42.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.42.o0
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } 143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.43
+	title = pact_qmd.43.t
+	desc = pact_qmd.43.d
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.43.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ROOT } add_equipment_to_stockpile = { type = artillery_equipment amount = 120 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.44
+	title = pact_qmd.44.t
+	desc = pact_qmd.44.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.44.o0
+		ai_chance = { factor = 10 }
+		add_doctrine_cost_reduction = { name = pact_qmd_blue cost_reduction = 0.5 uses = 1 category = land_doctrine } army_experience = 20
+	}
+}
+
+country_event = {
+	id = pact_qmd.45
+	title = pact_qmd.45.t
+	desc = pact_qmd.45.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.45.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qmd.46
+	title = pact_qmd.46.t
+	desc = pact_qmd.46.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qmd.46.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.05 add_war_support = 0.10 187 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 187 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.50
+	title = pact_qmd.50.t
+	desc = pact_qmd.50.d
+	picture = GFX_report_event_soviet_german_soldier_handshake
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.50.o0
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { factor = 90 }
+		army_experience = 30 add_doctrine_cost_reduction = { name = pact_qmd_spar cost_reduction = 0.25 uses = 1 category = land_doctrine } hidden_effect = { FROM = { country_event = { id = pact_qmd.51 days = 20 } } }
+	}
+	option = {
+		name = pact_qmd.50.o1
+		ai_chance = { factor = 10 }
+		hidden_effect = { FROM = { country_event = { id = pact_qmd.52 days = 2 } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.51
+	title = pact_qmd.51.t
+	desc = pact_qmd.51.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.51.o0
+		ai_chance = { factor = 10 }
+		army_experience = 30 set_country_flag = pact_qmd_sparred
+	}
+}
+
+country_event = {
+	id = pact_qmd.52
+	title = pact_qmd.52.t
+	desc = pact_qmd.52.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.52.o0
+		ai_chance = { factor = 10 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = pact_qmd.55
+	title = pact_qmd.55.t
+	desc = pact_qmd.55.d
+	picture = GFX_report_event_JAP_kodoha_coup_attempt_preparation
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qmd.55.o0
+		ai_chance = { factor = 45 }
+		FROM = { puppet = ROOT } hidden_effect = { pact_restore_ruler = yes } hidden_effect = { FROM = { country_event = { id = pact_qmd.56 days = 1 } } }
+	}
+	option = {
+		name = pact_qmd.55.o1
+		ai_chance = { factor = 55 }
+		add_war_support = 0.15 add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT } FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } } hidden_effect = { FROM = { country_event = { id = pact_qmd.57 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.56
+	title = pact_qmd.56.t
+	desc = pact_qmd.56.d
+	picture = GFX_report_event_generic_peaceful_annexation
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.56.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = pact_qmd.57
+	title = pact_qmd.57.t
+	desc = pact_qmd.57.d
+	picture = GFX_report_event_polish_betrayal
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.57.o0
+		ai_chance = { factor = 10 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qmd.60
+	title = pact_qmd.60.t
+	desc = pact_qmd.60.d
+	picture = GFX_report_event_michael_letter
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.60.o0
+		ai_chance = { factor = 10 }
+		army_experience = 30 add_doctrine_cost_reduction = { name = pact_qmd_call cost_reduction = 0.5 uses = 1 category = land_doctrine }
+	}
+	option = {
+		name = pact_qmd.60.o1
+		ai_chance = { factor = 10 }
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = pact_qmd.61
+	title = pact_qmd.61.t
+	desc = pact_qmd.61.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.61.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_adlet_trip_tt hidden_effect = { country_event = { id = pact_qmd.62 days = 60 } }
+	}
+	option = {
+		name = pact_qmd.61.o1
+		ai_chance = { factor = 10 }
+		110 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qmd.62
+	title = pact_qmd.62.t
+	desc = pact_qmd.62.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.62.o0
+		ai_chance = { factor = 10 }
+		pact_qmd_add_destroyers = yes add_equipment_to_stockpile = { type = convoy amount = 20 producer = ROOT } add_resource = { type = oil amount = 8 state = 110 }
+	}
+}
+
+country_event = {
+	id = pact_qmd.63
+	title = pact_qmd.63.t
+	desc = pact_qmd.63.d
+	picture = GFX_report_event_finnish_letter
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.63.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.06 add_political_power = 50
+	}
+	option = {
+		name = pact_qmd.63.o1
+		ai_chance = { factor = 10 }
+		set_country_flag = pact_can_peek custom_effect_tooltip = pact_peek_unlock_tt add_tech_bonus = { name = pact_qmd_bag bonus = 0.5 uses = 1 category = electronics }
+	}
+}
+
+country_event = {
+	id = pact_qmd.64
+	title = pact_qmd.64.t
+	desc = pact_qmd.64.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.64.o0
+		trigger = { has_equipment = { motorized_equipment > 99 } }
+		ai_chance = { factor = 12 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = -100 producer = ROOT } 49 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 49 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qmd.64.o1
+		ai_chance = { factor = 10 }
+		army_experience = 35 add_manpower = 15000
+	}
+}
+
+country_event = {
+	id = pact_qmd.65
+	title = pact_qmd.65.t
+	desc = pact_qmd.65.d
+	picture = GFX_report_event_bul_making_bricks_for_school
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qmd.65.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qmd_newkid_tt hidden_effect = { division_template = { name = "Ученики Мадияра" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } } 187 = { create_unit = { division = "name = \"Ученики Мадияра\" division_template = \"Ученики Мадияра\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ROOT count = 3 } } }
+	}
+	option = {
+		name = pact_qmd.65.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qmd_kid bonus = 1.0 uses = 3 category = industry } add_political_power = 100
+	}
+}

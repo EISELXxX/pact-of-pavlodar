@@ -2,76 +2,76 @@ characters = {
   QDN_pact_ruler = {
     name = "QDN_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QDN" } }
-    country_leader = { ideology = pact_government_qdn expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qdn traits = { pact_trait_qdn } expire = "1965.1.1.1" id = -1 }
   }
   QZK_pact_ruler = {
     name = "QZK_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QZK" } }
-    country_leader = { ideology = pact_government_qzk expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qzk traits = { pact_trait_qzk } expire = "1965.1.1.1" id = -1 }
   }
   QAD_pact_ruler = {
     name = "QAD_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QAD" } }
-    country_leader = { ideology = pact_government_qad expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qad traits = { pact_trait_qad } expire = "1965.1.1.1" id = -1 }
   }
   QMK_pact_ruler = {
     name = "QMK_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QMK" } }
-    country_leader = { ideology = pact_government_qmk expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qmk traits = { pact_trait_qmk } expire = "1965.1.1.1" id = -1 }
   }
   QIM_pact_ruler = {
     name = "QIM_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QIM" } }
-    country_leader = { ideology = pact_government_qim expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qim traits = { pact_trait_qim } expire = "1965.1.1.1" id = -1 }
   }
   QAR_pact_ruler = {
     name = "QAR_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QAR" } }
-    country_leader = { ideology = pact_government_qar expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qar traits = { pact_trait_qar } expire = "1965.1.1.1" id = -1 }
   }
   QRS_pact_ruler = {
     name = "QRS_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QRS" } }
-    country_leader = { ideology = pact_government_qrs expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qrs traits = { pact_trait_qrs } expire = "1965.1.1.1" id = -1 }
   }
   QNR_pact_ruler = {
     name = "QNR_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QNR" } }
-    country_leader = { ideology = pact_government_qnr expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qnr traits = { pact_trait_qnr } expire = "1965.1.1.1" id = -1 }
   }
   QOT_pact_ruler = {
     name = "QOT_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QOT" } }
-    country_leader = { ideology = pact_government_qot expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qot traits = { pact_trait_qot } expire = "1965.1.1.1" id = -1 }
   }
   QAB_pact_ruler = {
     name = "QAB_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QAB" } }
-    country_leader = { ideology = pact_government_qab expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qab traits = { pact_trait_qab } expire = "1965.1.1.1" id = -1 }
   }
   QMD_pact_ruler = {
     name = "QMD_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QMD" } }
-    country_leader = { ideology = pact_government_qmd expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qmd traits = { pact_trait_qmd } expire = "1965.1.1.1" id = -1 }
   }
   QTS_pact_ruler = {
     name = "QTS_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QTS" } }
-    country_leader = { ideology = pact_government_qts expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qts traits = { pact_trait_qts } expire = "1965.1.1.1" id = -1 }
   }
   QNS_pact_ruler = {
     name = "QNS_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QNS" } }
-    country_leader = { ideology = pact_government_qns expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qns traits = { pact_trait_qns } expire = "1965.1.1.1" id = -1 }
   }
   QLP_pact_ruler = {
     name = "QLP_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QLP" } }
-    country_leader = { ideology = pact_government_qlp expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qlp traits = { pact_trait_qlp } expire = "1965.1.1.1" id = -1 }
   }
   QDV_pact_ruler = {
     name = "QDV_pact_ruler"
     portraits = { civilian = { large = "GFX_PACT_portrait_QDV" } }
-    country_leader = { ideology = pact_government_qdv expire = "1965.1.1.1" id = -1 }
+    country_leader = { ideology = pact_government_qdv traits = { pact_trait_qdv } expire = "1965.1.1.1" id = -1 }
   }
 }

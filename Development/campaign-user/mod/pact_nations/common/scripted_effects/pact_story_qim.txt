@@ -64,7 +64,7 @@ pact_qim_wake_parts = {
 	if = { limit = { controls_state = 308 } clr_global_flag = pact_moving_2 }
 	if = { limit = { controls_state = 267 } clr_global_flag = pact_moving_3 }
 	if = { limit = { controls_state = 340 } clr_global_flag = pact_moving_4 }
-	if = { limit = { controls_state = 170 } clr_global_flag = pact_moving_5 }
+	if = { limit = { controls_state = 187 } clr_global_flag = pact_moving_5 }
 }
 # Вступить в альянс покровителя и отдать ему сервер на время партии
 pact_qim_join_patron = {
@@ -152,7 +152,7 @@ pact_qim_claim_leader = {
 	if = { limit = { event_target:pact_qim_target = { owns_state = 308 } } add_state_claim = 308 }
 	if = { limit = { event_target:pact_qim_target = { owns_state = 267 } } add_state_claim = 267 }
 	if = { limit = { event_target:pact_qim_target = { owns_state = 340 } } add_state_claim = 340 }
-	if = { limit = { event_target:pact_qim_target = { owns_state = 170 } } add_state_claim = 170 }
+	if = { limit = { event_target:pact_qim_target = { owns_state = 187 } } add_state_claim = 187 }
 	create_wargoal = { type = take_claimed_state target = event_target:pact_qim_target }
 }
 # Друг отказался отдать часть взаймы. Скоуп: Имран, FROM: друг
@@ -160,7 +160,7 @@ pact_qim_refused = {
 	if = { limit = { FROM = { tag = QDV owns_state = 308 } } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = QDV generator = { 308 } } }
 	if = { limit = { FROM = { tag = QDN owns_state = 267 } } add_state_claim = 267 create_wargoal = { type = take_claimed_state target = QDN generator = { 267 } } }
 	if = { limit = { FROM = { tag = QAD owns_state = 340 } } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = QAD generator = { 340 } } }
-	if = { limit = { FROM = { tag = QMD owns_state = 170 } } add_state_claim = 170 create_wargoal = { type = take_claimed_state target = QMD generator = { 170 } } }
+	if = { limit = { FROM = { tag = QMD owns_state = 187 } } add_state_claim = 187 create_wargoal = { type = take_claimed_state target = QMD generator = { 187 } } }
 }
 # Друг одолжил часть. Скоуп: друг, FROM: Имран
 pact_qim_lend_to = {
@@ -174,5 +174,5 @@ pact_qim_fort_part = {
 	if = { limit = { tag = QDV } 308 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
 	if = { limit = { tag = QDN } 267 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
 	if = { limit = { tag = QAD } 340 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
-	if = { limit = { tag = QMD } 170 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	if = { limit = { tag = QMD } 187 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
 }

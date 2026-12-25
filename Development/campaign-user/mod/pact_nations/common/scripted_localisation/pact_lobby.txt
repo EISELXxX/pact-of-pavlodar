@@ -111,6 +111,9 @@ defined_text = {
 	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_umbrella NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qdn4 }
 	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_order NOT = { has_country_flag = pact_qdn_order_won } } localization_key = pact_goal_qdn5 }
 	text = { trigger = { tag = QDN has_country_flag = pact_qdn_order_won check_variable = { pact_orders_done < 2 } } localization_key = pact_goal_qdn6 }
+	text = { trigger = { tag = QMD NOT = { has_completed_focus = pact_qmd_lesson } } localization_key = pact_goal_qmd1 }
+	text = { trigger = { tag = QMD NOT = { OR = { has_completed_focus = pact_qmd_hall has_completed_focus = pact_qmd_republic has_completed_focus = pact_qmd_kettle has_completed_focus = pact_qmd_protectorate } } } localization_key = pact_goal_qmd2 }
+	text = { trigger = { tag = QMD NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qmd3 }
 	text = { trigger = { has_country_flag = pact_doubled } localization_key = pact_goal_one }
 	text = { trigger = { always = yes } localization_key = pact_goal_any }
 }

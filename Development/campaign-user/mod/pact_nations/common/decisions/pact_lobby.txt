@@ -69,7 +69,7 @@ pact_lobby_powers = {
 		targets = { QIM QDV QDN QAD QMD }
 		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
 		allowed = { pact_big = yes }
-		visible = { NOT = { has_global_flag = pact_finished } NOT = { has_country_flag = pact_lent } OR = { AND = { tag = QIM controls_state = 432 } AND = { tag = QDV controls_state = 308 } AND = { tag = QDN controls_state = 267 } AND = { tag = QAD controls_state = 340 } AND = { tag = QMD controls_state = 170 } } }
+		visible = { NOT = { has_global_flag = pact_finished } NOT = { has_country_flag = pact_lent } OR = { AND = { tag = QIM controls_state = 432 } AND = { tag = QDV controls_state = 308 } AND = { tag = QDN controls_state = 267 } AND = { tag = QAD controls_state = 340 } AND = { tag = QMD controls_state = 187 } } }
 		available = { NOT = { has_war_with = FROM } }
 		cost = 25
 		ai_will_do = { factor = 0 }
@@ -217,7 +217,7 @@ pact_lobby_powers = {
 			if = { limit = { FROM = { tag = QDV owns_state = 308 } } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = FROM generator = { 308 } } }
 			if = { limit = { FROM = { tag = QDN owns_state = 267 } } add_state_claim = 267 create_wargoal = { type = take_claimed_state target = FROM generator = { 267 } } }
 			if = { limit = { FROM = { tag = QAD owns_state = 340 } } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = FROM generator = { 340 } } }
-			if = { limit = { FROM = { tag = QMD owns_state = 170 } } add_state_claim = 170 create_wargoal = { type = take_claimed_state target = FROM generator = { 170 } } }
+			if = { limit = { FROM = { tag = QMD owns_state = 187 } } add_state_claim = 187 create_wargoal = { type = take_claimed_state target = FROM generator = { 187 } } }
 			if = {
 				limit = { FROM = { pact_big = no } }
 				FROM = { random_owned_state = { limit = { OR = { is_coastal = yes any_neighbor_state = { is_owned_by = ROOT } } NOT = { is_capital = yes } } add_claim_by = ROOT } }

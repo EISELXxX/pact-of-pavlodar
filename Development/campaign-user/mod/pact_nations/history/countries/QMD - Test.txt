@@ -1,6 +1,6 @@
-capital = 268
+capital = 143
 oob = "QMD_test"
-set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 tech_engineers = 1 tech_mountaineers = 1 tech_recon = 1 motorised_infantry = 1 basic_machine_tools = 1 }
+set_technology = { infantry_weapons = 1 gw_artillery = 1 tech_support = 1 electronic_mechanical_engineering = 1 tech_engineers = 1 tech_mountaineers = 1 tech_recon = 1 motorised_infantry = 1 basic_machine_tools = 1 }
 set_stability = 0.66
 set_war_support = 0.44
 set_convoys = 35
@@ -12,6 +12,9 @@ recruit_character = pact_iv_leader_m51
 recruit_character = pact_iv_leader_m52
 recruit_character = QMD_pact_ruler
 add_ideas = pact_regime_qmd
+recruit_character = pact_qmd_leader_hall
+recruit_character = pact_qmd_leader_kettle
+recruit_character = pact_qmd_leader_protect
 recruit_character = pact_vi_leader_m51
 recruit_character = pact_vi_leader_m52
 

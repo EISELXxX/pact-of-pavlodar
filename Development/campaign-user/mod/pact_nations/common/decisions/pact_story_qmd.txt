@@ -1,0 +1,145 @@
+pact_qmd_belts = {
+	pact_qmd_take_1 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 0 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_1 pact_qmd_exam_1 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_1
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+	pact_qmd_take_2 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 1 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_2 pact_qmd_exam_2 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_2
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+	pact_qmd_take_3 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 2 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_3 pact_qmd_exam_3 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_3
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+	pact_qmd_take_4 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 3 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_4 pact_qmd_exam_4 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_4
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+	pact_qmd_take_5 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 4 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_5 pact_qmd_exam_5 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_5
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+	pact_qmd_take_6 = {
+		icon = generic_military
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt = 5 } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmd_need_6 pact_qmd_exam_6 = yes } }
+		cost = 0
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_gain_6
+			hidden_effect = { pact_qmd_pass = yes }
+		}
+	}
+}
+pact_qmd_deeds = {
+	pact_qmd_advice = {
+		icon = generic_speech
+		allowed = { tag = QMD }
+		cost = 0
+		days_re_enable = 10
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_advice_tt
+			hidden_effect = { country_event = pact_qmd.19 }
+		}
+	}
+	pact_qmd_spar = {
+		icon = generic_military
+		targets = { QIM QDV QDN QAD QAR QOT QMK QRS QZK }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QMD }
+		visible = { check_variable = { pact_belt > 1 } }
+		available = { has_war = no FROM = { has_war = no } NOT = { has_country_flag = pact_qmd_spar_wait } }
+		cost = 25
+		ai_will_do = { factor = 10 modifier = { factor = 0 has_country_flag = pact_qmd_sparred } }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_spar_tt
+			hidden_effect = { set_country_flag = { flag = pact_qmd_spar_wait value = 1 days = 120 } FROM = { country_event = pact_qmd.50 } }
+		}
+	}
+	pact_qmd_invite = {
+		icon = generic_form_nation
+		targets = { QAR QOT QMK QRS QNR QZK QAB QTS QNS QLP QIM QDV QDN QAD }
+		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
+		allowed = { tag = QMD }
+		visible = { has_country_flag = pact_qmd_faction FROM = { is_in_faction = no is_subject = no } }
+		available = { is_faction_leader = yes NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_qmd_invite_wait } NOT = { has_country_flag = pact_qmd_asked_@FROM } FROM = { has_war = no } }
+		cost = 35
+		ai_will_do = { factor = 12 modifier = { factor = 0 FROM = { pact_big = yes } } }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_invite_tt
+			hidden_effect = { set_country_flag = { flag = pact_qmd_invite_wait value = 1 days = 45 } set_country_flag = { flag = pact_qmd_asked_@FROM value = 1 days = 240 } FROM = { country_event = pact_qmd.10 } }
+		}
+	}
+	pact_qmd_workday = {
+		icon = generic_construction
+		allowed = { tag = QMD }
+		available = { has_war = no }
+		cost = 100
+		days_re_enable = 240
+		ai_will_do = { factor = 4 }
+		complete_effect = {
+			random_owned_controlled_state = {
+				prioritize = { 143 104 158 112 162 }
+				limit = { is_core_of = ROOT industrial_complex < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	pact_qmd_challenge = {
+		icon = generic_political_rally
+		targets = { QOT QRS QNR QZK QMK QAR }
+		target_trigger = { FROM = { exists = yes is_subject = no } }
+		allowed = { tag = QMD }
+		visible = { has_country_flag = pact_qmd_challenge FROM = { is_subject = no NOT = { is_in_faction_with = ROOT } } }
+		available = { has_war = no NOT = { has_country_flag = pact_qmd_challenge_wait } NOT = { has_country_flag = pact_qmd_called_@FROM } FROM = { is_in_faction = no } }
+		cost = 60
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qmd_challenge_tt
+			hidden_effect = { set_country_flag = { flag = pact_qmd_challenge_wait value = 1 days = 180 } set_country_flag = pact_qmd_called_@FROM FROM = { country_event = pact_qmd.55 } }
+		}
+	}
+}

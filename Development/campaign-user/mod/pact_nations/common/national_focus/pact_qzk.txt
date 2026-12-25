@@ -175,7 +175,7 @@ focus = {
  cost = 9.00000
  prerequisite = { focus = pact_x_Z13 focus = pact_x_Z14 }
  ai_will_do = { factor = 3 }
- completion_reward = { add_ideas = pact_x_yakut_signal 143 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = support_equipment amount = 70 producer = ROOT }  if = { limit = { NOT = { has_country_flag = pact_x_played_e21 } } set_country_flag = pact_x_played_e21 country_event = { id = pact_x.121 } } }
+ completion_reward = { add_ideas = pact_x_yakut_signal 268 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = support_equipment amount = 70 producer = ROOT }  if = { limit = { NOT = { has_country_flag = pact_x_played_e21 } } set_country_flag = pact_x_played_e21 country_event = { id = pact_x.121 } } }
 }
 
 focus = {

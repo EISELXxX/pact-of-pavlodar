@@ -202,7 +202,7 @@ pact_crisis_category = {
  pact_crisis_taiga_war_demand = {
   icon = generic_prepare_civil_war
   visible = { tag = QZK has_completed_focus = pact_x_Z41 }
-  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 211 = { is_owned_by = QOT } is_subject = no }
+  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 137 = { is_owned_by = QOT } is_subject = no }
   cost = 25
   fire_only_once = yes
   ai_will_do = { factor = 4 }
@@ -212,17 +212,17 @@ pact_crisis_category = {
  pact_crisis_taiga_war_war = {
   icon = generic_prepare_civil_war
   visible = { tag = QZK has_country_flag = pact_crisis_taiga_war_refused }
-  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 211 = { is_owned_by = QOT } is_subject = no }
+  available = { QOT = { exists = yes } NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } 137 = { is_owned_by = QOT } is_subject = no }
   cost = 30
   fire_only_once = yes
   ai_will_do = { factor = 4 }
-  complete_effect = { set_country_flag = pact_crisis_taiga_war_started clr_country_flag = pact_crisis_taiga_war_refused set_country_flag = { flag = pact_crisis_taiga_war_offensive days = 180 } add_timed_idea = { idea = pact_crisis_taiga days = 180 } declare_war_on = { target = QOT type = take_state_focus generator = { 211 } } }
+  complete_effect = { set_country_flag = pact_crisis_taiga_war_started clr_country_flag = pact_crisis_taiga_war_refused set_country_flag = { flag = pact_crisis_taiga_war_offensive days = 180 } add_timed_idea = { idea = pact_crisis_taiga days = 180 } declare_war_on = { target = QOT type = take_state_focus generator = { 137 } } }
  }
 
  pact_crisis_taiga_war_treaty = {
   icon = generic_prepare_civil_war
   visible = { tag = QZK has_country_flag = pact_crisis_taiga_war_started }
-  available = { has_war_with = QOT NOT = { any_country = { NOT = { tag = QOT } has_war_with = ROOT } } QOT = { has_war_with = QZK NOT = { any_country = { NOT = { tag = QZK } has_war_with = ROOT } } } OR = { controls_state = 211 NOT = { has_country_flag = pact_crisis_taiga_war_offensive } } }
+  available = { has_war_with = QOT NOT = { any_country = { NOT = { tag = QOT } has_war_with = ROOT } } QOT = { has_war_with = QZK NOT = { any_country = { NOT = { tag = QZK } has_war_with = ROOT } } } OR = { controls_state = 137 NOT = { has_country_flag = pact_crisis_taiga_war_offensive } } }
   cost = 0
   fire_only_once = yes
   ai_will_do = { factor = 4 }
@@ -232,7 +232,7 @@ pact_crisis_category = {
  pact_crisis_taiga_war_close = {
   icon = generic_prepare_civil_war
   visible = { tag = QZK OR = { has_country_flag = pact_crisis_taiga_war_started has_country_flag = pact_crisis_taiga_war_refused } NOT = { has_country_flag = pact_crisis_taiga_war_resolved } }
-  available = { OR = { NOT = { QOT = { exists = yes } } NOT = { 211 = { is_owned_by = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_started NOT = { has_war_with = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_refused NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } } } }
+  available = { OR = { NOT = { QOT = { exists = yes } } NOT = { 137 = { is_owned_by = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_started NOT = { has_war_with = QOT } } AND = { has_country_flag = pact_crisis_taiga_war_refused NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } } } }
   cost = 15
   fire_only_once = yes
   ai_will_do = { factor = 0 }
@@ -261,7 +261,7 @@ pact_crisis_category = {
 
  pact_crisis_swear = {
   icon = generic_prepare_civil_war
-  visible = { tag = QMD has_completed_focus = pact_x_M02 NOT = { has_country_flag = pact_crisis_split_started } }
+  visible = { always = no tag = QMD NOT = { has_country_flag = pact_crisis_split_started } }
   available = { QOT = { exists = yes } is_subject = no is_in_faction = no NOT = { OR = { has_war_with = QOT is_in_faction_with = QOT has_truce_with = QOT has_non_aggression_pact_with = QOT } } }
   cost = 20
   fire_only_once = yes
@@ -271,7 +271,7 @@ pact_crisis_category = {
 
  pact_crisis_new_order = {
   icon = generic_prepare_civil_war
-  visible = { tag = QMD OR = { has_completed_focus = pact_x_M05 has_country_flag = pact_crisis_oath_rejected } NOT = { has_country_flag = pact_crisis_old_order } }
+  visible = { always = no tag = QMD NOT = { has_country_flag = pact_crisis_old_order } }
   available = { is_subject = no is_in_faction = no QAR = { exists = yes is_subject = no is_in_faction = no } NOT = { OR = { has_war_with = QAR is_in_faction_with = QAR has_truce_with = QAR has_non_aggression_pact_with = QAR } } }
   cost = 25
   fire_only_once = yes
@@ -281,7 +281,7 @@ pact_crisis_category = {
 
  pact_crisis_laboratory = {
   icon = generic_prepare_civil_war
-  visible = { tag = QMD has_completed_focus = pact_x_M27 }
+  visible = { always = no tag = QMD }
   available = { has_civil_war = no }
   cost = 30
   fire_only_once = yes

@@ -1,14 +1,14 @@
 state = {
     id = 143
     name = "PACT_STATE_143"
-    manpower = 2167000
+    manpower = 1721000
     state_category = city
     provinces = { 1175 1254 1325 1383 1371 1433 1443 1420 1465 1370 1498 1570 }
-    resources = { coal = 3 steel = 3 }
+    resources = { aluminium = 2 steel = 2 }
     history = {
         victory_points = { 1433 12 }
-        owner = QZK
-        add_core_of = QZK
+        owner = QMD
+        add_core_of = QMD
         buildings = {
             air_base = 1
             industrial_complex = 3

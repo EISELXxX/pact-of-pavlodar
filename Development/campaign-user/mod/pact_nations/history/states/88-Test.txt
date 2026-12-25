@@ -1,14 +1,14 @@
 state = {
     id = 88
     name = "PACT_STATE_88"
-    manpower = 734200
+    manpower = 583500
     state_category = rural
     provinces = { 682 697 756 774 800 794 805 775 826 930 914 909 }
-    resources = { coal = 3 steel = 3 }
+    resources = { coal = 2 aluminium = 2 }
     history = {
         victory_points = { 682 3 }
-        owner = QZK
-        add_core_of = QZK
+        owner = QMD
+        add_core_of = QMD
         
         buildings = {
             industrial_complex = 1

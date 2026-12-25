@@ -6,8 +6,8 @@ state = {
     provinces = { 99 }
     resources = { coal = 1 oil = 1 }
     history = {
-        owner = QZK
-        add_core_of = QZK
+        owner = QMD
+        add_core_of = QMD
         
         buildings = {
             infrastructure = 2

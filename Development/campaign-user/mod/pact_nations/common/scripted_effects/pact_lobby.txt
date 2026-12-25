@@ -60,7 +60,7 @@ pact_lobby_start = {
 		activate_mission = pact_midnight
 		country_event = { id = pact_lobby.13 days = 4 }
 	}
-	170 = {
+	187 = {
 		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
@@ -205,7 +205,7 @@ pact_lobby_daily = {
 		every_country = { limit = { has_country_flag = pact_borrows_5 } clr_country_flag = pact_borrows_5 }
 	}
 	if = {
-		limit = { 170 = { is_controlled_by = QMD } }
+		limit = { 187 = { is_controlled_by = QMD } }
 		if = {
 			limit = { QMD = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_5 } }
 			random_country = { limit = { has_country_flag = pact_borrows_5 } set_country_flag = pact_holds_5 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_5 }
@@ -221,12 +221,12 @@ pact_lobby_daily = {
 	}
 	else_if = {
 		limit = { NOT = { has_global_flag = pact_moving_5 } }
-		170 = { controller = { set_country_flag = pact_holds_5 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_5 } }
+		187 = { controller = { set_country_flag = pact_holds_5 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_5 } }
 	}
 	# город держат 45 дней: можно подписать мир
 	if = {
-		limit = { has_global_flag = { flag = pact_siege_5 days > 45 } 170 = { controller = { has_war_with = QMD NOT = { has_country_flag = pact_peace_asked } } } }
-		170 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 5 } country_event = { id = pact_lobby.51 } } }
+		limit = { has_global_flag = { flag = pact_siege_5 days > 45 } 187 = { controller = { has_war_with = QMD NOT = { has_country_flag = pact_peace_asked } } } }
+		187 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 5 } country_event = { id = pact_lobby.51 } } }
 	}
 	# сервер даёт два слота исследований тому, у кого он работает
 	every_country = {
@@ -458,7 +458,7 @@ pact_lobby_control_changed = {
 		}
 	}
 	if = {
-		limit = { FROM.FROM = { state = 170 } }
+		limit = { FROM.FROM = { state = 187 } }
 		if = {
 			limit = { ROOT = { tag = QMD } }
 			clr_global_flag = pact_moving_5
@@ -530,17 +530,17 @@ pact_survive_defeat = {
 		else = { random_enemy_country = { transfer_state = 340 } }
 	}
 	if = {
-		limit = { tag = QMD 170 = { NOT = { is_controlled_by = QMD } controller = { has_war_with = QMD } } }
-		170 = { controller = { transfer_state = 170 } }
+		limit = { tag = QMD 187 = { NOT = { is_controlled_by = QMD } controller = { has_war_with = QMD } } }
+		187 = { controller = { transfer_state = 187 } }
 	}
 	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
 	else_if = {
-		limit = { tag = QMD 170 = { is_owned_by = QMD is_controlled_by = QMD } }
+		limit = { tag = QMD 187 = { is_owned_by = QMD is_controlled_by = QMD } }
 		if = {
 			limit = { any_enemy_country = { pact_big = yes } }
-			random_enemy_country = { limit = { pact_big = yes } transfer_state = 170 }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 187 }
 		}
-		else = { random_enemy_country = { transfer_state = 170 } }
+		else = { random_enemy_country = { transfer_state = 187 } }
 	}
 	every_enemy_country = {
 		white_peace = event_target:pact_loser
@@ -587,8 +587,8 @@ pact_siege_peace = {
 		clr_global_flag = pact_siege_4
 	}
 	if = {
-		limit = { check_variable = { pact_peace_part = 5 } 170 = { is_controlled_by = ROOT } }
-		transfer_state = 170
+		limit = { check_variable = { pact_peace_part = 5 } 187 = { is_controlled_by = ROOT } }
+		transfer_state = 187
 		QMD = { save_event_target_as = pact_loser }
 		clr_global_flag = pact_siege_5
 	}

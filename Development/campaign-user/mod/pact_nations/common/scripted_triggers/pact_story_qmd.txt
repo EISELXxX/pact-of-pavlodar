@@ -1,0 +1,7 @@
+# Условия экзаменов Мадияра
+pact_qmd_exam_1 = { num_divisions > 29 }
+pact_qmd_exam_2 = { num_of_factories > 21 }
+pact_qmd_exam_3 = { has_equipment = { infantry_equipment > 4999 } }
+pact_qmd_exam_4 = { has_army_experience > 59 }
+pact_qmd_exam_5 = { OR = { has_country_flag = pact_qmd_sparred num_of_controlled_states > 59 } }
+pact_qmd_exam_6 = { date > 1937.8.31 OR = { num_divisions > 59 num_of_controlled_states > 63 } }

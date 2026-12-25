@@ -4,11 +4,11 @@ state = {
     manpower = 302400
     state_category = rural
     provinces = { 855 949 976 1044 1091 1123 1000 979 1124 1199 1197 1125 }
-    resources = { steel = 3 aluminium = 2 coal = 2 }
+    resources = { coal = 4 steel = 3 }
     history = {
-        victory_points = { 1124 1 }
-        owner = QMD
-        add_core_of = QMD
+        victory_points = { 1124 2 }
+        owner = QZK
+        add_core_of = QZK
         
         buildings = {
             infrastructure = 3

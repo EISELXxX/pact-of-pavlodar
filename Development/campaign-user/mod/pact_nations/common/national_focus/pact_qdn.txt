@@ -461,7 +461,7 @@ focus_tree = {
 		available = { check_variable = { pact_orders_done > 1 } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 60 }
-		completion_reward = { add_ideas = pact_qdn_i_triumph country_event = pact_qdn.35 custom_effect_tooltip = pact_qdn_triumph_tt hidden_effect = { 432 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 308 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 340 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 170 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } } }
+		completion_reward = { add_ideas = pact_qdn_i_triumph country_event = pact_qdn.35 custom_effect_tooltip = pact_qdn_triumph_tt hidden_effect = { 432 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 308 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 340 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 187 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } } }
 	}
 
 	focus = {
@@ -732,7 +732,7 @@ focus_tree = {
 		available = { custom_trigger_tooltip = { tooltip = pact_qdn_four_tt pact_qdn_agreed = yes } QZK = { exists = yes NOT = { is_in_faction_with = ROOT } } controls_state = 80 }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { 80 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } if = { limit = { QZK = { exists = yes } } add_state_claim = 106 add_state_claim = 76 add_state_claim = 77 create_wargoal = { type = take_claimed_state target = QZK generator = { 106 76 77 } } } }
+		completion_reward = { 80 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } if = { limit = { QZK = { exists = yes } } add_state_claim = 51 add_state_claim = 35 add_state_claim = 39 create_wargoal = { type = take_claimed_state target = QZK generator = { 39 51 35 } } } }
 	}
 
 	focus = {
@@ -742,9 +742,9 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = pact_qdn_our_sea focus = pact_qdn_south focus = pact_qdn_barnaul }
-		available = { custom_trigger_tooltip = { tooltip = pact_qdn_europe_need_tt OR = { owns_state = 244 owns_state = 340 owns_state = 432 owns_state = 106 owns_state = 76 owns_state = 77 } } has_war = no }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_europe_need_tt OR = { owns_state = 244 owns_state = 340 owns_state = 432 owns_state = 51 owns_state = 35 owns_state = 39 } } has_war = no }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 20 }
-		completion_reward = { custom_effect_tooltip = pact_qdn_europe_tt hidden_effect = { every_owned_state = { limit = { OR = { state = 244 state = 340 state = 432 state = 106 state = 76 state = 77 } } add_core_of = ROOT add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+		completion_reward = { custom_effect_tooltip = pact_qdn_europe_tt hidden_effect = { every_owned_state = { limit = { OR = { state = 244 state = 340 state = 432 state = 51 state = 35 state = 39 } } add_core_of = ROOT add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
 	}
 }

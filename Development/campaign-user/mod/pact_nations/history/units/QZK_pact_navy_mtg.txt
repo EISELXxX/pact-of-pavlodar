@@ -1,10 +1,10 @@
 units = {
  fleet = {
   name = "Обская сторожевая флотилия"
-  naval_base = 270
+  naval_base = 649
   task_force = {
    name = "Дозорная эскадра «Кедр»"
-   location = 270
+   location = 649
    ship = { name = "Кедр" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QZK version_name = "Тип «Кедр»" } } }
    ship = { name = "Холодная Обь" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = QZK version_name = "Тип «Кедр»" } } }
   }

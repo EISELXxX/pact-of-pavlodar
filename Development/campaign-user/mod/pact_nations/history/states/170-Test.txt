@@ -1,17 +1,16 @@
 state = {
     id = 170
     name = "PACT_STATE_170"
-    manpower = 513900
-    state_category = town
+    manpower = 562000
+    state_category = rural
     provinces = { 1481 1592 1543 1602 1604 1634 1742 1628 1729 1760 1768 1782 }
-    resources = { aluminium = 3 coal = 3 steel = 3 }
+    resources = { steel = 3 aluminium = 3 }
     history = {
-        victory_points = { 1782 4 }
-        owner = QMD
-        add_core_of = QMD
+        victory_points = { 1782 2 }
+        owner = QZK
+        add_core_of = QZK
         
         buildings = {
-            air_base = 1
             infrastructure = 3
             
             1604 = { naval_base = 1 }

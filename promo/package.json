@@ -1,0 +1,25 @@
+{
+  "name": "pact-promo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "assets": "node tools/assets.mjs",
+    "music": "node tools/music.mjs",
+    "render": "remotion render src/index.jsx Promo out/lobby-closed.mp4 --crf=19 --audio-bitrate=256k --jpeg-quality=92",
+    "pack": "remotion ffmpeg -y -i out/lobby-closed.mp4 -vf scale=in_range=full:out_range=tv,format=yuv420p -color_range tv -c:v libx264 -preset slow -crf 22 -c:a copy -movflags +faststart ../docs/lobby-closed/lobby-closed.mp4",
+    "patch": "node tools/patch.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
+    "@remotion/transitions": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "sharp": "^0.35.6"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

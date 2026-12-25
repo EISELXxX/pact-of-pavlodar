@@ -1,0 +1,3 @@
+out/
+# Собирается командой npm run music
+public/music.wav

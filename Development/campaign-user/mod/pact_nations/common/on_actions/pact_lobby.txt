@@ -1,0 +1,34 @@
+on_actions = {
+	# on_startup не привязан к стране, поэтому область задаём сами
+	on_startup = { effect = { QIM = { pact_lobby_start = yes } } }
+	# Пересчёт идёт один раз в день: его выполняет первая страна, до которой дошла очередь
+	on_daily = {
+		effect = {
+			if = {
+				limit = { NOT = { check_variable = { global.pact_last_day = global.num_days } } }
+				set_variable = { global.pact_last_day = global.num_days }
+				pact_lobby_daily = yes
+			}
+		}
+	}
+	# ROOT новый хозяин, FROM старый, FROM.FROM область
+	on_state_control_changed = { effect = { pact_lobby_control_changed = yes } }
+	# ROOT проиграл, FROM победил. Большая страна отдаёт свой город и живёт дальше
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = { ROOT = { pact_big = yes has_civil_war = no } NOT = { has_global_flag = pact_finished } }
+				ROOT = { pact_survive_defeat = yes }
+			}
+		}
+	}
+	# ROOT победил, FROM исчезает
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { ROOT = { original_tag = QIM } }
+				ROOT = { set_country_flag = pact_brothers_beaten country_event = { id = pact_qim.19 days = 3 } }
+			}
+		}
+	}
+}

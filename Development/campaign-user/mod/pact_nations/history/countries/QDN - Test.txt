@@ -1,6 +1,6 @@
 capital = 205
 oob = "QDN_test"
-set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 tech_engineers = 1 marines = 1 }
+set_technology = { infantry_weapons = 1 tech_support = 1 electronic_mechanical_engineering = 1 gw_artillery = 1 tech_engineers = 1 marines = 1 }
 set_stability = 0.77
 set_war_support = 0.34
 set_convoys = 90

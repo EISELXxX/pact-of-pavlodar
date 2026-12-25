@@ -1,0 +1,634 @@
+# ===== Начало партии =====
+pact_lobby_start = {
+	QIM = {
+		set_variable = { pact_id = 1 }
+		set_variable = { pact_need = 3 }
+		set_variable = { pact_parts = 1 }
+		set_variable = { pact_super = 1 }
+		activate_mission = pact_midnight
+		country_event = { id = pact_lobby.13 days = 4 }
+	}
+	432 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QDV = {
+		set_variable = { pact_id = 2 }
+		set_variable = { pact_need = 3 }
+		set_variable = { pact_parts = 1 }
+		set_variable = { pact_super = 1 }
+		activate_mission = pact_midnight
+		country_event = { id = pact_lobby.13 days = 4 }
+	}
+	308 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QDN = {
+		set_variable = { pact_id = 3 }
+		set_variable = { pact_need = 3 }
+		set_variable = { pact_parts = 1 }
+		set_variable = { pact_super = 1 }
+		activate_mission = pact_midnight
+		country_event = { id = pact_lobby.13 days = 4 }
+	}
+	267 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QAD = {
+		set_variable = { pact_id = 4 }
+		set_variable = { pact_need = 3 }
+		set_variable = { pact_parts = 1 }
+		set_variable = { pact_super = 1 }
+		activate_mission = pact_midnight
+		country_event = { id = pact_lobby.13 days = 4 }
+	}
+	340 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QMD = {
+		set_variable = { pact_id = 5 }
+		set_variable = { pact_need = 3 }
+		set_variable = { pact_parts = 1 }
+		set_variable = { pact_super = 1 }
+		activate_mission = pact_midnight
+		country_event = { id = pact_lobby.13 days = 4 }
+	}
+	170 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QIM = { set_country_flag = pact_has_slots add_ideas = pact_qim_one_pc }
+	set_variable = { global.pact_chapter = 1 }
+	set_variable = { global.pact_charges = 2 }
+	pact_lobby_daily = yes
+}
+
+# ===== Каждый день: у кого какая часть =====
+pact_lobby_daily = {
+	every_country = {
+		limit = { OR = { pact_big = yes check_variable = { pact_parts > 0 } has_country_flag = pact_reached } }
+		set_variable = { pact_parts = 0 }
+		clr_country_flag = pact_holds_1 clr_country_flag = pact_holds_2 clr_country_flag = pact_holds_3 clr_country_flag = pact_holds_4 clr_country_flag = pact_holds_5
+	}
+	# часть 1
+	if = {
+		limit = { QIM = { has_country_flag = pact_lent any_enemy_country = { has_country_flag = pact_borrows_1 } } }
+		QIM = { clr_country_flag = pact_lent }
+		every_country = { limit = { has_country_flag = pact_borrows_1 } clr_country_flag = pact_borrows_1 }
+	}
+	if = {
+		limit = { 432 = { is_controlled_by = QIM } }
+		if = {
+			limit = { QIM = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_1 } }
+			random_country = { limit = { has_country_flag = pact_borrows_1 } set_country_flag = pact_holds_1 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_1 }
+		}
+		else = {
+			QIM = {
+				set_country_flag = pact_holds_1
+				add_to_variable = { pact_parts = 1 }
+				if = { limit = { has_country_flag = pact_doubled date > 1937.8.31 } add_to_variable = { pact_parts = 1 } }
+				save_global_event_target_as = pact_holder_1
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = pact_moving_1 } }
+		432 = { controller = { set_country_flag = pact_holds_1 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_1 } }
+	}
+	# город держат 45 дней: можно подписать мир
+	if = {
+		limit = { has_global_flag = { flag = pact_siege_1 days > 45 } 432 = { controller = { has_war_with = QIM NOT = { has_country_flag = pact_peace_asked } } } }
+		432 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 1 } country_event = { id = pact_lobby.51 } } }
+	}
+	# часть 2
+	if = {
+		limit = { QDV = { has_country_flag = pact_lent any_enemy_country = { has_country_flag = pact_borrows_2 } } }
+		QDV = { clr_country_flag = pact_lent }
+		every_country = { limit = { has_country_flag = pact_borrows_2 } clr_country_flag = pact_borrows_2 }
+	}
+	if = {
+		limit = { 308 = { is_controlled_by = QDV } }
+		if = {
+			limit = { QDV = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_2 } }
+			random_country = { limit = { has_country_flag = pact_borrows_2 } set_country_flag = pact_holds_2 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_2 }
+		}
+		else = {
+			QDV = {
+				set_country_flag = pact_holds_2
+				add_to_variable = { pact_parts = 1 }
+				if = { limit = { has_country_flag = pact_doubled date > 1937.8.31 } add_to_variable = { pact_parts = 1 } }
+				save_global_event_target_as = pact_holder_2
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = pact_moving_2 } }
+		308 = { controller = { set_country_flag = pact_holds_2 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_2 } }
+	}
+	# город держат 45 дней: можно подписать мир
+	if = {
+		limit = { has_global_flag = { flag = pact_siege_2 days > 45 } 308 = { controller = { has_war_with = QDV NOT = { has_country_flag = pact_peace_asked } } } }
+		308 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 2 } country_event = { id = pact_lobby.51 } } }
+	}
+	# часть 3
+	if = {
+		limit = { QDN = { has_country_flag = pact_lent any_enemy_country = { has_country_flag = pact_borrows_3 } } }
+		QDN = { clr_country_flag = pact_lent }
+		every_country = { limit = { has_country_flag = pact_borrows_3 } clr_country_flag = pact_borrows_3 }
+	}
+	if = {
+		limit = { 267 = { is_controlled_by = QDN } }
+		if = {
+			limit = { QDN = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_3 } }
+			random_country = { limit = { has_country_flag = pact_borrows_3 } set_country_flag = pact_holds_3 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_3 }
+		}
+		else = {
+			QDN = {
+				set_country_flag = pact_holds_3
+				add_to_variable = { pact_parts = 1 }
+				if = { limit = { has_country_flag = pact_doubled date > 1937.8.31 } add_to_variable = { pact_parts = 1 } }
+				save_global_event_target_as = pact_holder_3
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = pact_moving_3 } }
+		267 = { controller = { set_country_flag = pact_holds_3 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_3 } }
+	}
+	# город держат 45 дней: можно подписать мир
+	if = {
+		limit = { has_global_flag = { flag = pact_siege_3 days > 45 } 267 = { controller = { has_war_with = QDN NOT = { has_country_flag = pact_peace_asked } } } }
+		267 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 3 } country_event = { id = pact_lobby.51 } } }
+	}
+	# часть 4
+	if = {
+		limit = { QAD = { has_country_flag = pact_lent any_enemy_country = { has_country_flag = pact_borrows_4 } } }
+		QAD = { clr_country_flag = pact_lent }
+		every_country = { limit = { has_country_flag = pact_borrows_4 } clr_country_flag = pact_borrows_4 }
+	}
+	if = {
+		limit = { 340 = { is_controlled_by = QAD } }
+		if = {
+			limit = { QAD = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_4 } }
+			random_country = { limit = { has_country_flag = pact_borrows_4 } set_country_flag = pact_holds_4 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_4 }
+		}
+		else = {
+			QAD = {
+				set_country_flag = pact_holds_4
+				add_to_variable = { pact_parts = 1 }
+				if = { limit = { has_country_flag = pact_doubled date > 1937.8.31 } add_to_variable = { pact_parts = 1 } }
+				save_global_event_target_as = pact_holder_4
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = pact_moving_4 } }
+		340 = { controller = { set_country_flag = pact_holds_4 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_4 } }
+	}
+	# город держат 45 дней: можно подписать мир
+	if = {
+		limit = { has_global_flag = { flag = pact_siege_4 days > 45 } 340 = { controller = { has_war_with = QAD NOT = { has_country_flag = pact_peace_asked } } } }
+		340 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 4 } country_event = { id = pact_lobby.51 } } }
+	}
+	# часть 5
+	if = {
+		limit = { QMD = { has_country_flag = pact_lent any_enemy_country = { has_country_flag = pact_borrows_5 } } }
+		QMD = { clr_country_flag = pact_lent }
+		every_country = { limit = { has_country_flag = pact_borrows_5 } clr_country_flag = pact_borrows_5 }
+	}
+	if = {
+		limit = { 170 = { is_controlled_by = QMD } }
+		if = {
+			limit = { QMD = { has_country_flag = pact_lent } any_country = { has_country_flag = pact_borrows_5 } }
+			random_country = { limit = { has_country_flag = pact_borrows_5 } set_country_flag = pact_holds_5 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_5 }
+		}
+		else = {
+			QMD = {
+				set_country_flag = pact_holds_5
+				add_to_variable = { pact_parts = 1 }
+				if = { limit = { has_country_flag = pact_doubled date > 1937.8.31 } add_to_variable = { pact_parts = 1 } }
+				save_global_event_target_as = pact_holder_5
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = pact_moving_5 } }
+		170 = { controller = { set_country_flag = pact_holds_5 add_to_variable = { pact_parts = 1 } save_global_event_target_as = pact_holder_5 } }
+	}
+	# город держат 45 дней: можно подписать мир
+	if = {
+		limit = { has_global_flag = { flag = pact_siege_5 days > 45 } 170 = { controller = { has_war_with = QMD NOT = { has_country_flag = pact_peace_asked } } } }
+		170 = { controller = { set_country_flag = { flag = pact_peace_asked value = 1 days = 90 } set_variable = { pact_peace_part = 5 } country_event = { id = pact_lobby.51 } } }
+	}
+	# сервер даёт два слота исследований тому, у кого он работает
+	every_country = {
+		limit = { has_country_flag = pact_has_slots NOT = { has_country_flag = pact_holds_1 } }
+		clr_country_flag = pact_has_slots
+		add_research_slot = -2
+	}
+	every_country = {
+		limit = { has_country_flag = pact_holds_1 NOT = { has_country_flag = pact_has_slots } }
+		set_country_flag = pact_has_slots
+		add_research_slot = 2
+	}
+	# страна вот-вот рухнет: останавливаем войну раньше капитуляции, чтобы уцелела армия
+	every_country = {
+		limit = { pact_big = yes has_war = yes has_civil_war = no surrender_progress > 0.8 NOT = { has_global_flag = pact_finished } }
+		pact_survive_defeat = yes
+	}
+	pact_lobby_count = yes
+	pact_lobby_calendar = yes
+}
+
+# ===== Кто набрал нужное число частей =====
+pact_lobby_count = {
+	every_country = {
+		limit = { OR = { check_variable = { pact_parts > 0 } has_country_flag = pact_reached } }
+		set_variable = { pact_need = 3 }
+		if = { limit = { has_country_flag = pact_culprit date > 1939.6.30 NOT = { has_global_flag = pact_exposed } } set_variable = { pact_need = 2 } }
+		if = {
+			limit = { check_variable = { var = pact_parts value = pact_need compare = greater_than_or_equals } }
+			if = {
+				limit = { NOT = { has_country_flag = pact_reached } }
+				set_country_flag = pact_reached
+				set_variable = { pact_reached_day = global.num_days }
+			}
+			if = {
+				limit = { check_variable = { pact_parts > 2 } NOT = { has_country_flag = pact_announced } NOT = { has_global_flag = pact_finished } }
+				set_country_flag = pact_announced
+				save_global_event_target_as = pact_leader_now
+				pact_tell_everyone_three = yes
+			}
+		}
+		else = {
+			clr_country_flag = pact_reached
+		}
+		if = {
+			limit = { has_country_flag = pact_announced check_variable = { pact_parts < 3 } }
+			clr_country_flag = pact_announced
+		}
+	}
+}
+pact_tell_everyone_three = { every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.41 hours = 6 } } }
+
+# ===== Календарь сюжета =====
+pact_lobby_calendar = {
+	if = {
+		limit = { date > 1936.1.9 NOT = { has_global_flag = pact_secret_done } }
+		pact_pick_culprit = yes
+	}
+	if = {
+		limit = { date > 1936.8.31 check_variable = { global.pact_chapter < 2 } }
+		set_variable = { global.pact_chapter = 2 }
+		pact_show_chapter = yes
+	}
+	if = {
+		limit = { date > 1936.9.30 NOT = { has_global_flag = pact_pages_done } }
+		set_global_flag = pact_pages_done
+		pact_give_pages = yes
+	}
+	if = {
+		limit = { date > 1937.8.31 check_variable = { global.pact_chapter < 3 } }
+		set_variable = { global.pact_chapter = 3 }
+		pact_show_chapter = yes
+	}
+	if = {
+		limit = { date > 1938.8.31 check_variable = { global.pact_chapter < 4 } }
+		set_variable = { global.pact_chapter = 4 }
+		pact_show_chapter = yes
+	}
+	if = {
+		limit = { date > 1939.6.30 check_variable = { global.pact_chapter < 5 } }
+		set_variable = { global.pact_chapter = 5 }
+		pact_show_chapter = yes
+		if = {
+			limit = { NOT = { has_global_flag = pact_umbrella_guilty } NOT = { has_global_flag = pact_exposed } }
+			every_country = { limit = { pact_big = yes } country_event = { id = pact_lobby.34 days = 2 } }
+		}
+	}
+	if = {
+		limit = { date > 1939.12.31 NOT = { has_global_flag = pact_finished } NOT = { has_global_flag = pact_overtime } }
+		set_temp_variable = { pact_best_day = 999999 }
+		every_country = {
+			limit = { has_country_flag = pact_reached check_variable = { pact_reached_day < pact_best_day } }
+			set_temp_variable = { pact_best_day = pact_reached_day }
+			save_global_event_target_as = pact_winner
+		}
+		if = {
+			limit = { check_variable = { pact_best_day < 999999 } }
+			pact_finish = yes
+		}
+		else = {
+			set_global_flag = pact_overtime
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.42 } }
+		}
+	}
+	if = {
+		limit = { has_global_flag = pact_overtime NOT = { has_global_flag = pact_finished } }
+		random_country = {
+			limit = {
+				has_country_flag = pact_reached
+				set_temp_variable = { pact_held = global.num_days }
+				subtract_from_temp_variable = { pact_held = pact_reached_day }
+				check_variable = { pact_held > 29 }
+			}
+			save_global_event_target_as = pact_winner
+			pact_finish = yes
+		}
+	}
+}
+pact_show_chapter = { every_country = { limit = { pact_big = yes } set_variable = { pact_super = global.pact_chapter } } }
+
+# ===== Тайна =====
+pact_pick_culprit = {
+	set_global_flag = pact_secret_done
+	set_variable = { global.pact_humans = 0 }
+	every_country = { limit = { pact_big = yes pact_human = yes } add_to_variable = { global.pact_humans = 1 } }
+	if = {
+		limit = { check_variable = { global.pact_humans > 3 } }
+		random_country = {
+			limit = { pact_big = yes pact_human = yes }
+			set_country_flag = pact_culprit
+			save_global_event_target_as = pact_guilty
+			country_event = { id = pact_lobby.10 }
+		}
+		random_country = {
+			limit = { pact_big = yes pact_human = yes NOT = { has_country_flag = pact_culprit } }
+			set_country_flag = pact_clear_a
+			set_variable = { global.pact_a = pact_id }
+		}
+		random_country = {
+			limit = { pact_big = yes pact_human = yes NOT = { has_country_flag = pact_culprit } NOT = { has_country_flag = pact_clear_a } }
+			set_country_flag = pact_clear_b
+			set_variable = { global.pact_b = pact_id }
+		}
+		if = { limit = { check_variable = { global.pact_humans < 5 } } set_variable = { global.pact_charges = 1 } }
+		every_country = {
+			limit = { pact_big = yes pact_human = yes NOT = { has_country_flag = pact_culprit } }
+			country_event = { id = pact_lobby.11 }
+		}
+	}
+	else = {
+		set_global_flag = pact_umbrella_guilty
+		every_country = { limit = { pact_big = yes } country_event = { id = pact_lobby.12 } }
+	}
+}
+pact_give_pages = {
+	if = {
+		limit = { NOT = { has_global_flag = pact_umbrella_guilty } }
+		every_country = {
+			limit = { pact_big = yes pact_human = yes NOT = { has_country_flag = pact_culprit } }
+			if = { limit = { has_country_flag = pact_clear_a } set_variable = { pact_page = global.pact_b } }
+			else_if = { limit = { has_country_flag = pact_clear_b } set_variable = { pact_page = global.pact_a } }
+			else = { random_list = { 50 = { set_variable = { pact_page = global.pact_a } } 50 = { set_variable = { pact_page = global.pact_b } } } }
+			country_event = { id = pact_lobby.20 }
+		}
+		random_country = { limit = { has_country_flag = pact_culprit } country_event = { id = pact_lobby.21 } }
+	}
+}
+
+# ===== Город части перешёл из рук в руки =====
+pact_lobby_control_changed = {
+	if = {
+		limit = { FROM.FROM = { state = 432 } }
+		if = {
+			limit = { ROOT = { tag = QIM } }
+			clr_global_flag = pact_moving_1
+			clr_global_flag = pact_siege_1
+		}
+		else = {
+			set_global_flag = pact_siege_1
+			if = { limit = { ROOT = { NOT = { has_country_flag = pact_fast_capture } } } set_global_flag = { flag = pact_moving_1 value = 1 days = 60 } }
+			ROOT = { save_global_event_target_as = pact_taker }
+			set_variable = { global.pact_taken = 1 }
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.40 } }
+		}
+	}
+	if = {
+		limit = { FROM.FROM = { state = 308 } }
+		if = {
+			limit = { ROOT = { tag = QDV } }
+			clr_global_flag = pact_moving_2
+			clr_global_flag = pact_siege_2
+		}
+		else = {
+			set_global_flag = pact_siege_2
+			if = { limit = { ROOT = { NOT = { has_country_flag = pact_fast_capture } } } set_global_flag = { flag = pact_moving_2 value = 1 days = 60 } }
+			ROOT = { save_global_event_target_as = pact_taker }
+			set_variable = { global.pact_taken = 2 }
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.40 } }
+		}
+	}
+	if = {
+		limit = { FROM.FROM = { state = 267 } }
+		if = {
+			limit = { ROOT = { tag = QDN } }
+			clr_global_flag = pact_moving_3
+			clr_global_flag = pact_siege_3
+		}
+		else = {
+			set_global_flag = pact_siege_3
+			if = { limit = { ROOT = { NOT = { has_country_flag = pact_fast_capture } } } set_global_flag = { flag = pact_moving_3 value = 1 days = 60 } }
+			ROOT = { save_global_event_target_as = pact_taker }
+			set_variable = { global.pact_taken = 3 }
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.40 } }
+		}
+	}
+	if = {
+		limit = { FROM.FROM = { state = 340 } }
+		if = {
+			limit = { ROOT = { tag = QAD } }
+			clr_global_flag = pact_moving_4
+			clr_global_flag = pact_siege_4
+		}
+		else = {
+			set_global_flag = pact_siege_4
+			if = { limit = { ROOT = { NOT = { has_country_flag = pact_fast_capture } } } set_global_flag = { flag = pact_moving_4 value = 1 days = 60 } }
+			ROOT = { save_global_event_target_as = pact_taker }
+			set_variable = { global.pact_taken = 4 }
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.40 } }
+		}
+	}
+	if = {
+		limit = { FROM.FROM = { state = 170 } }
+		if = {
+			limit = { ROOT = { tag = QMD } }
+			clr_global_flag = pact_moving_5
+			clr_global_flag = pact_siege_5
+		}
+		else = {
+			set_global_flag = pact_siege_5
+			if = { limit = { ROOT = { NOT = { has_country_flag = pact_fast_capture } } } set_global_flag = { flag = pact_moving_5 value = 1 days = 60 } }
+			ROOT = { save_global_event_target_as = pact_taker }
+			set_variable = { global.pact_taken = 5 }
+			every_country = { limit = { pact_big = yes } news_event = { id = pact_lobby.40 } }
+		}
+	}
+}
+
+# ===== Мир без вылета. Скоуп: проигравшая страна =====
+pact_survive_defeat = {
+	save_event_target_as = pact_loser
+	if = {
+		limit = { tag = QIM 432 = { NOT = { is_controlled_by = QIM } controller = { has_war_with = QIM } } }
+		432 = { controller = { transfer_state = 432 } }
+	}
+	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
+	else_if = {
+		limit = { tag = QIM 432 = { is_owned_by = QIM is_controlled_by = QIM } }
+		if = {
+			limit = { any_enemy_country = { pact_big = yes } }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 432 }
+		}
+		else = { random_enemy_country = { transfer_state = 432 } }
+	}
+	if = {
+		limit = { tag = QDV 308 = { NOT = { is_controlled_by = QDV } controller = { has_war_with = QDV } } }
+		308 = { controller = { transfer_state = 308 } }
+	}
+	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
+	else_if = {
+		limit = { tag = QDV 308 = { is_owned_by = QDV is_controlled_by = QDV } }
+		if = {
+			limit = { any_enemy_country = { pact_big = yes } }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 308 }
+		}
+		else = { random_enemy_country = { transfer_state = 308 } }
+	}
+	if = {
+		limit = { tag = QDN 267 = { NOT = { is_controlled_by = QDN } controller = { has_war_with = QDN } } }
+		267 = { controller = { transfer_state = 267 } }
+	}
+	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
+	else_if = {
+		limit = { tag = QDN 267 = { is_owned_by = QDN is_controlled_by = QDN } }
+		if = {
+			limit = { any_enemy_country = { pact_big = yes } }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 267 }
+		}
+		else = { random_enemy_country = { transfer_state = 267 } }
+	}
+	if = {
+		limit = { tag = QAD 340 = { NOT = { is_controlled_by = QAD } controller = { has_war_with = QAD } } }
+		340 = { controller = { transfer_state = 340 } }
+	}
+	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
+	else_if = {
+		limit = { tag = QAD 340 = { is_owned_by = QAD is_controlled_by = QAD } }
+		if = {
+			limit = { any_enemy_country = { pact_big = yes } }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 340 }
+		}
+		else = { random_enemy_country = { transfer_state = 340 } }
+	}
+	if = {
+		limit = { tag = QMD 170 = { NOT = { is_controlled_by = QMD } controller = { has_war_with = QMD } } }
+		170 = { controller = { transfer_state = 170 } }
+	}
+	# город враг ещё не занял: забирает победитель, сначала ищем среди пятерых
+	else_if = {
+		limit = { tag = QMD 170 = { is_owned_by = QMD is_controlled_by = QMD } }
+		if = {
+			limit = { any_enemy_country = { pact_big = yes } }
+			random_enemy_country = { limit = { pact_big = yes } transfer_state = 170 }
+		}
+		else = { random_enemy_country = { transfer_state = 170 } }
+	}
+	every_enemy_country = {
+		white_peace = event_target:pact_loser
+		set_truce = { target = event_target:pact_loser days = 365 }
+	}
+	# После белого мира движок не возвращает занятые области сам
+	pact_return_land = yes
+	country_event = { id = pact_lobby.53 hours = 6 }
+	country_event = { id = pact_lobby.52 days = 1 }
+}
+# Вернуть хозяину его области. Без столицы страна осталась бы капитулировавшей
+pact_return_land = {
+	save_event_target_as = pact_loser
+	every_state = {
+		limit = { is_owned_by = event_target:pact_loser NOT = { is_controlled_by = event_target:pact_loser } controller = { NOT = { has_war_with = event_target:pact_loser } } }
+		set_state_controller_to = event_target:pact_loser
+	}
+}
+# Победитель оставляет себе город и подписывает мир. Скоуп: победитель
+pact_siege_peace = {
+	save_event_target_as = pact_win
+	if = {
+		limit = { check_variable = { pact_peace_part = 1 } 432 = { is_controlled_by = ROOT } }
+		transfer_state = 432
+		QIM = { save_event_target_as = pact_loser }
+		clr_global_flag = pact_siege_1
+	}
+	if = {
+		limit = { check_variable = { pact_peace_part = 2 } 308 = { is_controlled_by = ROOT } }
+		transfer_state = 308
+		QDV = { save_event_target_as = pact_loser }
+		clr_global_flag = pact_siege_2
+	}
+	if = {
+		limit = { check_variable = { pact_peace_part = 3 } 267 = { is_controlled_by = ROOT } }
+		transfer_state = 267
+		QDN = { save_event_target_as = pact_loser }
+		clr_global_flag = pact_siege_3
+	}
+	if = {
+		limit = { check_variable = { pact_peace_part = 4 } 340 = { is_controlled_by = ROOT } }
+		transfer_state = 340
+		QAD = { save_event_target_as = pact_loser }
+		clr_global_flag = pact_siege_4
+	}
+	if = {
+		limit = { check_variable = { pact_peace_part = 5 } 170 = { is_controlled_by = ROOT } }
+		transfer_state = 170
+		QMD = { save_event_target_as = pact_loser }
+		clr_global_flag = pact_siege_5
+	}
+	event_target:pact_loser = {
+		every_enemy_country = {
+			limit = { OR = { tag = event_target:pact_win is_in_faction_with = event_target:pact_win is_subject_of = event_target:pact_win } }
+			white_peace = event_target:pact_loser
+			set_truce = { target = event_target:pact_loser days = 365 }
+		}
+		pact_return_land = yes
+		country_event = { id = pact_lobby.52 days = 1 }
+	}
+}
+
+# ===== Полночь =====
+pact_finish = {
+	set_global_flag = pact_finished
+	event_target:pact_winner = { set_country_flag = pact_admin }
+	if = { limit = { QIM = { has_country_flag = pact_lent } event_target:pact_winner = { has_country_flag = pact_borrows_1 } } QIM = { set_country_flag = pact_coadmin } }
+	if = { limit = { QDV = { has_country_flag = pact_lent } event_target:pact_winner = { has_country_flag = pact_borrows_2 } } QDV = { set_country_flag = pact_coadmin } }
+	if = { limit = { QDN = { has_country_flag = pact_lent } event_target:pact_winner = { has_country_flag = pact_borrows_3 } } QDN = { set_country_flag = pact_coadmin } }
+	if = { limit = { QAD = { has_country_flag = pact_lent } event_target:pact_winner = { has_country_flag = pact_borrows_4 } } QAD = { set_country_flag = pact_coadmin } }
+	if = { limit = { QMD = { has_country_flag = pact_lent } event_target:pact_winner = { has_country_flag = pact_borrows_5 } } QMD = { set_country_flag = pact_coadmin } }
+	set_variable = { global.pact_coadmins = 0 }
+	every_country = { limit = { has_country_flag = pact_coadmin } add_to_variable = { global.pact_coadmins = 1 } }
+	if = { limit = { check_variable = { global.pact_coadmins > 3 } } set_global_flag = pact_together }
+	set_variable = { global.pact_chapter = 6 }
+	pact_show_chapter = yes
+	every_country = { limit = { pact_big = yes } country_event = { id = pact_lobby.60 days = 1 } country_event = { id = pact_lobby.61 days = 3 } }
+}
+
+# Четыре обученные дивизии из списка состава. Скоуп: кому
+pact_send_roster = {
+	custom_effect_tooltip = pact_roster_tt
+	hidden_effect = {
+	division_template = {
+		name = "Замена из списка"
+		regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } }
+		support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } }
+	}
+	capital_scope = { create_unit = { division = "name = \"Замена\" division_template = \"Замена из списка\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+	}
+}

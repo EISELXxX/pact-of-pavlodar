@@ -1,0 +1,24 @@
+pact_qim_shift_panel = {
+	window_name = pact_qim_shift_window
+	internal = yes
+	visible = { tag = QIM }
+	scripted_images = {
+		pact_shift_face_1 = { GFX_pact_shift_1_on = { OR = { check_variable = { pact_shift = 1 } has_idea = pact_qim_three_desks has_idea = pact_qim_eternal_shift } } GFX_pact_shift_1_off = yes }
+		pact_shift_face_2 = { GFX_pact_shift_2_on = { OR = { check_variable = { pact_shift = 2 } has_idea = pact_qim_pc_egor } } GFX_pact_shift_2_off = yes }
+		pact_shift_face_3 = { GFX_pact_shift_3_on = { OR = { check_variable = { pact_shift = 3 } has_idea = pact_qim_pc_ruslan } } GFX_pact_shift_3_off = yes }
+	}
+}
+pact_qdn_votes_panel = {
+	window_name = pact_qdn_votes_window
+	internal = yes
+	visible = { tag = QDN }
+	scripted_images = {
+		pact_canton_icon_1 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_1 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_1 controls_state = 205 } GFX_pact_canton_off = yes }
+		pact_canton_icon_2 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_2 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_2 controls_state = 149 } GFX_pact_canton_off = yes }
+		pact_canton_icon_3 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_3 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_3 controls_state = 267 } GFX_pact_canton_off = yes }
+		pact_canton_icon_4 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_4 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_4 controls_state = 30 } GFX_pact_canton_off = yes }
+		pact_canton_icon_5 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_5 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_5 controls_state = 89 } GFX_pact_canton_off = yes }
+		pact_canton_icon_6 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_6 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_6 controls_state = 95 } GFX_pact_canton_off = yes }
+		pact_canton_icon_7 = { GFX_pact_canton_order = { has_country_flag = pact_qdn_no_votes has_country_flag = pact_qdn_rule_7 } GFX_pact_canton_on = { NOT = { has_country_flag = pact_qdn_no_votes } has_country_flag = pact_qdn_vote_7 controls_state = 213 } GFX_pact_canton_off = yes }
+	}
+}

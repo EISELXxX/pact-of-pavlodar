@@ -241,7 +241,7 @@ pact_crisis_category = {
 
  pact_crisis_brothers = {
   icon = generic_prepare_civil_war
-  visible = { tag = QIM OR = { has_completed_focus = pact_x_I02 has_completed_focus = pact_x_I49 } }
+  visible = { always = no }
   available = { has_civil_war = no controls_state = 457 457 = { is_owned_by = QIM } }
   cost = 20
   fire_only_once = yes

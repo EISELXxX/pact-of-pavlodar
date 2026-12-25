@@ -1,0 +1,42 @@
+defined_text = {
+	name = GetPactPromise
+	text = { trigger = { check_variable = { pact_promise_to = 1 } } localization_key = pact_person_1 }
+	text = { trigger = { check_variable = { pact_promise_to = 2 } } localization_key = pact_person_2 }
+	text = { trigger = { check_variable = { pact_promise_to = 4 } } localization_key = pact_person_4 }
+	text = { trigger = { check_variable = { pact_promise_to = 5 } } localization_key = pact_person_5 }
+}
+defined_text = {
+	name = GetPactOrder
+	text = { trigger = { check_variable = { pact_order = 1 } } localization_key = pact_order_city_1 }
+	text = { trigger = { check_variable = { pact_order = 2 } } localization_key = pact_order_city_2 }
+	text = { trigger = { check_variable = { pact_order = 4 } } localization_key = pact_order_city_4 }
+	text = { trigger = { check_variable = { pact_order = 5 } } localization_key = pact_order_city_5 }
+	text = { trigger = { check_variable = { pact_order = 6 } } localization_key = pact_order_city_6 }
+	text = { trigger = { always = yes } localization_key = pact_order_city_0 }
+}
+defined_text = {
+	name = GetPactOrderCity
+	text = { trigger = { tag = QIM } localization_key = pact_order_city_1 }
+	text = { trigger = { tag = QDV } localization_key = pact_order_city_2 }
+	text = { trigger = { tag = QAD } localization_key = pact_order_city_4 }
+	text = { trigger = { tag = QMD } localization_key = pact_order_city_5 }
+	text = { trigger = { tag = QZK } localization_key = pact_order_city_6 }
+}
+defined_text = {
+	name = GetPactVotesStatus
+	text = { trigger = { has_country_flag = pact_qdn_no_votes } localization_key = pact_votes_status_order }
+	text = { trigger = { NOT = { has_completed_focus = pact_qdn_assembly } } localization_key = pact_votes_status_off }
+	text = { trigger = { check_variable = { pact_votes > 6 } } localization_key = pact_votes_status_all }
+	text = { trigger = { check_variable = { pact_votes > 3 } } localization_key = pact_votes_status_yes }
+	text = { trigger = { always = yes } localization_key = pact_votes_status_no }
+}
+defined_text = {
+	name = GetPactCantonsDesc
+	text = { trigger = { has_country_flag = pact_qdn_no_votes } localization_key = pact_cantons_desc_order }
+	text = { trigger = { always = yes } localization_key = pact_cantons_desc_votes }
+}
+defined_text = {
+	name = GetPactVotesTitle
+	text = { trigger = { has_country_flag = pact_qdn_no_votes } localization_key = pact_votes_title_order }
+	text = { trigger = { always = yes } localization_key = pact_votes_title_votes }
+}

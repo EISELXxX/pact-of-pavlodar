@@ -1,0 +1,178 @@
+# Кто сел за компьютер: 1 Имран, 2 Егор, 3 Руслан
+pact_qim_sit_1 = {
+	remove_ideas = pact_qim_shift_1
+	remove_ideas = pact_qim_shift_2
+	remove_ideas = pact_qim_shift_3
+	add_ideas = pact_qim_shift_1
+	hidden_effect = {
+		set_variable = { pact_shift = 1 }
+		if = { limit = { NOT = { has_country_flag = pact_egor_gone } NOT = { has_idea = pact_qim_pc_egor } } add_to_variable = { pact_skip_2 = 1 } }
+		if = { limit = { NOT = { has_country_flag = pact_ruslan_gone } NOT = { has_idea = pact_qim_pc_ruslan } } add_to_variable = { pact_skip_3 = 1 } }
+		remove_mission = pact_qim_shift_ends
+		activate_mission = pact_qim_shift_ends
+		if = { limit = { check_variable = { pact_skip_2 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_egor } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.10 days = 10 } }
+		else_if = { limit = { check_variable = { pact_skip_3 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_ruslan } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.11 days = 10 } }
+	}
+}
+pact_qim_sit_2 = {
+	remove_ideas = pact_qim_shift_1
+	remove_ideas = pact_qim_shift_2
+	remove_ideas = pact_qim_shift_3
+	add_ideas = pact_qim_shift_2
+	hidden_effect = {
+		set_variable = { pact_shift = 2 }
+		set_variable = { pact_skip_2 = 0 }
+		if = { limit = { NOT = { has_country_flag = pact_ruslan_gone } NOT = { has_idea = pact_qim_pc_ruslan } } add_to_variable = { pact_skip_3 = 1 } }
+		remove_mission = pact_qim_shift_ends
+		activate_mission = pact_qim_shift_ends
+		if = { limit = { check_variable = { pact_skip_2 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_egor } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.10 days = 10 } }
+		else_if = { limit = { check_variable = { pact_skip_3 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_ruslan } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.11 days = 10 } }
+	}
+}
+pact_qim_sit_3 = {
+	remove_ideas = pact_qim_shift_1
+	remove_ideas = pact_qim_shift_2
+	remove_ideas = pact_qim_shift_3
+	add_ideas = pact_qim_shift_3
+	hidden_effect = {
+		set_variable = { pact_shift = 3 }
+		if = { limit = { NOT = { has_country_flag = pact_egor_gone } NOT = { has_idea = pact_qim_pc_egor } } add_to_variable = { pact_skip_2 = 1 } }
+		set_variable = { pact_skip_3 = 0 }
+		remove_mission = pact_qim_shift_ends
+		activate_mission = pact_qim_shift_ends
+		if = { limit = { check_variable = { pact_skip_2 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_egor } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.10 days = 10 } }
+		else_if = { limit = { check_variable = { pact_skip_3 > 2 } has_civil_war = no NOT = { has_idea = pact_qim_pc_ruslan } NOT = { has_country_flag = pact_brothers_beaten } } country_event = { id = pact_qim.11 days = 10 } }
+	}
+}
+pact_qim_drop_shifts = {
+	remove_ideas = pact_qim_shift_1
+	remove_ideas = pact_qim_shift_2
+	remove_ideas = pact_qim_shift_3
+	hidden_effect = { set_variable = { pact_shift = 0 } remove_mission = pact_qim_shift_ends }
+}
+# Мятеж брата: область уходит вместе с частью армии
+pact_qim_revolt_egor = { start_civil_war = { ideology = democratic size = 0.30 states = { 457 431 } } }
+pact_qim_revolt_ruslan = { start_civil_war = { ideology = communism size = 0.25 states = { 460 450 } } }
+pact_qim_guests_build = {
+	every_other_country = { limit = { has_idea = pact_connected } ROOT = { add_to_variable = { pact_guests = 1 } } }
+	if = { limit = { check_variable = { pact_guests > 0 } } 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+	if = { limit = { check_variable = { pact_guests > 1 } } 424 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+	if = { limit = { check_variable = { pact_guests > 2 } } 480 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+	if = { limit = { check_variable = { pact_guests > 3 } } 439 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+}
+pact_qim_wake_parts = {
+	if = { limit = { controls_state = 308 } clr_global_flag = pact_moving_2 }
+	if = { limit = { controls_state = 267 } clr_global_flag = pact_moving_3 }
+	if = { limit = { controls_state = 340 } clr_global_flag = pact_moving_4 }
+	if = { limit = { controls_state = 170 } clr_global_flag = pact_moving_5 }
+}
+# Вступить в альянс покровителя и отдать ему сервер на время партии
+pact_qim_join_patron = {
+	random_other_country = {
+		limit = { has_country_flag = pact_patron }
+		if = { limit = { is_in_faction = no } create_faction = pact_lobby_faction }
+		if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		add_ideas = pact_qim_shared
+		# Стратегии держат ИИ в союзе, иначе он выходит через день-два
+		hidden_effect = { set_country_flag = pact_borrows_1 country_event = { id = pact_qim.27 } add_ai_strategy = { type = alliance id = "QIM" value = 300 } }
+	}
+	hidden_effect = {
+		set_country_flag = pact_lent
+		if = { limit = { QDV = { has_country_flag = pact_patron } } add_ai_strategy = { type = alliance id = "QDV" value = 300 } }
+		if = { limit = { QDN = { has_country_flag = pact_patron } } add_ai_strategy = { type = alliance id = "QDN" value = 300 } }
+		if = { limit = { QAD = { has_country_flag = pact_patron } } add_ai_strategy = { type = alliance id = "QAD" value = 300 } }
+		if = { limit = { QMD = { has_country_flag = pact_patron } } add_ai_strategy = { type = alliance id = "QMD" value = 300 } }
+	}
+}
+pact_qim_convert_factories = {
+	if = { limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } } random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	if = { limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } } random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	if = { limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } } random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	if = { limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } } random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	if = { limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } } random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+}
+# После победы над братом: сервер слушается одной руки
+pact_qim_after_war = {
+	hidden_effect = { set_variable = { pact_skip_2 = 0 } set_variable = { pact_skip_3 = 0 } }
+	if = {
+		limit = { NOT = { has_completed_focus = pact_qim_password } NOT = { has_country_flag = pact_doubled } }
+		set_country_flag = pact_doubled
+		custom_effect_tooltip = pact_doubled_tt
+	}
+	if = {
+		limit = { NOT = { has_idea = pact_qim_three_desks } NOT = { has_idea = pact_qim_eternal_shift } }
+		hidden_effect = { country_event = { id = pact_qim.2 days = 5 } }
+	}
+}
+pact_qim_hire_brothers = {
+	generate_character = {
+		token_base = pact_qim_egor
+		name = pact_qim_egor
+		portraits = { civilian = { large = "GFX_pact_qim_egor" small = "GFX_pact_qim_egor_small" } }
+		advisor = { idea_token = seat slot = political_advisor traits = { captain_of_industry } cost = 0 ai_will_do = { factor = 10 } }
+	}
+	generate_character = {
+		token_base = pact_qim_ruslan
+		name = pact_qim_ruslan
+		portraits = { civilian = { large = "GFX_pact_qim_ruslan" small = "GFX_pact_qim_ruslan_small" } }
+		advisor = { idea_token = seat slot = political_advisor traits = { popular_figurehead } cost = 0 ai_will_do = { factor = 10 } }
+	}
+}
+pact_qim_hire_forester = {
+	generate_character = {
+		token_base = pact_qim_forester
+		name = pact_qim_forester
+		portraits = { army = { large = "GFX_portrait_europe_generic_land_13" small = "GFX_portrait_europe_generic_land_13_small" } }
+		corps_commander = { traits = { ranger } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 2 logistics_skill = 4 }
+	}
+}
+
+# ===== Война и претензии =====
+# Самый сильный из друзей становится целью. Скоуп: Имран
+pact_qim_call_everyone = {
+	set_temp_variable = { pact_top = 1 }
+	every_other_country = {
+		limit = { pact_big = yes check_variable = { pact_parts > pact_top } NOT = { is_in_faction_with = ROOT } }
+		set_temp_variable = { pact_top = pact_parts }
+		save_global_event_target_as = pact_qim_target
+	}
+	if = {
+		limit = { check_variable = { pact_top > 1 } }
+		pact_qim_claim_leader = yes
+		every_other_country = {
+			limit = { pact_big = yes NOT = { tag = event_target:pact_qim_target } NOT = { is_in_faction_with = event_target:pact_qim_target } NOT = { has_war_with = event_target:pact_qim_target } }
+			country_event = { id = pact_qim.40 }
+		}
+		event_target:pact_qim_target = { country_event = { id = pact_qim.41 days = 1 } }
+	}
+}
+# Претензии на все города с частями, которые принадлежат цели. Скоуп: кто претендует
+pact_qim_claim_leader = {
+	if = { limit = { event_target:pact_qim_target = { owns_state = 432 } } add_state_claim = 432 }
+	if = { limit = { event_target:pact_qim_target = { owns_state = 308 } } add_state_claim = 308 }
+	if = { limit = { event_target:pact_qim_target = { owns_state = 267 } } add_state_claim = 267 }
+	if = { limit = { event_target:pact_qim_target = { owns_state = 340 } } add_state_claim = 340 }
+	if = { limit = { event_target:pact_qim_target = { owns_state = 170 } } add_state_claim = 170 }
+	create_wargoal = { type = take_claimed_state target = event_target:pact_qim_target }
+}
+# Друг отказался отдать часть взаймы. Скоуп: Имран, FROM: друг
+pact_qim_refused = {
+	if = { limit = { FROM = { tag = QDV owns_state = 308 } } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = QDV generator = { 308 } } }
+	if = { limit = { FROM = { tag = QDN owns_state = 267 } } add_state_claim = 267 create_wargoal = { type = take_claimed_state target = QDN generator = { 267 } } }
+	if = { limit = { FROM = { tag = QAD owns_state = 340 } } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = QAD generator = { 340 } } }
+	if = { limit = { FROM = { tag = QMD owns_state = 170 } } add_state_claim = 170 create_wargoal = { type = take_claimed_state target = QMD generator = { 170 } } }
+}
+# Друг одолжил часть. Скоуп: друг, FROM: Имран
+pact_qim_lend_to = {
+	set_country_flag = pact_lent
+	if = { limit = { tag = QDV } FROM = { set_country_flag = pact_borrows_2 } }
+	if = { limit = { tag = QDN } FROM = { set_country_flag = pact_borrows_3 } }
+	if = { limit = { tag = QAD } FROM = { set_country_flag = pact_borrows_4 } }
+	if = { limit = { tag = QMD } FROM = { set_country_flag = pact_borrows_5 } }
+}
+pact_qim_fort_part = {
+	if = { limit = { tag = QDV } 308 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	if = { limit = { tag = QDN } 267 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	if = { limit = { tag = QAD } 340 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	if = { limit = { tag = QMD } 170 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+}

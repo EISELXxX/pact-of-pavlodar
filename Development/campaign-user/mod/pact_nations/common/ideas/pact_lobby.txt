@@ -1,0 +1,9 @@
+ideas = {
+	country = {
+		pact_connected = { picture = generic_research_bonus allowed = { always = no } removal_cost = -1 modifier = { research_speed_factor = 0.06 } }
+		pact_disconnected = { picture = generic_radio_concern allowed = { always = no } removal_cost = -1 modifier = { research_speed_factor = -0.12 } }
+		pact_muted = { picture = generic_disjointed_gov allowed = { always = no } removal_cost = -1 rule = { can_not_declare_war = yes } modifier = { justify_war_goal_time = 0.5 } }
+		pact_exposed_idea = { picture = generic_deal_with_the_devil allowed = { always = no } removal_cost = -1 modifier = { stability_factor = -0.15 enemy_justify_war_goal_time = -0.5 } }
+		pact_wrong_charge = { picture = generic_disjointed_gov allowed = { always = no } removal_cost = -1 modifier = { stability_factor = -0.10 } }
+	}
+}

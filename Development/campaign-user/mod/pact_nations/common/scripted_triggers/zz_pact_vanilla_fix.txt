@@ -1,0 +1,18 @@
+# Задания альянсов из самой игры спрашивают про области, которых на карте мода нет
+# (в моде 496 областей, а у Суэца, Сингапура и других номера до 1060).
+# Без проверки каждая такая область пишет ошибку в error.log, пока жив хоть один альянс.
+# У настоящей области есть море или соседи, у несуществующей нет ничего.
+# Не проверять здесь state_population: на несуществующей области игра вылетает.
+is_controlled_by_ROOT_or_ally = {
+	custom_trigger_tooltip = {
+		tooltip = is_controlled_by_ROOT_or_ally
+		OR = { is_coastal = yes any_neighbor_state = { always = yes } }
+		CONTROLLER = {
+			OR = {
+				tag = ROOT
+				is_subject_of = ROOT
+				is_in_faction_with = ROOT
+			}
+		}
+	}
+}

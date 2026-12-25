@@ -1,0 +1,172 @@
+defined_text = {
+	name = GetPactPage
+	text = { trigger = { check_variable = { pact_page = 1 } } localization_key = pact_person_1 }
+	text = { trigger = { check_variable = { pact_page = 2 } } localization_key = pact_person_2 }
+	text = { trigger = { check_variable = { pact_page = 3 } } localization_key = pact_person_3 }
+	text = { trigger = { check_variable = { pact_page = 4 } } localization_key = pact_person_4 }
+	text = { trigger = { check_variable = { pact_page = 5 } } localization_key = pact_person_5 }
+}
+
+defined_text = {
+	name = GetPactPeekName
+	text = { trigger = { check_variable = { pact_peek_name = 1 } } localization_key = pact_person_1 }
+	text = { trigger = { check_variable = { pact_peek_name = 2 } } localization_key = pact_person_2 }
+	text = { trigger = { check_variable = { pact_peek_name = 3 } } localization_key = pact_person_3 }
+	text = { trigger = { check_variable = { pact_peek_name = 4 } } localization_key = pact_person_4 }
+	text = { trigger = { check_variable = { pact_peek_name = 5 } } localization_key = pact_person_5 }
+}
+
+defined_text = {
+	name = GetPactPeekOwner
+	text = { trigger = { check_variable = { pact_peek_owner = 1 } } localization_key = pact_person_1_gen }
+	text = { trigger = { check_variable = { pact_peek_owner = 2 } } localization_key = pact_person_2_gen }
+	text = { trigger = { check_variable = { pact_peek_owner = 3 } } localization_key = pact_person_3_gen }
+	text = { trigger = { check_variable = { pact_peek_owner = 4 } } localization_key = pact_person_4_gen }
+	text = { trigger = { check_variable = { pact_peek_owner = 5 } } localization_key = pact_person_5_gen }
+}
+
+defined_text = {
+	name = GetPactPerson
+	text = { trigger = { original_tag = QIM } localization_key = pact_person_1 }
+	text = { trigger = { original_tag = QDV } localization_key = pact_person_2 }
+	text = { trigger = { original_tag = QDN } localization_key = pact_person_3 }
+	text = { trigger = { original_tag = QAD } localization_key = pact_person_4 }
+	text = { trigger = { original_tag = QMD } localization_key = pact_person_5 }
+	text = { trigger = { always = yes } localization_key = pact_person_other }
+}
+
+defined_text = {
+	name = GetPactMotive
+	text = { trigger = { event_target:pact_guilty = { original_tag = QIM } } localization_key = pact_motive_1 }
+	text = { trigger = { event_target:pact_guilty = { original_tag = QDV } } localization_key = pact_motive_2 }
+	text = { trigger = { event_target:pact_guilty = { original_tag = QDN } } localization_key = pact_motive_3 }
+	text = { trigger = { event_target:pact_guilty = { original_tag = QAD } } localization_key = pact_motive_4 }
+	text = { trigger = { event_target:pact_guilty = { original_tag = QMD } } localization_key = pact_motive_5 }
+}
+
+defined_text = {
+	name = GetPactTaken
+	text = { trigger = { check_variable = { global.pact_taken = 1 } } localization_key = pact_part_1 }
+	text = { trigger = { check_variable = { global.pact_taken = 2 } } localization_key = pact_part_2 }
+	text = { trigger = { check_variable = { global.pact_taken = 3 } } localization_key = pact_part_3 }
+	text = { trigger = { check_variable = { global.pact_taken = 4 } } localization_key = pact_part_4 }
+	text = { trigger = { check_variable = { global.pact_taken = 5 } } localization_key = pact_part_5 }
+}
+
+defined_text = {
+	name = GetPactSuperTitle
+	text = { trigger = { check_variable = { pact_super = 1 } } localization_key = pact_super_1_t }
+	text = { trigger = { check_variable = { pact_super = 2 } } localization_key = pact_super_2_t }
+	text = { trigger = { check_variable = { pact_super = 3 } } localization_key = pact_super_3_t }
+	text = { trigger = { check_variable = { pact_super = 4 } } localization_key = pact_super_4_t }
+	text = { trigger = { check_variable = { pact_super = 5 } } localization_key = pact_super_5_t }
+	text = { trigger = { check_variable = { pact_super = 6 } } localization_key = pact_super_6_t }
+}
+
+defined_text = {
+	name = GetPactSuperText
+	text = { trigger = { check_variable = { pact_super = 6 } has_global_flag = pact_together } localization_key = pact_super_7_d }
+	text = { trigger = { check_variable = { pact_super = 1 } } localization_key = pact_super_1_d }
+	text = { trigger = { check_variable = { pact_super = 2 } } localization_key = pact_super_2_d }
+	text = { trigger = { check_variable = { pact_super = 3 } } localization_key = pact_super_3_d }
+	text = { trigger = { check_variable = { pact_super = 4 } } localization_key = pact_super_4_d }
+	text = { trigger = { check_variable = { pact_super = 5 } } localization_key = pact_super_5_d }
+	text = { trigger = { check_variable = { pact_super = 6 } } localization_key = pact_super_6_d }
+}
+
+defined_text = {
+	name = GetPactSuperButton
+	text = { trigger = { check_variable = { pact_super = 1 } } localization_key = pact_super_1_b }
+	text = { trigger = { check_variable = { pact_super = 2 } } localization_key = pact_super_2_b }
+	text = { trigger = { check_variable = { pact_super = 3 } } localization_key = pact_super_3_b }
+	text = { trigger = { check_variable = { pact_super = 4 } } localization_key = pact_super_4_b }
+	text = { trigger = { check_variable = { pact_super = 5 } } localization_key = pact_super_5_b }
+	text = { trigger = { check_variable = { pact_super = 6 } } localization_key = pact_super_6_b }
+}
+
+defined_text = {
+	name = GetPactSuperImage
+	text = { trigger = { check_variable = { pact_super = 1 } } localization_key = GFX_pact_super_1 }
+	text = { trigger = { check_variable = { pact_super = 2 } } localization_key = GFX_pact_super_2 }
+	text = { trigger = { check_variable = { pact_super = 3 } } localization_key = GFX_pact_super_3 }
+	text = { trigger = { check_variable = { pact_super = 4 } } localization_key = GFX_pact_super_4 }
+	text = { trigger = { check_variable = { pact_super = 5 } } localization_key = GFX_pact_super_5 }
+	text = { trigger = { check_variable = { pact_super = 6 } } localization_key = GFX_pact_super_6 }
+}
+
+defined_text = {
+	name = GetPactGoal
+	text = { trigger = { has_global_flag = pact_finished } localization_key = pact_goal_end }
+	text = { trigger = { has_global_flag = pact_overtime } localization_key = pact_goal_over }
+	text = { trigger = { has_country_flag = pact_reached } localization_key = pact_goal_hold }
+	text = { trigger = { has_country_flag = pact_culprit NOT = { has_global_flag = pact_exposed } date > 1936.1.9 } localization_key = pact_goal_guilty }
+	text = { trigger = { tag = QIM NOT = { has_completed_focus = pact_qim_schedule } } localization_key = pact_goal_qim1 }
+	text = { trigger = { tag = QIM NOT = { OR = { has_completed_focus = pact_qim_voice has_completed_focus = pact_qim_password has_completed_focus = pact_qim_ad } } } localization_key = pact_goal_qim2 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_voice NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qim3 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_password NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qim4 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_ad } localization_key = pact_goal_qim5 }
+	text = { trigger = { tag = QDN NOT = { has_completed_focus = pact_qdn_assembly } } localization_key = pact_goal_qdn1 }
+	text = { trigger = { tag = QDN NOT = { OR = { has_completed_focus = pact_qdn_cat has_completed_focus = pact_qdn_umbrella has_completed_focus = pact_qdn_order } } } localization_key = pact_goal_qdn2 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_cat NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qdn3 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_umbrella NOT = { has_country_flag = pact_doubled } } localization_key = pact_goal_qdn4 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_order NOT = { has_country_flag = pact_qdn_order_won } } localization_key = pact_goal_qdn5 }
+	text = { trigger = { tag = QDN has_country_flag = pact_qdn_order_won check_variable = { pact_orders_done < 2 } } localization_key = pact_goal_qdn6 }
+	text = { trigger = { has_country_flag = pact_doubled } localization_key = pact_goal_one }
+	text = { trigger = { always = yes } localization_key = pact_goal_any }
+}
+
+defined_text = {
+	name = GetPactHolder1
+	text = { trigger = { has_global_flag = pact_moving_1 } localization_key = pact_holder_nobody }
+	text = { trigger = { always = yes } localization_key = pact_holder_1_name }
+}
+
+defined_text = {
+	name = GetPactHolder2
+	text = { trigger = { has_global_flag = pact_moving_2 } localization_key = pact_holder_nobody }
+	text = { trigger = { always = yes } localization_key = pact_holder_2_name }
+}
+
+defined_text = {
+	name = GetPactHolder3
+	text = { trigger = { has_global_flag = pact_moving_3 } localization_key = pact_holder_nobody }
+	text = { trigger = { always = yes } localization_key = pact_holder_3_name }
+}
+
+defined_text = {
+	name = GetPactHolder4
+	text = { trigger = { has_global_flag = pact_moving_4 } localization_key = pact_holder_nobody }
+	text = { trigger = { always = yes } localization_key = pact_holder_4_name }
+}
+
+defined_text = {
+	name = GetPactHolder5
+	text = { trigger = { has_global_flag = pact_moving_5 } localization_key = pact_holder_nobody }
+	text = { trigger = { always = yes } localization_key = pact_holder_5_name }
+}
+
+defined_text = {
+	name = GetPactPublicPage
+	text = { trigger = { check_variable = { global.pact_public_page = 1 } } localization_key = pact_person_1 }
+	text = { trigger = { check_variable = { global.pact_public_page = 2 } } localization_key = pact_person_2 }
+	text = { trigger = { check_variable = { global.pact_public_page = 3 } } localization_key = pact_person_3 }
+	text = { trigger = { check_variable = { global.pact_public_page = 4 } } localization_key = pact_person_4 }
+	text = { trigger = { check_variable = { global.pact_public_page = 5 } } localization_key = pact_person_5 }
+}
+
+defined_text = {
+	name = GetPactShift
+	text = { trigger = { has_idea = pact_qim_three_desks } localization_key = pact_shift_all }
+	text = { trigger = { has_idea = pact_qim_eternal_shift } localization_key = pact_shift_king }
+	text = { trigger = { check_variable = { pact_shift = 1 } } localization_key = pact_shift_1 }
+	text = { trigger = { check_variable = { pact_shift = 2 } } localization_key = pact_shift_2 }
+	text = { trigger = { check_variable = { pact_shift = 3 } } localization_key = pact_shift_3 }
+	text = { trigger = { always = yes } localization_key = pact_shift_0 }
+}
+
+defined_text = {
+	name = GetPactShiftStatus
+	text = { trigger = { OR = { has_idea = pact_qim_three_desks has_idea = pact_qim_eternal_shift } } localization_key = pact_shift_status_end }
+	text = { trigger = { OR = { has_idea = pact_qim_shift_1 has_idea = pact_qim_shift_2 has_idea = pact_qim_shift_3 } } localization_key = pact_shift_status_on }
+	text = { trigger = { always = yes } localization_key = pact_shift_status_off }
+}

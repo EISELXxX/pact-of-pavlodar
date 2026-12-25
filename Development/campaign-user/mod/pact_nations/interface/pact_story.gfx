@@ -1,0 +1,21 @@
+spriteTypes = {
+	spriteType = { name = "GFX_pact_super_1" texturefile = "gfx/interface/pact/super_telephone.dds" }
+	spriteType = { name = "GFX_pact_super_2" texturefile = "gfx/interface/pact/super_courier.dds" }
+	spriteType = { name = "GFX_pact_super_3" texturefile = "gfx/interface/pact/super_horseman.dds" }
+	spriteType = { name = "GFX_pact_super_4" texturefile = "gfx/interface/pact/super_airfield.dds" }
+	spriteType = { name = "GFX_pact_super_5" texturefile = "gfx/interface/pact/super_harbor.dds" }
+	spriteType = { name = "GFX_pact_super_6" texturefile = "gfx/interface/pact/super_wager.dds" }
+	spriteType = { name = "GFX_pact_shift_1_on" texturefile = "gfx/interface/pact/shift_1_on.dds" }
+	spriteType = { name = "GFX_pact_shift_1_off" texturefile = "gfx/interface/pact/shift_1_off.dds" }
+	spriteType = { name = "GFX_pact_shift_2_on" texturefile = "gfx/interface/pact/shift_2_on.dds" }
+	spriteType = { name = "GFX_pact_shift_2_off" texturefile = "gfx/interface/pact/shift_2_off.dds" }
+	spriteType = { name = "GFX_pact_shift_3_on" texturefile = "gfx/interface/pact/shift_3_on.dds" }
+	spriteType = { name = "GFX_pact_shift_3_off" texturefile = "gfx/interface/pact/shift_3_off.dds" }
+	spriteType = { name = "GFX_pact_qim_egor" texturefile = "gfx/leaders/PACT/story/pact_qim_egor.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_pact_qim_egor_small" texturefile = "gfx/leaders/PACT/story/pact_qim_egor_small.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_pact_qim_ruslan" texturefile = "gfx/leaders/PACT/story/pact_qim_ruslan.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_pact_qim_ruslan_small" texturefile = "gfx/leaders/PACT/story/pact_qim_ruslan_small.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_pact_canton_on" texturefile = "gfx/interface/pact/canton_on.dds" }
+	spriteType = { name = "GFX_pact_canton_off" texturefile = "gfx/interface/pact/canton_off.dds" }
+	spriteType = { name = "GFX_pact_canton_order" texturefile = "gfx/interface/pact/canton_order.dds" }
+}

@@ -1,0 +1,2 @@
+pact_qdn_cantons = { icon = generic_political_actions priority = 296 visible = { tag = QDN } }
+pact_qdn_deeds = { icon = generic_foreign_policy priority = 295 visible = { tag = QDN } }

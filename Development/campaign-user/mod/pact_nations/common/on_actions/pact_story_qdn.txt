@@ -1,0 +1,4 @@
+on_actions = {
+	on_startup = { effect = { QDN = { add_ideas = pact_qdn_i_quarrel set_variable = { pact_votes = 0 } set_variable = { pact_order = 0 } } } }
+	on_daily_QDN = { effect = { pact_qdn_daily = yes } }
+}

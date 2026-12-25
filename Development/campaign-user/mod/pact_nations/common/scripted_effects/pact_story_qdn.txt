@@ -1,0 +1,203 @@
+# ===== Голоса кантонов =====
+pact_qdn_count_votes = {
+	set_variable = { pact_votes = 0 }
+	if = { limit = { has_country_flag = pact_qdn_vote_1 controls_state = 205 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_2 controls_state = 149 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_3 controls_state = 267 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_4 controls_state = 30 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_5 controls_state = 89 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_6 controls_state = 95 } add_to_variable = { pact_votes = 1 } }
+	if = { limit = { has_country_flag = pact_qdn_vote_7 controls_state = 213 } add_to_variable = { pact_votes = 1 } }
+	# Союзный Давид голосует за тебя
+	if = { limit = { has_country_flag = pact_qdn_umbrella_yes QDV = { exists = yes is_in_faction_with = ROOT } check_variable = { pact_votes < 7 } } add_to_variable = { pact_votes = 1 } }
+	if = {
+		limit = { check_variable = { pact_votes < 4 } NOT = { has_idea = pact_qdn_i_quarrel } }
+		remove_ideas = pact_qdn_i_quorum
+		remove_ideas = pact_qdn_i_unanimous
+		add_ideas = pact_qdn_i_quarrel
+	}
+	else_if = {
+		limit = { check_variable = { pact_votes > 3 } check_variable = { pact_votes < 7 } NOT = { has_idea = pact_qdn_i_quorum } }
+		remove_ideas = pact_qdn_i_quarrel
+		remove_ideas = pact_qdn_i_unanimous
+		add_ideas = pact_qdn_i_quorum
+	}
+	else_if = {
+		limit = { check_variable = { pact_votes > 6 } NOT = { has_idea = pact_qdn_i_unanimous } }
+		remove_ideas = pact_qdn_i_quarrel
+		remove_ideas = pact_qdn_i_quorum
+		add_ideas = pact_qdn_i_unanimous
+	}
+}
+pact_qdn_lose_vote = {
+	if = {
+		limit = { OR = { has_country_flag = pact_qdn_vote_1 has_country_flag = pact_qdn_vote_2 has_country_flag = pact_qdn_vote_3 has_country_flag = pact_qdn_vote_4 has_country_flag = pact_qdn_vote_5 has_country_flag = pact_qdn_vote_6 has_country_flag = pact_qdn_vote_7 } }
+		random_list = {
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_1 } } clr_country_flag = pact_qdn_vote_1 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_2 } } clr_country_flag = pact_qdn_vote_2 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_3 } } clr_country_flag = pact_qdn_vote_3 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_4 } } clr_country_flag = pact_qdn_vote_4 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_5 } } clr_country_flag = pact_qdn_vote_5 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_6 } } clr_country_flag = pact_qdn_vote_6 }
+			10 = { modifier = { factor = 0 NOT = { has_country_flag = pact_qdn_vote_7 } } clr_country_flag = pact_qdn_vote_7 }
+		}
+		pact_qdn_count_votes = yes
+	}
+}
+# Раз в день, скоуп: Даниял
+pact_qdn_daily = {
+	if = {
+		limit = { has_completed_focus = pact_qdn_assembly NOT = { has_country_flag = pact_qdn_no_votes } }
+		pact_qdn_count_votes = yes
+		# Долгая наступательная война злит кантоны
+		if = {
+			limit = { has_offensive_war = yes check_variable = { pact_votes > 0 } NOT = { has_country_flag = pact_qdn_protest_wait } }
+			set_country_flag = { flag = pact_qdn_protest_wait value = 1 days = 120 }
+			country_event = { id = pact_qdn.12 days = 30 }
+		}
+	}
+	# Два ИИ могут годами стоять друг напротив друга. Через 200 дней мятеж против ИИ выдыхается, у человека такого нет
+	if = {
+		limit = { is_ai = yes has_civil_war = yes has_country_flag = { flag = pact_qdn_revolt days > 200 } }
+		every_other_country = { limit = { original_tag = QDN has_war_with = QDN } QDN = { annex_country = { target = PREV transfer_troops = no } } }
+	}
+	# Мятеж закончился любым способом
+	if = {
+		limit = { has_country_flag = pact_qdn_no_votes has_civil_war = no NOT = { has_country_flag = pact_qdn_end_seen } }
+		set_country_flag = pact_qdn_end_seen
+		country_event = { id = pact_qdn.26 days = 3 }
+	}
+	# Без войны и приказов флот ржавеет
+	if = {
+		limit = { has_country_flag = pact_qdn_orders }
+		if = {
+			limit = { has_war = no check_variable = { pact_order = 0 } }
+			add_to_variable = { pact_idle = 1 }
+		}
+		else = { set_variable = { pact_idle = 0 } }
+		if = {
+			limit = { check_variable = { pact_idle > 180 } }
+			set_variable = { pact_idle = 0 }
+			country_event = { id = pact_qdn.30 }
+		}
+	}
+}
+# ===== Корабли и люди =====
+pact_qdn_add_destroyers = { if = { limit = { has_dlc = "Man the Guns" } create_ship = { type = ship_hull_light_1 equipment_variant = "Тип «Уайтхолм»" creator = QDN amount = 4 } } else = { create_ship = { type = destroyer_1 creator = QDN amount = 4 } } }
+pact_qdn_add_subs = { if = { limit = { has_dlc = "Man the Guns" } create_ship = { type = ship_hull_submarine_1 equipment_variant = "Тип «Тихая Лапа»" creator = QDN amount = 4 } } else = { create_ship = { type = submarine_1 creator = QDN amount = 4 } } }
+pact_qdn_add_cruisers = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = { early_ship_hull_cruiser = 1 }
+		create_equipment_variant = {
+			name = "Тип «Белая Кошка»"
+			type = ship_hull_cruiser_1
+			parent_version = 0
+			modules = { fixed_ship_battery_slot = ship_light_medium_battery_1 fixed_ship_anti_air_slot = ship_anti_air_1 fixed_ship_fire_control_system_slot = ship_fire_control_system_0 fixed_ship_radar_slot = empty fixed_ship_engine_slot = cruiser_ship_engine_1 mid_1_custom_slot = ship_torpedo_1 mid_2_custom_slot = ship_light_medium_battery_1 rear_1_custom_slot = empty }
+		}
+		create_ship = { type = ship_hull_cruiser_1 equipment_variant = "Тип «Белая Кошка»" creator = QDN amount = 3 }
+	}
+	else = {
+		set_technology = { early_light_cruiser = 1 }
+		create_ship = { type = light_cruiser_1 creator = QDN amount = 3 }
+	}
+}
+pact_qdn_hire_admiral = {
+	generate_character = {
+		token_base = pact_qdn_admiral
+		name = pact_qdn_admiral_name
+		portraits = { navy = { large = "GFX_Portrait_Europe_Generic_navy_1" } }
+		navy_leader = { traits = { seawolf blue_water_expert } skill = 4 attack_skill = 4 defense_skill = 2 maneuvering_skill = 4 coordination_skill = 3 }
+	}
+}
+# Друг одолжил часть. Скоуп: друг, FROM: Даниял
+pact_qdn_lend_to = {
+	set_country_flag = pact_lent
+	if = { limit = { tag = QIM } FROM = { set_country_flag = pact_borrows_1 } }
+	if = { limit = { tag = QDV } FROM = { set_country_flag = pact_borrows_2 } }
+	if = { limit = { tag = QAD } FROM = { set_country_flag = pact_borrows_4 } }
+	if = { limit = { tag = QMD } FROM = { set_country_flag = pact_borrows_5 } }
+}
+pact_qdn_join_umbrella = {
+	if = {
+		limit = { has_country_flag = pact_qdn_umbrella_yes QDV = { exists = yes NOT = { has_war_with = PREV } } }
+		QDV = {
+			if = { limit = { is_in_faction = no } create_faction = pact_lobby_faction }
+			if = { limit = { is_faction_leader = yes PREV = { is_in_faction = no } } add_to_faction = PREV }
+			# Чтобы ИИ не вышел из союза на следующий же день
+			hidden_effect = { add_ai_strategy = { type = alliance id = "QDN" value = 300 } add_ai_strategy = { type = befriend id = "QDN" value = 200 } }
+		}
+		hidden_effect = { add_ai_strategy = { type = alliance id = "QDV" value = 300 } add_ai_strategy = { type = befriend id = "QDV" value = 200 } }
+	}
+}
+# ===== Переворот =====
+pact_qdn_captain = {
+	create_country_leader = { name = pact_qdn_captain_name picture = "GFX_Portrait_Europe_Generic_navy_2" ideology = pact_government_qdn traits = { } }
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = QDN }
+}
+pact_qdn_coup = {
+	custom_effect_tooltip = pact_qdn_coup_tt
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	hidden_effect = {
+		set_country_flag = pact_qdn_no_votes
+		remove_ideas = pact_qdn_i_quarrel
+		remove_ideas = pact_qdn_i_quorum
+		remove_ideas = pact_qdn_i_unanimous
+		remove_ideas = pact_regime_qdn
+		promote_character = { character = pact_vi_leader_d49 ideology = pact_vi_regime_d49 }
+		set_cosmetic_tag = pact_qdn_order_flag
+		add_popularity = { ideology = fascism popularity = 0.20 }
+		every_other_country = { limit = { pact_big = yes } country_event = { id = pact_qdn.47 days = 2 } }
+	}
+	add_ideas = pact_qdn_i_admiralty
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { pact_votes > 5 } }
+			set_country_flag = pact_qdn_end_seen
+			country_event = { id = pact_qdn.27 days = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { pact_votes > 3 } }
+			start_civil_war = { ideology = democratic size = 0.20 navy_ratio = 0.35 states = { 149 120 132 151 161 } keep_all_characters = yes pact_qdn_captain = yes }
+			set_country_flag = pact_qdn_revolt
+			country_event = { id = pact_qdn.25 days = 1 }
+		}
+		else = {
+			start_civil_war = { ideology = democratic size = 0.35 navy_ratio = 0.55 states = { 149 120 132 151 161 174 186 118 } keep_all_characters = yes pact_qdn_captain = yes }
+			set_country_flag = pact_qdn_revolt
+			country_event = { id = pact_qdn.25 days = 1 }
+		}
+		set_variable = { pact_votes = 0 }
+	}
+}
+# ===== Приказы =====
+pact_qdn_start_order = {
+	if = { limit = { FROM = { tag = QIM } } set_variable = { pact_order = 1 } add_state_claim = 432 create_wargoal = { type = take_claimed_state target = QIM generator = { 432 } } }
+	if = { limit = { FROM = { tag = QDV } } set_variable = { pact_order = 2 } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = QDV generator = { 308 } } }
+	if = { limit = { FROM = { tag = QAD } } set_variable = { pact_order = 4 } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = QAD generator = { 340 } } }
+	if = { limit = { FROM = { tag = QMD } } set_variable = { pact_order = 5 } add_state_claim = 170 create_wargoal = { type = take_claimed_state target = QMD generator = { 170 } } }
+	if = { limit = { FROM = { tag = QZK } } set_variable = { pact_order = 6 } add_state_claim = 77 create_wargoal = { type = take_claimed_state target = QZK generator = { 77 } } }
+	activate_mission = pact_qdn_order_mission
+}
+pact_qdn_set_rank = {
+	clamp_variable = { var = pact_rank min = 0 max = 3 }
+	remove_ideas = pact_qdn_i_rank_1
+	remove_ideas = pact_qdn_i_rank_2
+	remove_ideas = pact_qdn_i_rank_3
+	if = { limit = { check_variable = { pact_rank = 1 } } add_ideas = pact_qdn_i_rank_1 }
+	if = { limit = { check_variable = { pact_rank = 2 } } add_ideas = pact_qdn_i_rank_2 }
+	if = { limit = { check_variable = { pact_rank = 3 } } add_ideas = pact_qdn_i_rank_3 }
+}
+pact_qdn_order_win = {
+	add_to_variable = { pact_orders_done = 1 }
+	add_to_variable = { pact_rank = 1 }
+	set_variable = { pact_order = 0 }
+	pact_qdn_set_rank = yes
+	country_event = { id = pact_qdn.28 days = 1 }
+}
+pact_qdn_order_lose = {
+	subtract_from_variable = { pact_rank = 1 }
+	set_variable = { pact_order = 0 }
+	pact_qdn_set_rank = yes
+	country_event = { id = pact_qdn.29 days = 1 }
+}

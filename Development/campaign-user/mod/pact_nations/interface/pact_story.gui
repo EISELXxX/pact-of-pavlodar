@@ -1,0 +1,55 @@
+guiTypes = {
+	containerWindowType = {
+		name = "pact_super_window"
+		position = { x = -330 y = -320 }
+		size = { width = 660 height = 640 }
+		Orientation = center
+		moveable = yes
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
+		instantTextBoxType = { name = "pact_super_title_box" position = { x = 20 y = 18 } font = "hoi_36header" text = "pact_super_title" maxWidth = 620 maxHeight = 40 format = center }
+		iconType = { name = "pact_super_image" spriteType = "GFX_pact_super_1" position = { x = 20 y = 62 } alwaystransparent = yes }
+		instantTextBoxType = { name = "pact_super_text_box" position = { x = 34 y = 424 } font = "hoi_18mbs" text = "pact_super_text" maxWidth = 592 maxHeight = 140 format = left }
+		buttonType = { name = "pact_super_close" position = { x = 220 y = 594 } quadTextureSprite = "GFX_button_221x34" buttonText = "pact_super_button" buttonFont = "hoi_18mbs" clicksound = click_close }
+	}
+	# Панель смен в дереве Имрана
+	containerWindowType = {
+		name = "pact_qim_shift_window"
+		position = { x = 0 y = 0 }
+		size = { width = 560 height = 252 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
+		instantTextBoxType = { name = "pact_shift_title" position = { x = 20 y = 8 } font = "hoi_24header" text = "pact_shift_title" maxWidth = 520 maxHeight = 30 format = center }
+		iconType = { name = "pact_shift_face_1" spriteType = "GFX_pact_shift_1_off" position = { x = 45 y = 40 } pdx_tooltip = "pact_shift_1_tt" }
+		iconType = { name = "pact_shift_face_2" spriteType = "GFX_pact_shift_2_off" position = { x = 235 y = 40 } pdx_tooltip = "pact_shift_2_tt" }
+		iconType = { name = "pact_shift_face_3" spriteType = "GFX_pact_shift_3_off" position = { x = 425 y = 40 } pdx_tooltip = "pact_shift_3_tt" }
+		instantTextBoxType = { name = "pact_shift_name_1" position = { x = 5 y = 148 } font = "hoi_18mbs" text = "pact_shift_name_1" maxWidth = 170 maxHeight = 50 format = center }
+		instantTextBoxType = { name = "pact_shift_name_2" position = { x = 195 y = 148 } font = "hoi_18mbs" text = "pact_shift_name_2" maxWidth = 170 maxHeight = 50 format = center }
+		instantTextBoxType = { name = "pact_shift_name_3" position = { x = 385 y = 148 } font = "hoi_18mbs" text = "pact_shift_name_3" maxWidth = 170 maxHeight = 50 format = center }
+		instantTextBoxType = { name = "pact_shift_status" position = { x = 24 y = 194 } font = "hoi_16mbs" context_aware_text = [GetPactShiftStatus] maxWidth = 512 maxHeight = 56 format = center }
+	}
+	# Панель кантонов в дереве Данияла
+	containerWindowType = {
+		name = "pact_qdn_votes_window"
+		position = { x = 0 y = 0 }
+		size = { width = 780 height = 252 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
+		instantTextBoxType = { name = "pact_votes_title" position = { x = 20 y = 8 } font = "hoi_24header" context_aware_text = [GetPactVotesTitle] maxWidth = 740 maxHeight = 30 format = center }
+		iconType = { name = "pact_canton_icon_1" spriteType = "GFX_pact_canton_off" position = { x = 34 y = 44 } pdx_tooltip = "pact_canton_1_tt" }
+		instantTextBoxType = { name = "pact_canton_name_1" position = { x = 10 y = 114 } font = "hoi_16mbs" text = "pact_canton_1" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_2" spriteType = "GFX_pact_canton_off" position = { x = 142 y = 44 } pdx_tooltip = "pact_canton_2_tt" }
+		instantTextBoxType = { name = "pact_canton_name_2" position = { x = 118 y = 114 } font = "hoi_16mbs" text = "pact_canton_2" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_3" spriteType = "GFX_pact_canton_off" position = { x = 250 y = 44 } pdx_tooltip = "pact_canton_3_tt" }
+		instantTextBoxType = { name = "pact_canton_name_3" position = { x = 226 y = 114 } font = "hoi_16mbs" text = "pact_canton_3" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_4" spriteType = "GFX_pact_canton_off" position = { x = 358 y = 44 } pdx_tooltip = "pact_canton_4_tt" }
+		instantTextBoxType = { name = "pact_canton_name_4" position = { x = 334 y = 114 } font = "hoi_16mbs" text = "pact_canton_4" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_5" spriteType = "GFX_pact_canton_off" position = { x = 466 y = 44 } pdx_tooltip = "pact_canton_5_tt" }
+		instantTextBoxType = { name = "pact_canton_name_5" position = { x = 442 y = 114 } font = "hoi_16mbs" text = "pact_canton_5" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_6" spriteType = "GFX_pact_canton_off" position = { x = 574 y = 44 } pdx_tooltip = "pact_canton_6_tt" }
+		instantTextBoxType = { name = "pact_canton_name_6" position = { x = 550 y = 114 } font = "hoi_16mbs" text = "pact_canton_6" maxWidth = 112 maxHeight = 44 format = center }
+		iconType = { name = "pact_canton_icon_7" spriteType = "GFX_pact_canton_off" position = { x = 682 y = 44 } pdx_tooltip = "pact_canton_7_tt" }
+		instantTextBoxType = { name = "pact_canton_name_7" position = { x = 658 y = 114 } font = "hoi_16mbs" text = "pact_canton_7" maxWidth = 112 maxHeight = 44 format = center }
+		instantTextBoxType = { name = "pact_votes_status" position = { x = 24 y = 172 } font = "hoi_18mbs" context_aware_text = [GetPactVotesStatus] maxWidth = 732 maxHeight = 72 format = center }
+	}
+}

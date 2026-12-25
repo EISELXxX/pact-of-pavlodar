@@ -1,0 +1,368 @@
+pact_qdn_cantons = {
+	pact_qdn_ask_1 = {
+		icon = generic_naval
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 205 NOT = { has_country_flag = pact_qdn_vote_1 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_1 OR = { AND = { 205 = { dockyard > 3 } } AND = { is_ai = yes date > 1936.8.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_1
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_1 } } 205 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_1 set_country_flag = pact_qdn_vote_1 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_2 = {
+		icon = generic_naval
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 149 NOT = { has_country_flag = pact_qdn_vote_2 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_2 OR = { AND = { has_navy_size = { size > 13 } } AND = { is_ai = yes date > 1937.3.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_2
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_2 } } 149 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 2 instant_build = yes province = { all_provinces = yes limit_to_naval_base = yes } } } } 149 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_2 set_country_flag = pact_qdn_vote_2 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_3 = {
+		icon = generic_coastal_fortification
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 267 NOT = { has_country_flag = pact_qdn_vote_3 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_3 OR = { AND = { 267 = { any_province_building_level = { province = { all_provinces = yes limit_to_coastal = yes } building = coastal_bunker level > 1 } } } AND = { is_ai = yes date > 1936.10.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_3
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_3 } } 267 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 267 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_3 set_country_flag = pact_qdn_vote_3 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_4 = {
+		icon = generic_construction
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 30 NOT = { has_country_flag = pact_qdn_vote_4 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_4 OR = { AND = { 30 = { infrastructure > 3 } } AND = { is_ai = yes date > 1936.12.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_4
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_4 } } 30 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_4 set_country_flag = pact_qdn_vote_4 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_5 = {
+		icon = generic_consumer_goods
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 89 NOT = { has_country_flag = pact_qdn_vote_5 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_5 OR = { AND = { has_equipment = { convoy > 24 } } AND = { is_ai = yes date > 1936.6.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_5
+			if = { limit = { is_ai = no } add_equipment_to_stockpile = { type = convoy amount = -25 producer = ROOT } }
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_5 } } 89 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_5 set_country_flag = pact_qdn_vote_5 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_6 = {
+		icon = generic_factory
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 95 NOT = { has_country_flag = pact_qdn_vote_6 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_6 OR = { AND = { 95 = { arms_factory > 0 } } AND = { is_ai = yes date > 1937.1.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_6
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_6 } } 95 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_6 set_country_flag = pact_qdn_vote_6 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_ask_7 = {
+		icon = generic_protection
+		allowed = { tag = QDN }
+		visible = { has_completed_focus = pact_qdn_assembly controls_state = 213 NOT = { has_country_flag = pact_qdn_vote_7 } NOT = { has_country_flag = pact_qdn_no_votes } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_need_7 OR = { AND = { has_war = no date > 1936.12.31 } AND = { is_ai = yes date > 1937.1.1 } } } }
+		cost = 20
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_gain_7
+			if = { limit = { NOT = { has_country_flag = pact_qdn_paid_7 } } 213 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 213 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+			hidden_effect = { set_country_flag = pact_qdn_paid_7 set_country_flag = pact_qdn_vote_7 pact_qdn_count_votes = yes }
+		}
+	}
+	pact_qdn_rule_1 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 205 NOT = { has_country_flag = pact_qdn_rule_1 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			205 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_1
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_2 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 149 NOT = { has_country_flag = pact_qdn_rule_2 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			149 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_2
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_3 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 267 NOT = { has_country_flag = pact_qdn_rule_3 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			267 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_3
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_4 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 30 NOT = { has_country_flag = pact_qdn_rule_4 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			30 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_4
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_5 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 89 NOT = { has_country_flag = pact_qdn_rule_5 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			89 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_5
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_6 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 95 NOT = { has_country_flag = pact_qdn_rule_6 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			95 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_6
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+	pact_qdn_rule_7 = {
+		icon = generic_police_action
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_commandants controls_state = 213 NOT = { has_country_flag = pact_qdn_rule_7 } }
+		available = { has_equipment = { infantry_equipment > 499 } has_civil_war = no }
+		cost = 30
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 producer = ROOT }
+			213 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_manpower = 8000
+			add_stability = -0.02
+			hidden_effect = {
+				set_country_flag = pact_qdn_rule_7
+				add_to_variable = { pact_rules = 1 }
+				if = { limit = { OR = { check_variable = { pact_rules = 3 } check_variable = { pact_rules = 6 } } } country_event = { id = pact_qdn.34 days = 20 } }
+			}
+		}
+	}
+}
+pact_qdn_deeds = {
+	pact_qdn_say_promise = {
+		icon = generic_speech
+		targets = { QIM QDV QAD QMD }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_can_promise NOT = { has_country_flag = pact_qdn_promised } NOT = { has_country_flag = pact_qdn_shame } }
+		available = { NOT = { has_war_with = FROM } }
+		cost = 0
+		ai_will_do = { factor = 3 }
+		complete_effect = {
+			add_political_power = 40
+			custom_effect_tooltip = pact_qdn_say_tt
+			hidden_effect = { set_country_flag = pact_qdn_promised set_variable = { pact_promise_to = FROM.pact_id } country_event = { id = pact_qdn.3 days = 150 } }
+		}
+	}
+	pact_qdn_catch = {
+		icon = generic_intelligence_operation
+		targets = { QIM QDV QAD QMD }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_can_catch NOT = { has_country_flag = pact_qdn_caught } FROM = { NOT = { has_country_flag = pact_qdn_clean } } }
+		available = { NOT = { has_country_flag = pact_qdn_catch_wait } }
+		cost = 35
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_catch_tt
+			hidden_effect = {
+				set_country_flag = { flag = pact_qdn_catch_wait value = 1 days = 90 }
+				if = { limit = { FROM = { has_country_flag = pact_qdn_reader } } country_event = { id = pact_qdn.42 days = 7 } FROM = { clr_country_flag = pact_qdn_reader country_event = { id = pact_qdn.44 days = 7 } } }
+				else = { country_event = { id = pact_qdn.43 days = 7 } FROM = { set_country_flag = pact_qdn_clean } }
+			}
+		}
+	}
+	pact_qdn_invite_port = {
+		icon = generic_form_nation
+		targets = { QZK QMK QAR QLP QTS QAB QNS }
+		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_league FROM = { is_in_faction = no is_subject = no } }
+		available = { is_faction_leader = yes NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_qdn_ferry } NOT = { has_country_flag = pact_qdn_asked_@FROM } FROM = { has_war = no } }
+		cost = 40
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_invite_tt
+			hidden_effect = { set_country_flag = { flag = pact_qdn_ferry value = 1 days = 60 } set_country_flag = { flag = pact_qdn_asked_@FROM value = 1 days = 270 } FROM = { country_event = { id = pact_qdn.9 } } }
+		}
+	}
+	pact_qdn_quiet_visit = {
+		icon = generic_operation
+		targets = { QIM QDV QAD QMD }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_can_visit FROM = { NOT = { is_in_faction_with = ROOT } } }
+		available = { NOT = { has_country_flag = pact_qdn_visit_wait } }
+		cost = 40
+		ai_will_do = { factor = 8 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_visit_tt
+			hidden_effect = {
+				set_country_flag = { flag = pact_qdn_visit_wait value = 1 days = 150 }
+				if = { limit = { FROM = { tag = QIM } } add_tech_bonus = { name = pact_qdn_quiet_visit bonus = 1.0 uses = 1 category = electronics } }
+				if = { limit = { FROM = { tag = QAD } } add_tech_bonus = { name = pact_qdn_quiet_visit bonus = 1.0 uses = 1 category = armor } }
+				if = { limit = { FROM = { tag = QMD } } add_tech_bonus = { name = pact_qdn_quiet_visit bonus = 1.0 uses = 1 category = infantry_weapons } }
+				if = { limit = { FROM = { tag = QDV } } add_tech_bonus = { name = pact_qdn_quiet_visit bonus = 1.0 uses = 1 category = industry } }
+				random = { chance = 33 FROM = { country_event = { id = pact_qdn.46 days = 5 } } }
+			}
+		}
+	}
+	pact_qdn_give_order = {
+		icon = generic_naval
+		targets = { QIM QDV QAD QMD QZK }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_orders check_variable = { pact_order = 0 } FROM = { OR = { AND = { tag = QIM owns_state = 432 } AND = { tag = QDV owns_state = 308 } AND = { tag = QAD owns_state = 340 } AND = { tag = QMD owns_state = 170 } AND = { tag = QZK owns_state = 77 } } } }
+		available = { NOT = { is_in_faction_with = FROM } NOT = { has_truce_with = FROM } has_civil_war = no }
+		cost = 35
+		ai_will_do = { factor = 6 modifier = { factor = 0 has_war = yes } modifier = { factor = 3 FROM = { OR = { tag = QAD tag = QZK } } } }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_order_tt
+			hidden_effect = { pact_qdn_start_order = yes }
+		}
+	}
+	pact_qdn_order_mission = {
+		icon = generic_naval
+		allowed = { tag = QDN }
+		activation = { always = no }
+		available = { custom_trigger_tooltip = { tooltip = pact_qdn_order_need_tt pact_qdn_order_taken = yes } }
+		days_mission_timeout = 300
+		ai_will_do = { factor = 100 }
+		cancel_trigger = { OR = { AND = { check_variable = { pact_order = 1 } QIM = { exists = no } } AND = { check_variable = { pact_order = 2 } QDV = { exists = no } } AND = { check_variable = { pact_order = 4 } QAD = { exists = no } } AND = { check_variable = { pact_order = 5 } QMD = { exists = no } } AND = { check_variable = { pact_order = 6 } QZK = { exists = no } } } }
+		cancel_effect = { hidden_effect = { set_variable = { pact_order = 0 } } }
+		complete_effect = { custom_effect_tooltip = pact_qdn_win_tt hidden_effect = { pact_qdn_order_win = yes } }
+		timeout_effect = { custom_effect_tooltip = pact_qdn_fail_tt hidden_effect = { pact_qdn_order_lose = yes } }
+	}
+	pact_qdn_raid = {
+		icon = generic_human_torpedo
+		targets = { QIM QDV QAD QMD QZK QNR QOT QMK QAR QRS QAB QTS QNS QLP }
+		target_trigger = { FROM = { has_war_with = ROOT } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_raider FROM = { has_war_with = ROOT } }
+		available = { NOT = { has_country_flag = pact_qdn_raid_wait } has_navy_size = { size > 9 } }
+		cost = 30
+		ai_will_do = { factor = 20 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_raid_tt
+			add_equipment_to_stockpile = { type = convoy amount = 12 producer = ROOT }
+			hidden_effect = { set_country_flag = { flag = pact_qdn_raid_wait value = 1 days = 90 } FROM = { add_equipment_to_stockpile = { type = convoy amount = -25 producer = FROM } } }
+		}
+	}
+	pact_qdn_night_march = {
+		icon = generic_military
+		state_target = yes
+		target_root_trigger = { has_country_flag = pact_qdn_marcher has_war = yes }
+		target_trigger = { FROM = { controller = { has_war_with = ROOT } any_neighbor_state = { is_controlled_by = ROOT } } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_marcher }
+		available = { NOT = { has_country_flag = pact_qdn_march_wait } }
+		cost = 40
+		on_map_mode = map_and_decisions_view
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_march_tt
+			hidden_effect = { set_country_flag = { flag = pact_qdn_march_wait value = 1 days = 120 } damage_units = { state = FROM limit = { has_war_with = ROOT } org_damage = 0.30 ratio = yes army = yes } }
+		}
+	}
+	pact_qdn_call_axis = {
+		icon = generic_political_rally
+		targets = { QIM QDV QAD QMD QZK QNR QOT QMK QAR QRS QAB QTS QNS QLP }
+		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
+		allowed = { tag = QDN }
+		visible = { has_country_flag = pact_qdn_axis FROM = { is_in_faction = no is_subject = no } }
+		available = { is_faction_leader = yes NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_qdn_axis_wait } NOT = { has_country_flag = pact_qdn_wrote_@FROM } }
+		cost = 50
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qdn_axis_tt
+			hidden_effect = { set_country_flag = { flag = pact_qdn_axis_wait value = 1 days = 45 } set_country_flag = { flag = pact_qdn_wrote_@FROM value = 1 days = 180 } FROM = { add_popularity = { ideology = fascism popularity = 0.05 } country_event = { id = pact_qdn.31 } } }
+		}
+	}
+}

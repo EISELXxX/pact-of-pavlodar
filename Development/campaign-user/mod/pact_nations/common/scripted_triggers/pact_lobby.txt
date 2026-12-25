@@ -1,0 +1,5 @@
+# Пять стран, у которых лежат части лобби
+pact_big = { OR = { tag = QIM tag = QDV tag = QDN tag = QAD tag = QMD } }
+# Живой игрок. Флаг pact_test_secret нужен только для проверок без людей
+pact_human = { OR = { is_ai = no has_global_flag = pact_test_secret } }
+pact_secret_open = { has_global_flag = pact_secret_done NOT = { has_global_flag = pact_umbrella_guilty } NOT = { has_global_flag = pact_exposed } NOT = { has_global_flag = pact_finished } }

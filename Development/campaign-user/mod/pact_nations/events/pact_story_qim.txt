@@ -1,0 +1,886 @@
+add_namespace = pact_qim
+
+country_event = {
+	id = pact_qim.1
+	title = pact_qim.1.t
+	desc = pact_qim.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.1.o0
+		ai_chance = { factor = 10 }
+		pact_qim_sit_1 = yes
+	}
+	option = {
+		name = pact_qim.1.o1
+		ai_chance = { factor = 15 }
+		pact_qim_sit_2 = yes
+	}
+	option = {
+		name = pact_qim.1.o2
+		ai_chance = { factor = 10 }
+		pact_qim_sit_3 = yes
+	}
+}
+
+country_event = {
+	id = pact_qim.2
+	title = pact_qim.2.t
+	desc = { text = pact_qim.2.d0 trigger = { OR = { check_variable = { pact_skip_2 > 1 } check_variable = { pact_skip_3 > 1 } } NOT = { OR = { has_idea = pact_qim_pc_egor has_country_flag = pact_egor_gone } } NOT = { OR = { has_idea = pact_qim_pc_ruslan has_country_flag = pact_ruslan_gone } } } }
+	desc = { text = pact_qim.2.d1 trigger = { NOT = { OR = { check_variable = { pact_skip_2 > 1 } check_variable = { pact_skip_3 > 1 } } } NOT = { OR = { has_idea = pact_qim_pc_egor has_country_flag = pact_egor_gone } } NOT = { OR = { has_idea = pact_qim_pc_ruslan has_country_flag = pact_ruslan_gone } } } }
+	desc = { text = pact_qim.2.d2 trigger = { OR = { OR = { has_idea = pact_qim_pc_egor has_country_flag = pact_egor_gone } OR = { has_idea = pact_qim_pc_ruslan has_country_flag = pact_ruslan_gone } } } }
+	picture = GFX_report_event_tur_opposition_party
+	is_triggered_only = yes
+	timeout_days = 50
+	trigger = { NOT = { has_idea = pact_qim_three_desks } NOT = { has_idea = pact_qim_eternal_shift } }
+	option = {
+		name = pact_qim.2.o0
+		ai_chance = { factor = 10 modifier = { factor = 0 OR = { AND = { check_variable = { pact_skip_2 > 0 } NOT = { has_idea = pact_qim_pc_egor } NOT = { has_country_flag = pact_egor_gone } } AND = { check_variable = { pact_skip_3 > 0 } NOT = { has_idea = pact_qim_pc_ruslan } NOT = { has_country_flag = pact_ruslan_gone } } } } }
+		pact_qim_sit_1 = yes
+	}
+	option = {
+		name = pact_qim.2.o1
+		trigger = { NOT = { has_idea = pact_qim_pc_egor } NOT = { has_country_flag = pact_egor_gone } }
+		ai_chance = { factor = 10 modifier = { add = 60 check_variable = { pact_skip_2 > 1 } } }
+		pact_qim_sit_2 = yes
+	}
+	option = {
+		name = pact_qim.2.o2
+		trigger = { NOT = { has_idea = pact_qim_pc_ruslan } NOT = { has_country_flag = pact_ruslan_gone } }
+		ai_chance = { factor = 10 modifier = { add = 60 check_variable = { pact_skip_3 > 1 } } }
+		pact_qim_sit_3 = yes
+	}
+}
+
+country_event = {
+	id = pact_qim.3
+	title = pact_qim.3.t
+	desc = pact_qim.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.3.o0
+		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_letter_tt hidden_effect = { QDV = { country_event = { id = pact_qim.4 } } }
+	}
+	option = {
+		name = pact_qim.3.o1
+		trigger = { QDN = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_letter_tt hidden_effect = { QDN = { country_event = { id = pact_qim.4 } } }
+	}
+	option = {
+		name = pact_qim.3.o2
+		trigger = { QAD = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_letter_tt hidden_effect = { QAD = { country_event = { id = pact_qim.4 } } }
+	}
+	option = {
+		name = pact_qim.3.o3
+		trigger = { QMD = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_letter_tt hidden_effect = { QMD = { country_event = { id = pact_qim.4 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.4
+	title = pact_qim.4.t
+	desc = pact_qim.4.d
+	picture = GFX_report_event_michael_letter
+	is_triggered_only = yes
+	timeout_days = 50
+	trigger = { NOT = { has_war_with = FROM } }
+	option = {
+		name = pact_qim.4.o0
+		ai_chance = { factor = 60 }
+		capital_scope = { add_resource = { type = oil amount = 8 } } add_fuel = 5000 set_truce = { target = FROM days = 365 } hidden_effect = { FROM = { country_event = { id = pact_qim.5 days = 1 } } }
+	}
+	option = {
+		name = pact_qim.4.o1
+		ai_chance = { factor = 30 }
+		add_ideas = pact_connected set_truce = { target = FROM days = 365 } hidden_effect = { FROM = { country_event = { id = pact_qim.5 days = 1 } } }
+	}
+	option = {
+		name = pact_qim.4.o2
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05 hidden_effect = { FROM = { country_event = { id = pact_qim.8 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.5
+	title = pact_qim.5.t
+	desc = pact_qim.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.5.o0
+		ai_chance = { factor = 10 }
+		424 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.5.o1
+		ai_chance = { factor = 10 }
+		424 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.8
+	title = pact_qim.8.t
+	desc = pact_qim.8.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.8.o0
+		ai_chance = { factor = 10 }
+		add_fuel = 8000
+	}
+	option = {
+		name = pact_qim.8.o1
+		ai_chance = { factor = 10 }
+		432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } } add_political_power = 40
+	}
+}
+
+country_event = {
+	id = pact_qim.6
+	title = pact_qim.6.t
+	desc = pact_qim.6.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.6.o0
+		ai_chance = { factor = 10 }
+		486 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.6.o1
+		ai_chance = { factor = 10 }
+		486 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.7
+	title = pact_qim.7.t
+	desc = pact_qim.7.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.7.o0
+		ai_chance = { factor = 10 }
+		432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 424 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.7.o1
+		ai_chance = { factor = 10 }
+		465 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 439 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.10
+	title = pact_qim.10.t
+	desc = pact_qim.10.d
+	picture = GFX_report_event_saf_coup
+	is_triggered_only = yes
+	timeout_days = 30
+	trigger = { check_variable = { pact_skip_2 > 2 } has_civil_war = no }
+	option = {
+		name = pact_qim.10.o0
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = pact_qim_revolt_tt hidden_effect = { set_country_flag = pact_egor_gone remove_mission = pact_qim_shift_ends } pact_qim_revolt_egor = yes
+	}
+	option = {
+		name = pact_qim.10.o1
+		ai_chance = { factor = 90 }
+		add_political_power = -50 add_stability = -0.05 pact_qim_sit_2 = yes
+	}
+}
+
+country_event = {
+	id = pact_qim.11
+	title = pact_qim.11.t
+	desc = pact_qim.11.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+	timeout_days = 30
+	trigger = { check_variable = { pact_skip_3 > 2 } has_civil_war = no }
+	option = {
+		name = pact_qim.11.o0
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = pact_qim_revolt_tt hidden_effect = { set_country_flag = pact_ruslan_gone remove_mission = pact_qim_shift_ends } pact_qim_revolt_ruslan = yes
+	}
+	option = {
+		name = pact_qim.11.o1
+		ai_chance = { factor = 90 }
+		add_political_power = -50 add_stability = -0.05 pact_qim_sit_3 = yes
+	}
+}
+
+country_event = {
+	id = pact_qim.12
+	title = pact_qim.12.t
+	desc = pact_qim.12.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.12.o0
+		ai_chance = { factor = 10 }
+		457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.12.o1
+		ai_chance = { factor = 10 }
+		460 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 465 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 439 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.12.o2
+		ai_chance = { factor = 10 }
+		411 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qim.13
+	title = pact_qim.13.t
+	desc = pact_qim.13.d
+	picture = GFX_report_event_gre_diplomacy
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.13.o0
+		trigger = { QAR = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_guest_sent_tt hidden_effect = { QAR = { country_event = { id = pact_qim.15 } } }
+	}
+	option = {
+		name = pact_qim.13.o1
+		trigger = { QMK = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_guest_sent_tt hidden_effect = { QMK = { country_event = { id = pact_qim.15 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.15
+	title = pact_qim.15.t
+	desc = pact_qim.15.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.15.o0
+		ai_chance = { factor = 75 }
+		add_ideas = pact_connected hidden_effect = { FROM = { country_event = { id = pact_qim.16 days = 1 } } }
+	}
+	option = {
+		name = pact_qim.15.o1
+		ai_chance = { factor = 25 }
+		add_war_support = 0.10 hidden_effect = { FROM = { country_event = { id = pact_qim.9 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.16
+	title = pact_qim.16.t
+	desc = pact_qim.16.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.16.o0
+		ai_chance = { factor = 10 }
+		424 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.16.o1
+		ai_chance = { factor = 10 }
+		465 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 424 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.9
+	title = pact_qim.9.t
+	desc = pact_qim.9.d
+	picture = GFX_report_event_polish_romanian_love
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.9.o0
+		ai_chance = { factor = 10 }
+		if = { limit = { FROM = { tag = QAR } } if = { limit = { QAR = { exists = yes } } add_state_claim = 429 add_state_claim = 422 create_wargoal = { type = take_claimed_state target = QAR generator = { 429 422 } } } } else = { if = { limit = { QMK = { exists = yes } } add_state_claim = 428 create_wargoal = { type = take_claimed_state target = QMK generator = { 428 } } } }
+	}
+	option = {
+		name = pact_qim.9.o1
+		ai_chance = { factor = 10 }
+		465 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.14
+	title = pact_qim.14.t
+	desc = pact_qim.14.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	timeout_days = 60
+	trigger = { NOT = { has_country_flag = pact_qim_has_patron } }
+	option = {
+		name = pact_qim.14.o0
+		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_patron_refused } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_patron_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qim.22 } } }
+	}
+	option = {
+		name = pact_qim.14.o1
+		trigger = { QDN = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_patron_refused } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_patron_sent_tt hidden_effect = { QDN = { country_event = { id = pact_qim.22 } } }
+	}
+	option = {
+		name = pact_qim.14.o2
+		trigger = { QAD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_patron_refused } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_patron_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qim.22 } } }
+	}
+	option = {
+		name = pact_qim.14.o3
+		trigger = { QMD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_patron_refused } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_patron_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qim.22 } } }
+	}
+	option = {
+		name = pact_qim.14.o4
+		ai_chance = { factor = 1 }
+		add_political_power = 25 hidden_effect = { country_event = { id = pact_qim.14 days = 60 } }
+	}
+}
+
+country_event = {
+	id = pact_qim.22
+	title = pact_qim.22.t
+	desc = pact_qim.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.22.o0
+		ai_chance = { factor = 90 }
+		set_country_flag = pact_patron custom_effect_tooltip = pact_qim_patron_yes_tt hidden_effect = { FROM = { set_country_flag = pact_qim_has_patron country_event = { id = pact_qim.29 days = 1 } } }
+	}
+	option = {
+		name = pact_qim.22.o1
+		ai_chance = { factor = 10 }
+		set_country_flag = pact_patron_refused add_political_power = 25 hidden_effect = { FROM = { country_event = { id = pact_qim.14 days = 5 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.29
+	title = pact_qim.29.t
+	desc = pact_qim.29.d
+	picture = GFX_report_event_german_advisors_remain
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.29.o0
+		ai_chance = { factor = 10 }
+		432 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.29.o1
+		ai_chance = { factor = 10 }
+		432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } } 432 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.17
+	title = pact_qim.17.t
+	desc = pact_qim.17.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.17.o0
+		trigger = { QAR = { exists = yes } }
+		ai_chance = { factor = 20 }
+		if = { limit = { QAR = { exists = yes } } add_state_claim = 429 add_state_claim = 397 create_wargoal = { type = take_claimed_state target = QAR generator = { 429 397 } } }
+	}
+	option = {
+		name = pact_qim.17.o1
+		trigger = { QMK = { exists = yes } }
+		ai_chance = { factor = 10 }
+		if = { limit = { QMK = { exists = yes } } add_state_claim = 428 add_state_claim = 390 create_wargoal = { type = take_claimed_state target = QMK generator = { 428 390 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.18
+	title = pact_qim.18.t
+	desc = pact_qim.18.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	timeout_days = 30
+	trigger = { has_civil_war = no }
+	option = {
+		name = pact_qim.18.o0
+		ai_chance = { factor = 10 }
+		set_country_flag = pact_egor_gone custom_effect_tooltip = pact_qim_revolt_tt pact_qim_revolt_egor = yes
+	}
+	option = {
+		name = pact_qim.18.o1
+		trigger = { has_political_power > 99 }
+		ai_chance = { factor = 20 }
+		add_political_power = -100 set_country_flag = pact_egor_gone custom_effect_tooltip = pact_qim_revolt_small_tt start_civil_war = { ideology = democratic size = 0.15 states = { 457 } }
+	}
+}
+
+country_event = {
+	id = pact_qim.19
+	title = pact_qim.19.t
+	desc = pact_qim.19.d
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.19.o0
+		ai_chance = { factor = 60 }
+		add_stability = 0.10 add_manpower = 12000 pact_qim_after_war = yes
+	}
+	option = {
+		name = pact_qim.19.o1
+		ai_chance = { factor = 40 }
+		457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } pact_qim_after_war = yes
+	}
+}
+
+country_event = {
+	id = pact_qim.20
+	title = pact_qim.20.t
+	desc = pact_qim.20.d
+	picture = GFX_report_event_spr_republican_old_volunteers
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.20.o0
+		ai_chance = { factor = 10 }
+		457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.20.o1
+		ai_chance = { factor = 10 }
+		411 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 424 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 439 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 460 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 465 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 480 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 486 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.20.o2
+		ai_chance = { factor = 10 }
+		411 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.21
+	title = pact_qim.21.t
+	desc = pact_qim.21.d
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.21.o0
+		trigger = { has_completed_focus = pact_qim_bodyguard }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_guard_tt hidden_effect = { 425 = { create_unit = { division = "name = \"Гвардия Первой Смены\" division_template = \"Личная охрана\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ROOT count = 3 } } }
+	}
+	option = {
+		name = pact_qim.21.o1
+		ai_chance = { factor = 10 }
+		457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } } add_stability = 0.05
+	}
+	option = {
+		name = pact_qim.21.o2
+		ai_chance = { factor = 10 }
+		480 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } } add_equipment_to_stockpile = { type = convoy amount = 25 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qim.23
+	title = pact_qim.23.t
+	desc = pact_qim.23.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.23.o0
+		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 60 }
+		custom_effect_tooltip = pact_qim_ask_card_tt hidden_effect = { QDV = { country_event = { id = pact_qim.31 } } }
+	}
+	option = {
+		name = pact_qim.23.o1
+		trigger = { has_political_power > 74 }
+		ai_chance = { factor = 10 }
+		add_political_power = -75 hidden_effect = { country_event = { id = pact_qim.25 days = 7 } }
+	}
+	option = {
+		name = pact_qim.23.o2
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = pact_qim_slow_card_tt hidden_effect = { country_event = { id = pact_qim.25 days = 150 } }
+	}
+}
+
+country_event = {
+	id = pact_qim.31
+	title = pact_qim.31.t
+	desc = pact_qim.31.d
+	picture = GFX_report_event_finnish_letter
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.31.o0
+		ai_chance = { factor = 60 }
+		add_ideas = pact_connected hidden_effect = { FROM = { country_event = { id = pact_qim.25 days = 5 } } }
+	}
+	option = {
+		name = pact_qim.31.o1
+		ai_chance = { factor = 30 }
+		add_political_power = 75 FROM = { add_political_power = -50 } hidden_effect = { FROM = { country_event = { id = pact_qim.25 days = 5 } } }
+	}
+	option = {
+		name = pact_qim.31.o2
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qim_card bonus = 0.5 uses = 1 category = electronics } hidden_effect = { FROM = { set_country_flag = pact_qim_card_refused country_event = { id = pact_qim.32 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.32
+	title = pact_qim.32.t
+	desc = pact_qim.32.d
+	picture = GFX_report_event_hungary_refused
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.32.o0
+		ai_chance = { factor = 10 }
+		unlock_decision_tooltip = pact_qim_buy_card add_war_support = 0.03
+	}
+	option = {
+		name = pact_qim.32.o1
+		ai_chance = { factor = 10 }
+		unlock_decision_tooltip = pact_qim_buy_card add_political_power = 25
+	}
+}
+
+country_event = {
+	id = pact_qim.25
+	title = pact_qim.25.t
+	desc = pact_qim.25.d
+	picture = GFX_report_event_physics_lab_02
+	is_triggered_only = yes
+	timeout_days = 50
+	trigger = { has_idea = pact_qim_one_pc }
+	option = {
+		name = pact_qim.25.o0
+		ai_chance = { factor = 10 }
+		remove_ideas = pact_qim_one_pc add_tech_bonus = { name = pact_qim_second_pc bonus = 1.0 uses = 2 category = industry }
+	}
+	option = {
+		name = pact_qim.25.o1
+		ai_chance = { factor = 10 }
+		remove_ideas = pact_qim_one_pc add_tech_bonus = { name = pact_qim_second_pc bonus = 1.0 uses = 2 category = infantry_weapons category = artillery }
+	}
+}
+
+country_event = {
+	id = pact_qim.24
+	title = pact_qim.24.t
+	desc = pact_qim.24.d
+	picture = GFX_report_event_FIN_petsamo_mine
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.24.o0
+		ai_chance = { factor = 60 }
+		465 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qim.24.o1
+		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 40 }
+		465 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } } } QDV = { add_tech_bonus = { name = pact_qim_imranium bonus = 1.0 uses = 1 category = artillery } }
+	}
+}
+
+country_event = {
+	id = pact_qim.26
+	title = pact_qim.26.t
+	desc = pact_qim.26.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.26.o0
+		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qim.33 } } }
+	}
+	option = {
+		name = pact_qim.26.o1
+		trigger = { QDN = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QDN = { country_event = { id = pact_qim.33 } } }
+	}
+	option = {
+		name = pact_qim.26.o2
+		trigger = { QAD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qim.33 } } }
+	}
+	option = {
+		name = pact_qim.26.o3
+		trigger = { QMD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qim.33 } } }
+	}
+	option = {
+		name = pact_qim.26.o4
+		ai_chance = { factor = 1 }
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = pact_qim.33
+	title = pact_qim.33.t
+	desc = pact_qim.33.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 50
+	trigger = { NOT = { has_war_with = FROM } }
+	option = {
+		name = pact_qim.33.o0
+		ai_chance = { factor = 60 modifier = { factor = 0 check_variable = { pact_parts > 1 } } }
+		custom_effect_tooltip = pact_qim_chair_yes_tt hidden_effect = { set_country_flag = pact_lent if = { limit = { tag = QDV } FROM = { set_country_flag = pact_borrows_2 } } if = { limit = { tag = QDN } FROM = { set_country_flag = pact_borrows_3 } } if = { limit = { tag = QAD } FROM = { set_country_flag = pact_borrows_4 } } if = { limit = { tag = QMD } FROM = { set_country_flag = pact_borrows_5 } } FROM = { country_event = { id = pact_lobby.43 days = 1 } } }
+	}
+	option = {
+		name = pact_qim.33.o1
+		ai_chance = { factor = 40 }
+		set_country_flag = pact_chair_refused add_political_power = 50 hidden_effect = { FROM = { country_event = { id = pact_qim.26 days = 5 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.27
+	title = pact_qim.27.t
+	desc = pact_qim.27.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.27.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 50
+	}
+	option = {
+		name = pact_qim.27.o1
+		ai_chance = { factor = 10 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qim.28
+	title = pact_qim.28.t
+	desc = pact_qim.28.d
+	picture = GFX_report_event_polish_betrayal
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.28.o0
+		ai_chance = { factor = 60 }
+		add_state_claim = 432 create_wargoal = { type = take_claimed_state target = QIM generator = { 432 } }
+	}
+	option = {
+		name = pact_qim.28.o1
+		ai_chance = { factor = 40 }
+		add_political_power = 120
+	}
+}
+
+country_event = {
+	id = pact_qim.30
+	title = pact_qim.30.t
+	desc = pact_qim.30.d
+	picture = GFX_report_event_FIN_armistice_of_moscow_negotiations
+	is_triggered_only = yes
+	timeout_days = 30
+	trigger = { has_war = yes }
+	option = {
+		name = pact_qim.30.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_table_ask_tt hidden_effect = { random_enemy_country = { limit = { pact_big = yes NOT = { tag = QIM } } country_event = { id = pact_qim.35 } } }
+	}
+	option = {
+		name = pact_qim.30.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qim.35
+	title = pact_qim.35.t
+	desc = pact_qim.35.d
+	picture = GFX_report_event_gre_megali_conference_signing
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.35.o0
+		trigger = { has_war_with = FROM }
+		ai_chance = { factor = 10 }
+		white_peace = FROM set_truce = { target = FROM days = 365 }
+	}
+	option = {
+		name = pact_qim.35.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qim.36
+	title = pact_qim.36.t
+	desc = pact_qim.36.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qim.36.o0
+		trigger = { QDN = { exists = yes controls_state = 267 owns_state = 267 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QDN = { country_event = { id = pact_qim.37 } } }
+	}
+	option = {
+		name = pact_qim.36.o1
+		trigger = { QAD = { exists = yes controls_state = 340 owns_state = 340 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qim.37 } } }
+	}
+	option = {
+		name = pact_qim.36.o2
+		trigger = { QDV = { exists = yes controls_state = 308 owns_state = 308 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qim.37 } } }
+	}
+	option = {
+		name = pact_qim.36.o3
+		trigger = { QMD = { exists = yes controls_state = 170 owns_state = 170 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qim.37 } } }
+	}
+	option = {
+		name = pact_qim.36.o4
+		ai_chance = { factor = 1 }
+		add_political_power = 25 hidden_effect = { country_event = { id = pact_qim.36 days = 60 } }
+	}
+}
+
+country_event = {
+	id = pact_qim.37
+	title = pact_qim.37.t
+	desc = pact_qim.37.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.37.o0
+		ai_chance = { factor = 70 }
+		custom_effect_tooltip = pact_qim_refuse_tt hidden_effect = { pact_qim_fort_part = yes FROM = { country_event = { id = pact_qim.39 } } }
+	}
+	option = {
+		name = pact_qim.37.o1
+		trigger = { NOT = { has_country_flag = pact_lent } NOT = { has_war_with = FROM } }
+		ai_chance = { factor = 30 modifier = { factor = 3 FROM = { num_divisions > 40 } } }
+		custom_effect_tooltip = pact_qim_lend_tt hidden_effect = { pact_qim_lend_to = yes FROM = { country_event = { id = pact_qim.38 } } }
+	}
+}
+
+country_event = {
+	id = pact_qim.38
+	title = pact_qim.38.t
+	desc = pact_qim.38.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.38.o0
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = pact_qim_got_loan_tt
+	}
+}
+
+country_event = {
+	id = pact_qim.39
+	title = pact_qim.39.t
+	desc = pact_qim.39.d
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.39.o0
+		ai_chance = { factor = 80 }
+		pact_qim_refused = yes
+	}
+	option = {
+		name = pact_qim.39.o1
+		ai_chance = { factor = 20 }
+		add_political_power = 75
+	}
+}
+
+country_event = {
+	id = pact_qim.40
+	title = pact_qim.40.t
+	desc = pact_qim.40.d
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.40.o0
+		ai_chance = { factor = 40 }
+		pact_qim_claim_leader = yes
+	}
+	option = {
+		name = pact_qim.40.o1
+		ai_chance = { factor = 60 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = pact_qim.41
+	title = pact_qim.41.t
+	desc = pact_qim.41.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qim.41.o0
+		ai_chance = { factor = 1 }
+		add_war_support = 0.10 add_manpower = 15000
+	}
+}

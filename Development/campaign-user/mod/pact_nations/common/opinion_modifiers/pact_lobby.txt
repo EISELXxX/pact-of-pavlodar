@@ -1,0 +1,3 @@
+opinion_modifiers = {
+	pact_lobby_favor = { value = 60 }
+}

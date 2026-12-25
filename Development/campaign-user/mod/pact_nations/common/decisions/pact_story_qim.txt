@@ -1,0 +1,135 @@
+pact_qim_shifts = {
+	pact_qim_shift_ends = {
+		icon = generic_electricity
+		allowed = { tag = QIM }
+		activation = { always = no }
+		available = { hidden_trigger = { always = no } }
+		days_mission_timeout = 120
+		is_good = yes
+		ai_will_do = { factor = 0 }
+		cancel_trigger = { OR = { has_idea = pact_qim_three_desks has_idea = pact_qim_eternal_shift } }
+		timeout_effect = { country_event = { id = pact_qim.2 } }
+	}
+	pact_qim_mission_egor = {
+		icon = generic_factory
+		allowed = { tag = QIM }
+		activation = { always = no }
+		available = { controls_state = 486 486 = { industrial_complex > 3 } }
+		days_mission_timeout = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = { add_ideas = pact_qim_pc_egor hidden_effect = { set_variable = { pact_skip_2 = 0 } country_event = { id = pact_qim.6 days = 2 } } }
+		timeout_effect = { add_stability = -0.04 custom_effect_tooltip = pact_qim_retry_tt hidden_effect = { set_country_flag = pact_qim_retry_egor } }
+	}
+	pact_qim_mission_ruslan = {
+		icon = generic_train
+		allowed = { tag = QIM }
+		activation = { always = no }
+		available = { controls_state = 460 460 = { infrastructure > 4 } }
+		days_mission_timeout = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = { add_ideas = pact_qim_pc_ruslan hidden_effect = { set_variable = { pact_skip_3 = 0 } country_event = { id = pact_qim.7 days = 2 } } }
+		timeout_effect = { add_stability = -0.04 custom_effect_tooltip = pact_qim_retry_tt hidden_effect = { set_country_flag = pact_qim_retry_ruslan } }
+	}
+	pact_qim_again_egor = {
+		icon = generic_factory
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_retry_egor }
+		cost = 25
+		ai_will_do = { factor = 10 }
+		complete_effect = { hidden_effect = { clr_country_flag = pact_qim_retry_egor } activate_mission = pact_qim_mission_egor }
+	}
+	pact_qim_again_ruslan = {
+		icon = generic_train
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_retry_ruslan }
+		cost = 25
+		ai_will_do = { factor = 10 }
+		complete_effect = { hidden_effect = { clr_country_flag = pact_qim_retry_ruslan } activate_mission = pact_qim_mission_ruslan }
+	}
+	# Давид отказал с видеокартой
+	pact_qim_buy_card = {
+		icon = generic_research
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_card_refused has_idea = pact_qim_one_pc }
+		cost = 75
+		ai_will_do = { factor = 20 }
+		complete_effect = { clr_country_flag = pact_qim_card_refused country_event = { id = pact_qim.25 days = 7 } }
+	}
+	pact_qim_lenses = {
+		icon = generic_research
+		targets = { QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QIM }
+		visible = { has_completed_focus = pact_qim_glass NOT = { has_country_flag = pact_lens_@FROM } }
+		available = { NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_lens_wait } }
+		cost = 35
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			set_country_flag = pact_lens_@FROM
+			set_country_flag = { flag = pact_lens_wait value = 1 days = 180 }
+			add_tech_bonus = { name = pact_qim_lenses bonus = 1.0 uses = 1 category = industry }
+			FROM = { add_tech_bonus = { name = pact_qim_lenses bonus = 1.0 uses = 1 category = radar_tech } }
+		}
+	}
+	# Имраниевая завеса раз в год
+	pact_qim_use_curtain = {
+		icon = generic_operation
+		state_target = yes
+		target_root_trigger = { has_country_flag = pact_qim_curtain has_war = yes }
+		target_trigger = { FROM = { controller = { has_war_with = ROOT } any_neighbor_state = { is_controlled_by = ROOT } } }
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_curtain }
+		available = { NOT = { has_country_flag = pact_qim_curtain_used } }
+		cost = 50
+		on_map_mode = map_and_decisions_view
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			set_country_flag = { flag = pact_qim_curtain_used value = 1 days = 365 }
+			custom_effect_tooltip = pact_qim_curtain_tt
+			hidden_effect = { damage_units = { state = FROM limit = { has_war_with = ROOT } org_damage = 0.34 ratio = yes army = yes } }
+		}
+	}
+	pact_qim_peace_table = {
+		icon = generic_political_discourse
+		targets = { QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes } }
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_medusa FROM = { any_enemy_country = { pact_big = yes NOT = { tag = QIM } } } }
+		available = { NOT = { has_country_flag = pact_qim_table_used } NOT = { has_war_with = FROM } }
+		cost = 50
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_country_flag = { flag = pact_qim_table_used value = 1 days = 365 }
+			custom_effect_tooltip = pact_qim_table_tt
+			hidden_effect = { FROM = { country_event = { id = pact_qim.30 } } }
+		}
+	}
+	pact_qim_betray = {
+		icon = generic_break_treaty
+		allowed = { tag = QIM }
+		visible = { has_country_flag = pact_qim_fine_print }
+		available = { any_other_country = { has_country_flag = pact_patron } }
+		cost = 100
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = pact_qim_betray_tt
+			add_tech_bonus = { name = pact_qim_betray bonus = 1.0 uses = 3 category = industry category = electronics category = infantry_weapons }
+			hidden_effect = {
+				clr_country_flag = pact_qim_fine_print
+				clr_country_flag = pact_lent
+				clr_country_flag = pact_qim_has_patron
+				random_other_country = {
+					limit = { has_country_flag = pact_patron }
+					clr_country_flag = pact_patron
+					clr_country_flag = pact_borrows_1
+					remove_ideas = pact_qim_shared
+					remove_ideas = pact_qim_cheap_oil
+					add_ideas = pact_disconnected
+					country_event = { id = pact_qim.28 }
+				}
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+			}
+		}
+	}
+}

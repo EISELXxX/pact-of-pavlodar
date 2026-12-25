@@ -104,16 +104,25 @@ const Shifts = () => {
     <Wipe c={C.gold} /></AbsoluteFill>;
 };
 const Banner = ({c, children}) => <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, background: c, padding: '26px 110px 40px', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between'}}>{children}</div>;
-// 28–31.  31–34
-const ImranTree = () => <AbsoluteFill style={{background: '#4c1522'}}><Tree k="qim" d={3} from={[14, 3.4, 1]} to={[27, 4, 0.7]} line="#a85a68" box={C.wine} ink={C.bone} />
-  <Banner c={C.gold}><Line size={150} color="#000">50 новых фокусов вместо 99</Line></Banner></AbsoluteFill>;
-const Ways = ({bg, name, k, rows, c}) => { const t = useT();
+// 28–31
+const Ways = ({bg, name, k, rows, c, h: H = 235, step = 0.25}) => { const t = useT();
   return <AbsoluteFill style={{background: bg, padding: '80px 110px', boxSizing: 'border-box'}}><Head k={k} name={name} />
-    <div style={{marginTop: 60}}>{rows.map(([h, b], i) => { const a = go(t, 0.1 + i * 0.25, 0.5);
-      return <div key={h} style={{display: 'flex', alignItems: 'center', gap: 60, height: 235, borderTop: `4px solid ${c}`, transform: `translateX(${(1 - a) * -300}px)`, opacity: a}}>
-        <div style={{width: 960, fontFamily: T, fontWeight: 900, fontSize: 98, lineHeight: 0.95, color: C.bone, whiteSpace: 'nowrap'}}>{h}</div>
+    <div style={{marginTop: 60}}>{rows.map(([h, b, f], i) => { const a = go(t, 0.1 + i * step, 0.5);
+      return <div key={h} style={{display: 'flex', alignItems: 'center', gap: 60, height: H, borderTop: `4px solid ${c}`, transform: `translateX(${(1 - a) * -300}px)`, opacity: a}}>
+        {f && <I s={f} style={{width: 176, height: 112}} />}<div style={{width: f ? 800 : 960, fontFamily: T, fontWeight: 900, fontSize: f ? 90 : 98, lineHeight: 0.95, color: C.bone, whiteSpace: 'nowrap'}}>{h}</div>
         <div style={{flex: 1, fontFamily: B, fontWeight: 500, fontSize: 42, lineHeight: 1.25, color: C.bone}}>{b}</div></div>; })}</div></AbsoluteFill>; };
-// 34–38
+// 31–34: шесть поясов загораются по очереди
+const BELTS = [['Жёлтый', '30 дивизий'], ['Оранжевый', '22 завода'], ['Зелёный', '5000 винтовок'], ['Синий', '60 опыта армии'], ['Красный', 'спарринг с другом'], ['Чёрный', 'большая армия']];
+const Belts = () => { const t = useT();
+  return <AbsoluteFill style={{background: '#1d3a5e', padding: '80px 110px', boxSizing: 'border-box'}}><Head k="QMD" name="Мадияр" />
+    <Line at={0.1} size={168} style={{marginTop: 40}}>Шесть экзаменов на пояс</Line>
+    <div style={{display: 'flex', gap: 24, marginTop: 60}}>{BELTS.map(([n, q], i) => { const at = 0.5 + i * 0.25, on = t > at, s = on ? go(t, at, 0.3, 1.18, 1) : 1;
+      return <div key={n} style={{flex: '1 1 0', minWidth: 0, opacity: go(t, 0.1 + i * 0.05, 0.4)}}><I s={on ? `belt_${i + 1}.png` : `belt_${i + 1}_off.png`} style={{width: '100%', display: 'block', transform: `scale(${s})`}} />
+        <div style={{fontFamily: T, fontWeight: 900, fontSize: 54, lineHeight: 1, marginTop: 22, color: on ? C.gold : '#8fa3b8'}}>{n}</div><div style={{fontFamily: B, fontWeight: 500, fontSize: 32, marginTop: 8, color: C.bone}}>{q}</div></div>; })}</div>
+    <Text at={0.6} size={54} style={{marginTop: 56}}>Каждый пояс учит игре и даёт бонус до конца партии.</Text><Wipe c={C.bone} /></AbsoluteFill>; };
+// 34–36
+const MadTree = () => <AbsoluteFill style={{background: '#13263d'}}><Tree k="qmd" d={2} from={[38, 1.6, 1.05]} to={[37, 3.4, 0.44]} line="#6f8fb3" box="#1d3a5e" ink={C.bone} /><Banner c={C.gold}><Line size={150} color="#000">79 фокусов, четыре дороги</Line></Banner></AbsoluteFill>;
+// 38–42
 const K = [['Уайтхолм', 'четыре верфи'], ['Вельдфьорд', '14 кораблей'], ['Кошачья Гавань', 'береговые форты'], ['Рикхольм', 'хорошие дороги'], ['Порт Монро', '25 конвоев'], ['Кокшетау', 'военный завод'], ['Бухта Белого Флага', 'мир до 1937 года']];
 const ORD = [0, 2, 4, 5];
 const Cantons = () => { const t = useT(), votes = ORD.filter((_, j) => t > 1 + j * 0.5).length;
@@ -125,36 +134,38 @@ const Cantons = () => { const t = useT(), votes = ORD.filter((_, j) => t > 1 + j
     <div style={{display: 'flex', alignItems: 'baseline', gap: 46, marginTop: 44}}><div style={{fontFamily: T, fontWeight: 900, fontSize: 150, lineHeight: 1, color: votes > 3 ? C.gold : C.bone, whiteSpace: 'nowrap'}}>{votes} из 7</div>
       <Text at={2.55} size={54}>Четыре голоса открывают войну, альянсы и новый строй.</Text></div>
     <Wipe c="#7f9296" /></AbsoluteFill>; };
-const DanTree = () => <AbsoluteFill style={{background: '#0e1820'}}><Tree k="qdn" d={2} from={[40, 3.2, 1.05]} to={[30, 5.2, 0.7]} line="#5d7682" box={C.slate} ink={C.bone} /><Banner c={C.bone}><Line size={150} color={C.navy}>58 фокусов, 46 событий</Line></Banner></AbsoluteFill>;
-// 42–46: флаг меняется на первом ударе
+// 42–45: флаг меняется на первом ударе
 const Order = () => { const t = useT(), sw = go(t, 1, 0.5, 0, 100), dark = t > 1;
   return <AbsoluteFill style={{background: dark ? '#121216' : C.navy}}>
     <div style={{position: 'absolute', left: 110, top: 190, width: 1010, height: 640, boxShadow: '0 30px 80px #0009', transform: `scale(${1 + t * 0.012})`}}><div style={{position: 'absolute', inset: 0}}><CatFlag /></div><div style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${100 - sw}% 0 0)`}}><OrderFlag /></div></div>
     <div style={{position: 'absolute', left: 1200, top: 185, width: 640}}><Line size={162}>Приказ</Line><Line at={0.1} size={162}>адмирала</Line>
       <Text at={1.2} size={46} color={C.gold} style={{marginTop: 40}}>Собрание распущено. Голосов больше нет.</Text>
-      <Text at={2} size={46} style={{marginTop: 26}}>Назови город друга и возьми его за 300 дней.</Text></div><Flash at={1} o={0.5} /></AbsoluteFill>; };
-// 46–48
-const VoteShot = () => { const t = useT(); return <AbsoluteFill style={{background: C.blood}}>
-  <div style={{position: 'absolute', left: 110, top: 300, width: 760}}><Line size={120}>Кошка</Line><Line at={0.1} size={120}>воздержалась</Line><Text at={0.4} size={44} style={{marginTop: 34}}>Так выглядит событие в игре</Text></div>
-  <I s="g_vote.png" style={{position: 'absolute', right: 80, top: 160, width: 940, transform: `rotate(${-1.4 + t * 0.4}deg) scale(${go(t, 0, 0.5, 1.12, 1)})`, boxShadow: '0 30px 90px #000a'}} /></AbsoluteFill>; };
-// 48–54: доли фокусов, Имран и Даниял
-const NUM = [['Временные баффы', [70, 0], [80, 0]], ['Постоянные духи', [14, 42], [10, 47]], ['Фокусы с условием', [9, 76], [11, 79]]];
+      <Text at={1.5} size={46} style={{marginTop: 26}}>Назови город друга и возьми его за 300 дней.</Text></div><Flash at={1} o={0.5} /></AbsoluteFill>; };
+// 45–48: у каждого правителя свой бонус
+const LEAD = ['Наука идёт быстрее', 'Шифры и разведка', 'Верфи и флот', 'Танки бьют сильнее', 'Армия быстро учится'];
+const Leaders = () => { const t = useT();
+  return <AbsoluteFill style={{background: C.blood, padding: '80px 110px', boxSizing: 'border-box'}}><Line size={150}>У правителей свои бонусы</Line>
+    <div style={{display: 'flex', gap: 28, marginTop: 50}}>{W.map((k, i) => { const a = go(t, 0.15 + i * 0.12, 0.45);
+      return <div key={k} style={{flex: '1 1 0', opacity: a, transform: `translateY(${(1 - a) * 70}px)`}}><div style={{height: 440, overflow: 'hidden', background: '#000'}}><I s={`p_${k}.png`} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 15%'}} /></div>
+        <div style={{fontFamily: T, fontWeight: 900, fontSize: 74, lineHeight: 1, marginTop: 18, color: C.bone}}>{N[i]}</div><div style={{fontFamily: B, fontWeight: 700, fontSize: 36, lineHeight: 1.15, marginTop: 8, color: C.gold}}>{LEAD[i]}</div></div>; })}</div></AbsoluteFill>; };
+// 48–54: доли фокусов у троих
+const NUM = [['Временные баффы', [70, 0], [80, 0], [74, 0]], ['Постоянные духи', [14, 42], [10, 47], [10, 47]], ['Фокусы с условием', [9, 76], [11, 79], [10, 73]]];
 const Numbers = () => { const t = useT(), Bar = ({v, at, n}) => { const p = go(t, at, 0.9), x = v[0] + (v[1] - v[0]) * p;
-  return <div style={{display: 'flex', alignItems: 'center', height: 74}}><div style={{width: 170, fontFamily: B, fontSize: 38, color: C.bone}}>{n}</div>
-    <div style={{flex: 1, height: 46, position: 'relative', background: '#232323'}}><div style={{position: 'absolute', inset: 0, width: `${v[0]}%`, background: '#5a5a5a'}} /><div style={{position: 'absolute', inset: 0, width: `${x}%`, background: C.gold}} /></div>
-    <div style={{width: 440, textAlign: 'right', fontFamily: T, fontWeight: 900, fontSize: 84, lineHeight: 1, color: C.bone, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}><span style={{color: '#8d8d8d', fontWeight: 800}}>{v[0]}% → </span>{Math.round(x)}%</div></div>; };
-  return <AbsoluteFill style={{background: '#000', padding: '64px 120px', boxSizing: 'border-box'}}><Line size={138}>Теперь фокусы меняют игру</Line>
+  return <div style={{display: 'flex', alignItems: 'center', height: 62}}><div style={{width: 170, fontFamily: B, fontSize: 38, color: C.bone}}>{n}</div>
+    <div style={{flex: 1, height: 40, position: 'relative', background: '#232323'}}><div style={{position: 'absolute', inset: 0, width: `${v[0]}%`, background: '#5a5a5a'}} /><div style={{position: 'absolute', inset: 0, width: `${x}%`, background: C.gold}} /></div>
+    <div style={{width: 440, textAlign: 'right', fontFamily: T, fontWeight: 900, fontSize: 66, lineHeight: 1, color: C.bone, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}><span style={{color: '#8d8d8d', fontWeight: 800}}>{v[0]}% → </span>{Math.round(x)}%</div></div>; };
+  return <AbsoluteFill style={{background: '#000', padding: '50px 120px', boxSizing: 'border-box'}}><Line size={128}>Теперь фокусы меняют игру</Line>
     <Text at={0.3} size={38} color="#a9a9a9" style={{marginTop: 8}}>Доля фокусов в дереве. Серым было, золотым стало.</Text>
-    <div style={{marginTop: 26}}>{NUM.map(([h, a, b], i) => <div key={h} style={{marginBottom: 22, opacity: go(t, 0.4 + i * 1, 0.3)}}><div style={{fontFamily: T, fontWeight: 800, fontSize: 64, lineHeight: 1.05, color: C.bone}}>{h}</div><Bar n="Имран" v={a} at={0.7 + i} /><Bar n="Даниял" v={b} at={0.85 + i} /></div>)}</div></AbsoluteFill>; };
+    <div style={{marginTop: 20}}>{NUM.map(([h, a, b, c], i) => <div key={h} style={{marginBottom: 18, opacity: go(t, 0.4 + i * 1, 0.3)}}><div style={{fontFamily: T, fontWeight: 800, fontSize: 58, lineHeight: 1.05, color: C.bone}}>{h}</div><Bar n="Имран" v={a} at={0.7 + i} /><Bar n="Даниял" v={b} at={0.8 + i} /><Bar n="Мадияр" v={c} at={0.9 + i} /></div>)}</div></AbsoluteFill>; };
 // 54–60
 const End = () => { const t = useT();
   return <AbsoluteFill><Shot s="bg_airfield.jpg" d={6} z={[1.02, 1.12]} dim={0.35} />
     <AbsoluteFill style={{background: 'linear-gradient(transparent 20%, #000 88%)'}} />
-    {t < 3 ? <div style={{position: 'absolute', left: 120, bottom: 110}}><Line size={180}>Имран и Даниял готовы</Line><Text at={0.4} size={56}>Адам, Мадияр и Давид на очереди.</Text></div>
+    {t < 3 ? <div style={{position: 'absolute', left: 120, bottom: 110}}><Line size={180}>Трое готовы</Line><Text at={0.4} size={56}>Имран, Даниял и Мадияр. Адам и Давид на очереди.</Text></div>
       : <div style={{position: 'absolute', left: 120, right: 120, bottom: 100, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end'}}><div><End2 /></div></div>}
     <AbsoluteFill style={{background: '#000', opacity: go(t, 5.5, 0.5)}} /></AbsoluteFill>; };
 const End2 = () => { const t = useT() - 2.9, L = ({a, s, c, children}) => <div style={{fontFamily: T, fontWeight: 900, fontSize: s, lineHeight: 1.05, color: c, opacity: go(t, a, 0.25), whiteSpace: 'nowrap'}}>{children}</div>;
-  return <><L a={0} s={300} c={C.bone}>31 декабря</L><L a={1} s={130} c={C.gold}>Кто закрыл лобби?</L><div style={{fontFamily: B, fontWeight: 700, fontSize: 40, color: C.bone, opacity: go(t, 0.3, 0.3), marginTop: 26}}>PACT OF PAVLODAR</div></>; };
+  return <><L a={0} s={260} c={C.bone}>Заходи в лобби</L><L a={1} s={130} c={C.gold}>Кто его закрыл?</L><div style={{fontFamily: B, fontWeight: 700, fontSize: 40, color: C.bone, opacity: go(t, 0.3, 0.3), marginTop: 26}}>PACT OF PAVLODAR, версия 0.14</div></>; };
 
 // Толчок камеры на каждой склейке, вместе с ударом музыки
 const Punch = ({children}) => { const t = useT(); return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * Math.exp(-t * 8)})`}}>{children}</AbsoluteFill>; };
@@ -163,9 +174,8 @@ export const Promo = () => <AbsoluteFill style={{background: '#000'}}>
   <Audio src={staticFile('music.wav')} />
   <S a={0} b={4}><Lobby /></S><S a={4} b={6}><Slam /></S><S a={6} b={10}><Secret /></S>
   {PARTS.map((p, i) => <S key={i} a={10 + i * 2} b={12 + i * 2}><Part p={p} /></S>)}
-  <S a={20} b={24}><Rule /></S><S a={24} b={28}><Shifts /></S><S a={28} b={31}><ImranTree /></S>
-  <S a={31} b={34}><Ways k="QIM" name="Имран" bg={C.wine} c="#a85a68" rows={[['Федерация трёх домов', 'По компьютеру каждому брату, и все три смены работают сразу'], ['Царство Первой Смены', 'Отобрать ключи и пережить гражданскую войну'], ['Сервер в аренду', 'Выбрать покровителя среди друзей и победить вместе с ним']]} /></S>
-  <S a={34} b={38}><Cantons /></S><S a={38} b={40}><DanTree /></S>
-  <S a={40} b={42}><Ways k="QDN" name="Даниял" bg={C.navy} c="#5d7682" rows={[['Кошка на флаге', 'Лига портов, конституция и суд пяти друзей'], ['Алый зонт', 'Союз с Давидом и мятеж собственной эскадры'], ['Приказ адмирала', 'Распустить собрание и идти за чужими городами']].map(r => r)} /></S>
-  <S a={42} b={46}><Order /></S><S a={46} b={48}><VoteShot /></S><S a={48} b={54}><Numbers /></S><S a={54} b={60}><End /></S>
+  <S a={20} b={24}><Rule /></S><S a={24} b={28}><Shifts /></S><S a={28} b={31}><Ways k="QIM" name="Имран" bg={C.wine} c="#a85a68" rows={[['Федерация трёх домов', 'По компьютеру каждому брату, и все три смены работают сразу'], ['Царство Первой Смены', 'Отобрать ключи и пережить гражданскую войну'], ['Сервер в аренду', 'Выбрать покровителя среди друзей и победить вместе с ним']]} /></S>
+  <S a={31} b={34}><Belts /></S><S a={34} b={36}><MadTree /></S>
+  <S a={36} b={38}><Ways k="QMD" name="Мадияр" bg="#1d3a5e" c="#6f8fb3" h={180} step={0.12} rows={[['Единый зал', 'Вернуться к тренеру и собрать альянс', 'f_pact_qmd_flag_hall.png'], ['Вольная Республика', 'Выборы капитана и наука', 'f_pact_vi_m52.png'], ['Тульская Коммуна', 'Один котёл на всех', 'f_pact_qmd_flag_kettle.png'], ['Протекторат Зала', 'Вызвать соседа на поклон', 'f_pact_vi_m51.png']]} /></S>
+  <S a={38} b={42}><Cantons /></S><S a={42} b={45}><Order /></S><S a={45} b={48}><Leaders /></S><S a={48} b={54}><Numbers /></S><S a={54} b={60}><End /></S>
 </AbsoluteFill>;

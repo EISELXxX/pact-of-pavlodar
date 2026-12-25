@@ -119,12 +119,10 @@ decision('state','transfer','Передать выбранную область 
  activeCountry+' '+selectedState+' '+area+' = { NOT = { is_owned_by = ROOT } } has_war = no',
  'transfer_state = '+area,'',['Передача сразу меняет границу. Выбранная область остаётся отмеченной, но для строительства заново выбери её владельца.','Transfer changes the border immediately. Reselect its new owner before building.'])
 const scenarios=[
- ['brothers','Война братьев','War of the brothers','QIM',200],
  ['sea','Требование Адама к Даниялу','Adam’s demand to Daniyal','QDN',100],
  ['steppe','Первый поход Нурика','Nurik’s first campaign','QRS',110],
  ['taiga','Требование Захара к Ордену','Zakhar’s demand to the Order','QOT',140],
  ['crown','Предложение Максиму','The offer to Maxim','QMK',210],
- ['manti','Мантовая авария','Manti lab accident','QMD',230],
  ['umbrella','Договор Амбреллы','Umbrella contract','QAB',240],
  ['second','Второй поход Нурика','Nurik’s second campaign','QAR',120],
  ['third','Третий поход Нурика','Nurik’s third campaign','QMK',130],

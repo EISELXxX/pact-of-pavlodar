@@ -112,14 +112,15 @@ module.exports = function addEditorActions({add, scope, target, area, other, act
   add('army','spawn_corps','Корпус · 3 дивизии шаблона 1','Corps · three template 1 divisions',spawn(0,3),canSpawn,true)
  }
  for(const [tag,focus,ru,en] of [
-  ['QAD','A43','Адам · Наше море','Adam · Our Sea'],['QIM','I02','Имран · Троецарствие','Imran · Three Kingdoms'],
+  ['QAD','A43','Адам · Наше море','Adam · Our Sea'],['QIM','pact_qim_second_pc','Имран · Собрать второй компьютер','Imran · Second Computer'],
   ['QNR','N05','Нурик · Степная буря','Nurik · Steppe Storm'],['QNR','N08','Нурик · Письмо правителям','Nurik · Letter to the Rulers'],
-  ['QMD','M27','Мадияр · Мантоварка','Madiyar · State Manti Lab'],['QDV','P40','Давид · Конгресс Амбреллы','David · Umbrella Congress'],
+  ['QMD','pact_qmd_pot','Мадияр · Государственная мантоварка','Madiyar · State Manti Lab'],['QDV','P40','Давид · Конгресс Амбреллы','David · Umbrella Congress'],
   ['QOT','T02','Орден · Выдвинуть императора','Order · Nominate the Emperor'],['QZK','Z41','Захар · Перевал','Zakhar · The Pass']
  ]) {
+  const id=focus.startsWith('pact_')?focus:'pact_x_'+focus
   const tree=fs.readFileSync(path.join(campaign,'common/national_focus','pact_'+tag.toLowerCase()+'.txt'),'utf8')
-  if(!new RegExp('\\bid\\s*=\\s*pact_x_'+focus+'\\b').test(tree))throw Error(focus)
-  add('focus','focus_'+focus.toLowerCase(),ru,en,scope(tag,'complete_national_focus = pact_x_'+focus),
-   scope(tag,'exists = yes NOT = { has_completed_focus = pact_x_'+focus+' }'))
+  if(!new RegExp('\\bid\\s*=\\s*'+id+'\\b').test(tree))throw Error(focus)
+  add('focus','focus_'+focus.toLowerCase(),ru,en,scope(tag,'complete_national_focus = '+id),
+   scope(tag,'exists = yes NOT = { has_completed_focus = '+id+' }'))
  }
 }

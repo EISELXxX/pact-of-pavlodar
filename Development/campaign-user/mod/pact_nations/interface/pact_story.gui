@@ -1,17 +1,4 @@
 guiTypes = {
-	containerWindowType = {
-		name = "pact_super_window"
-		position = { x = -330 y = -320 }
-		size = { width = 660 height = 640 }
-		Orientation = center
-		moveable = yes
-		clipping = no
-		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
-		instantTextBoxType = { name = "pact_super_title_box" position = { x = 20 y = 18 } font = "hoi_36header" text = "pact_super_title" maxWidth = 620 maxHeight = 40 format = center }
-		iconType = { name = "pact_super_image" spriteType = "GFX_pact_super_1" position = { x = 20 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "pact_super_text_box" position = { x = 34 y = 424 } font = "hoi_18mbs" text = "pact_super_text" maxWidth = 592 maxHeight = 140 format = left }
-		buttonType = { name = "pact_super_close" position = { x = 220 y = 594 } quadTextureSprite = "GFX_button_221x34" buttonText = "pact_super_button" buttonFont = "hoi_18mbs" clicksound = click_close }
-	}
 	# Панель смен в дереве Имрана
 	containerWindowType = {
 		name = "pact_qim_shift_window"
@@ -73,5 +60,25 @@ guiTypes = {
 		iconType = { name = "pact_belt_icon_6" spriteType = "GFX_pact_belt_6_off" position = { x = 586 y = 44 } pdx_tooltip = "pact_belt_6_tip" }
 		instantTextBoxType = { name = "pact_belt_name_6" position = { x = 578 y = 118 } font = "hoi_16mbs" text = "pact_belt_name_6" maxWidth = 112 maxHeight = 24 format = center }
 		instantTextBoxType = { name = "pact_belts_status" position = { x = 24 y = 152 } font = "hoi_18mbs" context_aware_text = [GetQmdBeltStatus] maxWidth = 652 maxHeight = 74 format = center }
+	}
+	# Гараж Адама в дереве фокусов
+	containerWindowType = {
+		name = "pact_qad_garage_window"
+		position = { x = 0 y = 0 }
+		size = { width = 700 height = 236 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_tiled_plain_bg" }
+		instantTextBoxType = { name = "pact_garage_title" position = { x = 20 y = 8 } font = "hoi_24header" text = "pact_qad_garage_title" maxWidth = 660 maxHeight = 30 format = center }
+		iconType = { name = "pact_garage_icon_1" spriteType = "GFX_pact_garage_1_off" position = { x = 26 y = 42 } pdx_tooltip = "pact_garage_1_tip" }
+		instantTextBoxType = { name = "pact_garage_name_1" position = { x = 26 y = 126 } font = "hoi_18mbs" text = "pact_garage_name_1" maxWidth = 120 maxHeight = 24 format = center }
+		iconType = { name = "pact_garage_icon_2" spriteType = "GFX_pact_garage_2_off" position = { x = 158 y = 42 } pdx_tooltip = "pact_garage_2_tip" }
+		instantTextBoxType = { name = "pact_garage_name_2" position = { x = 158 y = 126 } font = "hoi_18mbs" text = "pact_garage_name_2" maxWidth = 120 maxHeight = 24 format = center }
+		iconType = { name = "pact_garage_icon_3" spriteType = "GFX_pact_garage_3_off" position = { x = 290 y = 42 } pdx_tooltip = "pact_garage_3_tip" }
+		instantTextBoxType = { name = "pact_garage_name_3" position = { x = 290 y = 126 } font = "hoi_18mbs" text = "pact_garage_name_3" maxWidth = 120 maxHeight = 24 format = center }
+		iconType = { name = "pact_garage_icon_4" spriteType = "GFX_pact_garage_4_off" position = { x = 422 y = 42 } pdx_tooltip = "pact_garage_4_tip" }
+		instantTextBoxType = { name = "pact_garage_name_4" position = { x = 422 y = 126 } font = "hoi_18mbs" text = "pact_garage_name_4" maxWidth = 120 maxHeight = 24 format = center }
+		iconType = { name = "pact_garage_icon_5" spriteType = "GFX_pact_garage_5_off" position = { x = 554 y = 42 } pdx_tooltip = "pact_garage_5_tip" }
+		instantTextBoxType = { name = "pact_garage_name_5" position = { x = 554 y = 126 } font = "hoi_18mbs" text = "pact_garage_name_5" maxWidth = 120 maxHeight = 24 format = center }
+		instantTextBoxType = { name = "pact_garage_status" position = { x = 24 y = 156 } font = "hoi_18mbs" context_aware_text = [GetQadGarage] maxWidth = 652 maxHeight = 74 format = center }
 	}
 }

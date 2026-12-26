@@ -6,11 +6,11 @@ set_war_support = 0.34
 set_convoys = 90
 set_politics = { ruling_party = democratic elections_allowed = yes last_election = "1935.1.1" election_frequency = 48 }
 set_popularities = { democratic = 70 neutrality = 10 fascism = 10 communism = 10 }
+recruit_character = QDN_pact_ruler
 recruit_character = pact_iv_leader_d41
 recruit_character = pact_iv_leader_d48
 recruit_character = pact_iv_leader_d49
 recruit_character = pact_iv_leader_d55
-recruit_character = QDN_pact_ruler
 add_ideas = pact_regime_qdn
 recruit_character = pact_vi_leader_d49
 

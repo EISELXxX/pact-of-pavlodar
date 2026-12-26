@@ -1,0 +1,50 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+pact_qar_army = {
+	allowed = { original_tag = QAR }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = mountaineers value = 25 }
+	ai_strategy = { type = role_ratio id = infantry value = 70 }
+	ai_strategy = { type = building_target id = bunker value = 20 }
+	ai_strategy = { type = build_building id = bunker value = 10 }
+}
+pact_qar_hold = {
+	allowed = { original_tag = QAR }
+	enable = { has_war = yes NOT = { has_country_flag = pact_qar_out } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_control country_trigger = { has_war_with = FROM } ratio = 0.0 priority = 90 ordertype = front execution_type = careful execute_order = yes manual_attack = no }
+}
+pact_qar_to_qim = {
+	allowed = { original_tag = QAR }
+	enable = { OR = { has_country_flag = pact_qar_insulted has_country_flag = pact_qar_ready_qim } QIM = { exists = yes } NOT = { has_war_with = QIM } NOT = { is_in_faction_with = QIM } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QIM value = 200 }
+	ai_strategy = { type = prepare_for_war id = QIM value = 300 }
+	ai_strategy = { type = alliance id = QIM value = -500 }
+	ai_strategy = { type = front_unit_request tag = QIM value = 80 }
+}
+pact_qar_vs_qim = {
+	allowed = { original_tag = QAR }
+	enable = { has_war_with = QIM has_country_flag = pact_qar_out }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QIM value = 200 }
+	ai_strategy = { type = front_unit_request tag = QIM value = 150 }
+	ai_strategy = { type = front_control tag = QIM ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+}
+pact_qar_to_qmk = {
+	allowed = { original_tag = QAR }
+	enable = { has_country_flag = pact_qar_ready_qmk QMK = { exists = yes } NOT = { has_war_with = QMK } NOT = { is_in_faction_with = QMK } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QMK value = 200 }
+	ai_strategy = { type = prepare_for_war id = QMK value = 300 }
+	ai_strategy = { type = alliance id = QMK value = -500 }
+	ai_strategy = { type = front_unit_request tag = QMK value = 100 }
+}
+pact_qar_vs_qmk = {
+	allowed = { original_tag = QAR }
+	enable = { has_war_with = QMK }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QMK value = 300 }
+	ai_strategy = { type = front_unit_request tag = QMK value = 200 }
+	ai_strategy = { type = front_control tag = QMK ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+}

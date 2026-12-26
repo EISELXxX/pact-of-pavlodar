@@ -1,0 +1,11 @@
+# Собирает Development/tools/campaign/near_qzk.py. Правь генератор, а не этот файл.
+defined_text = {
+	name = GetStreamState
+	text = { trigger = { exists = no } localization_key = pact_qzk_getstreamstate_0 }
+	text = { trigger = { is_subject = yes } localization_key = pact_qzk_getstreamstate_1 }
+	text = { trigger = { has_idea = pact_qzk_i_quiet } localization_key = pact_qzk_getstreamstate_2 }
+	text = { trigger = { has_country_flag = pact_qzk_bigcoming } localization_key = pact_qzk_getstreamstate_3 }
+	text = { trigger = { has_variable = pact_qzk_order } localization_key = pact_qzk_getstreamstate_4 }
+	text = { trigger = { has_country_flag = pact_qzk_raids_on } localization_key = pact_qzk_getstreamstate_5 }
+	text = { trigger = { always = yes } localization_key = pact_qzk_getstreamstate_6 }
+}

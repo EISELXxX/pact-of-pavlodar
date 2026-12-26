@@ -1,5 +1,4 @@
 # Собрание согласно или уже распущено
 pact_qdn_agreed = { OR = { check_variable = { pact_votes > 3 } has_country_flag = pact_qdn_no_votes } }
-pact_qdn_has_own_part = { OR = { AND = { tag = QIM controls_state = 432 } AND = { tag = QDV controls_state = 308 } AND = { tag = QAD controls_state = 340 } AND = { tag = QMD controls_state = 187 } } }
 # Город из приказа взят
 pact_qdn_order_taken = { OR = { AND = { check_variable = { pact_order = 1 } controls_state = 432 } AND = { check_variable = { pact_order = 2 } controls_state = 308 } AND = { check_variable = { pact_order = 4 } controls_state = 340 } AND = { check_variable = { pact_order = 5 } controls_state = 187 } AND = { check_variable = { pact_order = 6 } controls_state = 39 } } }

@@ -357,7 +357,7 @@ country_event = {
  id = pact_vi.23
  is_triggered_only = yes
  hidden = yes
- immediate = { clr_country_flag = pact_vi_brother_order if = { limit = { has_country_flag = pact_vi_brother_recall } set_country_flag = pact_vi_brothers_restored } else = { if = { limit = { has_country_flag = pact_vi_brother_order_confirmed has_civil_war = no controls_state = 457 NOT = { capital_scope = { state = 457 } } } set_country_flag = pact_vi_brother_split start_civil_war = { ideology = democratic size = 0.18 states = { 457 } } } else = { add_timed_idea = { idea = pact_vi_strike days = 21 } country_event = { id = pact_vi.33 days = 21 } } } }
+ immediate = { clr_country_flag = pact_vi_brother_order if = { limit = { has_country_flag = pact_vi_brother_recall } set_country_flag = pact_vi_brothers_restored } else = { if = { limit = { has_country_flag = pact_vi_brother_order_confirmed has_civil_war = no controls_state = 457 NOT = { capital_scope = { state = 457 } } } set_country_flag = pact_vi_brother_split set_country_flag = pact_egor_gone start_civil_war = { ideology = democratic size = 0.18 states = { 457 } } pact_qim_egor_leads = yes } else = { add_timed_idea = { idea = pact_vi_strike days = 21 } country_event = { id = pact_vi.33 days = 21 } } } }
  trigger = { has_country_flag = pact_vi_brother_order }
 }
 
@@ -365,7 +365,7 @@ country_event = {
  id = pact_vi.24
  is_triggered_only = yes
  hidden = yes
- immediate = { if = { limit = { controls_state = 457 } set_country_flag = pact_vi_second_terminal 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes } } } QDV = { add_timed_idea = { idea = pact_vi_paid_order days = 90 } } } }
+ immediate = { if = { limit = { controls_state = 457 } set_country_flag = pact_vi_second_terminal 457 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4697 } } } QDV = { add_timed_idea = { idea = pact_vi_paid_order days = 90 } } } }
 }
 
 country_event = {

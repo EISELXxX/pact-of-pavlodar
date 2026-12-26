@@ -27,7 +27,7 @@ pact_qmd_pass = {
 	if = { limit = { check_variable = { pact_belt = 3 } } swap_ideas = { remove_idea = pact_qmd_i_belt_2 add_idea = pact_qmd_i_belt_3 } country_event = { id = pact_qmd.43 } }
 	if = { limit = { check_variable = { pact_belt = 4 } } swap_ideas = { remove_idea = pact_qmd_i_belt_3 add_idea = pact_qmd_i_belt_4 } country_event = { id = pact_qmd.44 } }
 	if = { limit = { check_variable = { pact_belt = 5 } } swap_ideas = { remove_idea = pact_qmd_i_belt_4 add_idea = pact_qmd_i_belt_5 } country_event = { id = pact_qmd.45 } }
-	if = { limit = { check_variable = { pact_belt = 6 } } swap_ideas = { remove_idea = pact_qmd_i_belt_5 add_idea = pact_qmd_i_belt_6 } set_country_flag = pact_doubled country_event = { id = pact_qmd.46 } }
+	if = { limit = { check_variable = { pact_belt = 6 } } swap_ideas = { remove_idea = pact_qmd_i_belt_5 add_idea = pact_qmd_i_belt_6 } pact_new_order = yes country_event = { id = pact_qmd.46 } }
 }
 # ===== Новый подопечный сохраняет своего правителя: игра сама меняет ему строй на строй хозяина =====
 pact_restore_ruler = {

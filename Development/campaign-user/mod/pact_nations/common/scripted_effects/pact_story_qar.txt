@@ -1,0 +1,88 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+pact_qar_start = {
+	set_variable = { pact_gates = 7 }
+	add_ideas = pact_qar_i_gates_7
+	build_railway = { level = 3 build_only_on_allied = yes start_state = 481 target_state = 413 } build_railway = { level = 3 build_only_on_allied = yes start_state = 481 target_state = 348 } build_railway = { level = 3 build_only_on_allied = yes start_state = 481 target_state = 383 } build_railway = { level = 3 build_only_on_allied = yes start_state = 481 target_state = 354 } build_railway = { level = 3 build_only_on_allied = yes start_state = 481 target_state = 367 }
+	division_template = { name = "Чёрное Кимоно" is_locked = yes force_allow_recruiting = yes regiments = { mountaineers = { x = 0 y = 0 } mountaineers = { x = 0 y = 1 } mountaineers = { x = 0 y = 2 } mountaineers = { x = 1 y = 0 } mountaineers = { x = 1 y = 1 } mountaineers = { x = 1 y = 2 } mountaineers = { x = 2 y = 0 } mountaineers = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } }
+	354 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } 383 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } 365 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+	440 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } 422 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } 481 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } }
+	367 = { add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+# Скоуп: Арман. Считаем целые ворота
+pact_qar_count = {
+	set_variable = { pact_gates = 0 }
+	if = { limit = { 354 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 383 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 365 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 367 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 440 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 422 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { 481 = { is_controlled_by = QAR } } add_to_variable = { pact_gates = 1 } }
+	if = { limit = { check_variable = { pact_gates > 6 } NOT = { has_idea = pact_qar_i_gates_7 } } remove_ideas = pact_qar_i_gates_5 remove_ideas = pact_qar_i_gates_3 remove_ideas = pact_qar_i_gates_1 add_ideas = pact_qar_i_gates_7 }
+	if = { limit = { check_variable = { pact_gates > 4 } check_variable = { pact_gates < 7 } NOT = { has_idea = pact_qar_i_gates_5 } } remove_ideas = pact_qar_i_gates_7 remove_ideas = pact_qar_i_gates_3 remove_ideas = pact_qar_i_gates_1 add_ideas = pact_qar_i_gates_5 }
+	if = { limit = { check_variable = { pact_gates > 2 } check_variable = { pact_gates < 5 } NOT = { has_idea = pact_qar_i_gates_3 } } remove_ideas = pact_qar_i_gates_7 remove_ideas = pact_qar_i_gates_5 remove_ideas = pact_qar_i_gates_1 add_ideas = pact_qar_i_gates_3 }
+	if = { limit = { check_variable = { pact_gates < 3 } NOT = { has_idea = pact_qar_i_gates_1 } } remove_ideas = pact_qar_i_gates_7 remove_ideas = pact_qar_i_gates_5 remove_ideas = pact_qar_i_gates_3 add_ideas = pact_qar_i_gates_1 }
+}
+# Скоуп: тот, кто взял ворота. Каждые ворота срабатывают один раз
+pact_qar_gate_fell = {
+	add_timed_idea = { idea = pact_qar_i_behind days = 35 }
+	if = { limit = { pact_big = yes NOT = { has_country_flag = pact_qar_saw } } set_country_flag = pact_qar_saw country_event = { id = pact_qar.50 days = 1 } }
+	QAR = {
+		pact_qar_count = yes
+		if = { limit = { has_country_flag = pact_qar_mirror } random_owned_controlled_state = { limit = { pact_qar_gate = yes } create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.7 start_equipment_factor = 1.0" owner = PREV count = 3 } } }
+		else = { random_owned_controlled_state = { limit = { pact_qar_gate = yes } create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	}
+	if = {
+		limit = { NOT = { 481 = { is_controlled_by = QAR } } NOT = { has_global_flag = pact_qar_stand } }
+		set_global_flag = pact_qar_stand
+		QAR = { add_timed_idea = { idea = pact_qar_i_last60 days = 60 } if = { limit = { has_country_flag = pact_qar_eighth } random_owned_controlled_state = { limit = { is_core_of = QAR } create_unit = { division = "name = \"Чёрное Кимоно\" division_template = \"Чёрное Кимоно\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 6 } } } }
+		if = { limit = { pact_big = yes } country_event = { id = pact_qar.51 days = 1 } }
+	}
+}
+pact_qar_week = {
+	pact_qar_count = yes
+	# письма генералов и экзамены
+	if = {
+		limit = { has_country_flag = pact_qar_exams has_war = no is_subject = no NOT = { has_country_flag = pact_qar_rest } any_other_country = { pact_qar_guest = yes NOT = { has_country_flag = pact_qar_seen } } }
+		set_country_flag = { flag = pact_qar_rest value = 1 days = 60 }
+		random_other_country = {
+			limit = { pact_qar_guest = yes NOT = { has_country_flag = pact_qar_seen } }
+			pact_mail = yes set_country_flag = { flag = pact_qar_seen value = 1 days = 330 }
+			random_list = { 1 = { country_event = pact_qar.40 } 1 = { country_event = pact_qar.41 } 1 = { country_event = pact_qar.42 } }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = pact_qar_letters is_subject = no NOT = { has_country_flag = pact_qar_post } any_other_country = { pact_qar_guest = yes NOT = { has_country_flag = pact_qar_wrote } } }
+		set_country_flag = { flag = pact_qar_post value = 1 days = 100 }
+		if = { limit = { any_other_country = { pact_qar_guest = yes has_country_flag = pact_qar_marked NOT = { has_country_flag = pact_qar_wrote } } } random_other_country = { limit = { pact_qar_guest = yes has_country_flag = pact_qar_marked NOT = { has_country_flag = pact_qar_wrote } } pact_mail = yes set_country_flag = { flag = pact_qar_wrote value = 1 days = 500 } country_event = pact_qar.43 } }
+		else = { random_other_country = { limit = { pact_qar_guest = yes NOT = { has_country_flag = pact_qar_wrote } } pact_mail = yes set_country_flag = { flag = pact_qar_wrote value = 1 days = 500 } country_event = pact_qar.43 } }
+	}
+	if = { limit = { date > 1936.10.1 NOT = { has_country_flag = pact_qar_camel } } set_country_flag = pact_qar_camel country_event = pact_qar.2 }
+	# помощь тому, кого загнали в угол
+	if = {
+		limit = { has_country_flag = pact_qar_helps has_war = no is_subject = no num_divisions > 25 NOT = { has_country_flag = pact_qar_sent } any_other_country = { pact_big = yes is_subject = no surrender_progress > 0.15 } }
+		set_country_flag = { flag = pact_qar_sent value = 1 days = 240 }
+		random_other_country = { limit = { pact_big = yes is_subject = no surrender_progress > 0.15 } country_event = { id = pact_qar.46 days = 1 } }
+	}
+}
+pact_qar_daily = {
+	if = { limit = { is_ai = yes has_war = no is_subject = no } pact_qar_ai_war = yes }
+}
+pact_qar_ai_war = {
+	# к Имрану, когда тот занят или когда всё готово
+	if = {
+		limit = { NOT = { has_country_flag = pact_qar_paid } OR = { AND = { has_country_flag = { flag = pact_qar_insulted days > 30 } QIM = { has_war = yes } } has_country_flag = { flag = pact_qar_insulted days > 300 } has_country_flag = { flag = pact_qar_ready_qim days > 20 } } QIM = { pact_can_hit = yes is_neighbor_of = QAR } num_divisions > 26 }
+		set_country_flag = pact_qar_paid clr_country_flag = pact_qar_insulted clr_country_flag = pact_qar_ready_qim set_country_flag = pact_qar_out
+		429 = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 5 } }
+		declare_war_on = { target = QIM type = take_state_focus generator = { 439 457 } }
+		QIM = { country_event = pact_qar.31 }
+		news_event = { id = pact_qar.71 }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qar_ready_qmk days > 20 } QMK = { pact_can_hit = yes } num_divisions > 32 }
+		clr_country_flag = pact_qar_ready_qmk set_country_flag = pact_qar_out
+		354 = { create_unit = { division = "name = \"Чёрное Кимоно\" division_template = \"Чёрное Кимоно\" start_experience_factor = 0.7 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		declare_war_on = { target = QMK type = take_claimed_state generator = { 318 332 333 358 } }
+		news_event = { id = pact_qar.72 }
+	}
+}

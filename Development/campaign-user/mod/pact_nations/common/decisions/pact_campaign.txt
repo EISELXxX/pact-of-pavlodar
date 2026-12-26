@@ -1,0 +1,96 @@
+pact_powers = {
+	pact_server_connect = {
+		icon = generic_electricity
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
+		allowed = { tag = QIM }
+		visible = { has_completed_focus = pact_qim_check_server FROM = { NOT = { has_idea = pact_connected } } }
+		available = { NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_used_1 } }
+		cost = 25
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_1 value = 1 days = 365 } FROM = { remove_ideas = pact_disconnected add_ideas = pact_connected } }
+	}
+	pact_server_cut = {
+		icon = generic_wreckers
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
+		allowed = { tag = QIM }
+		visible = { has_completed_focus = pact_qim_check_server }
+		available = { NOT = { has_country_flag = pact_used_1 } }
+		cost = 50
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_1 value = 1 days = 365 } FROM = { remove_ideas = pact_connected add_timed_idea = { idea = pact_disconnected days = 365 } } }
+	}
+	pact_admin_mute = {
+		icon = generic_arrest
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
+		allowed = { tag = QDV }
+		available = { NOT = { has_country_flag = pact_used_2 } }
+		cost = 50
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_2 value = 1 days = 365 } FROM = { add_timed_idea = { idea = pact_muted days = 90 } } }
+	}
+	pact_admin_kick = {
+		icon = generic_break_treaty
+		target_trigger = { FROM = { exists = yes is_in_faction = yes is_faction_leader = no NOT = { tag = ROOT } } }
+		allowed = { tag = QDV }
+		visible = { FROM = { is_in_faction = yes is_faction_leader = no } }
+		available = { NOT = { has_country_flag = pact_used_2 } }
+		cost = 75
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_2 value = 1 days = 365 } FROM = { leave_faction = yes } }
+	}
+	pact_invite_call = {
+		icon = generic_form_nation
+		targets = { QOT QRS QAB QTS QNS QLP }
+		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
+		allowed = { tag = QDN }
+		visible = { FROM = { is_in_faction = no is_subject = no } }
+		available = { is_subject = no NOT = { has_war_with = FROM } OR = { is_in_faction = no is_faction_leader = yes } NOT = { has_country_flag = pact_used_3 } FROM = { has_war = no } }
+		cost = 75
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_3 value = 1 days = 365 } if = { limit = { is_in_faction = no } create_faction = pact_own_faction } add_to_faction = FROM }
+	}
+	pact_map_draw = {
+		icon = generic_construction
+		targets = { QIM QDV QDN QAD QMD QZK QNR QOT QMK QAR QRS QAB QTS QNS QLP }
+		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
+		allowed = { tag = QAD }
+		available = { NOT = { is_in_faction_with = FROM } NOT = { has_war_with = FROM } NOT = { has_country_flag = pact_used_4 } }
+		cost = 50
+		days_remove = 30
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_4 value = 1 days = 365 } custom_effect_tooltip = pact_map_tt }
+		remove_effect = {
+			if = { limit = { FROM = { tag = QIM owns_state = 432 } } add_state_claim = 432 create_wargoal = { type = take_claimed_state target = FROM generator = { 432 } } }
+			if = { limit = { FROM = { tag = QDV owns_state = 308 } } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = FROM generator = { 308 } } }
+			if = { limit = { FROM = { tag = QDN owns_state = 267 } } add_state_claim = 267 create_wargoal = { type = take_claimed_state target = FROM generator = { 267 } } }
+			if = { limit = { FROM = { tag = QAD owns_state = 340 } } add_state_claim = 340 create_wargoal = { type = take_claimed_state target = FROM generator = { 340 } } }
+			if = { limit = { FROM = { tag = QMD owns_state = 187 } } add_state_claim = 187 create_wargoal = { type = take_claimed_state target = FROM generator = { 187 } } }
+			if = {
+				limit = { FROM = { pact_big = no } }
+				FROM = { random_owned_state = { limit = { OR = { is_coastal = yes any_neighbor_state = { is_owned_by = ROOT } } NOT = { is_capital = yes } } add_claim_by = ROOT } }
+				create_wargoal = { type = take_claimed_state target = FROM }
+			}
+		}
+	}
+	pact_roster_self = {
+		icon = generic_army_support
+		allowed = { tag = QMD }
+		available = { NOT = { has_country_flag = pact_used_5 } }
+		cost = 50
+		ai_will_do = { factor = 5 }
+		complete_effect = { set_country_flag = { flag = pact_used_5 value = 1 days = 365 } pact_send_roster = yes }
+	}
+	pact_roster_friend = {
+		icon = generic_military
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes NOT = { tag = ROOT } } }
+		allowed = { tag = QMD }
+		available = { NOT = { has_country_flag = pact_used_5 } NOT = { has_war_with = FROM } }
+		cost = 25
+		ai_will_do = { factor = 0 }
+		complete_effect = { set_country_flag = { flag = pact_used_5 value = 1 days = 365 } FROM = { pact_send_roster = yes } }
+	}
+}

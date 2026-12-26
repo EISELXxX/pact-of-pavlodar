@@ -1,4 +1,7 @@
 spriteTypes = {
+	spriteType = { name = "GFX_PACT_portrait_QIM_communism" texturefile = "gfx/leaders/PACT/QIM_communism.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QIM_fascism" texturefile = "gfx/leaders/PACT/QIM_fascism.tga" }
+	spriteType = { name = "GFX_PACT_portrait_QDN_communism" texturefile = "gfx/leaders/PACT/QDN_communism.tga" }
 	spriteType = { name = "GFX_PACT_portrait_QIM_i51" texturefile = "gfx/leaders/PACT/QIM_i51.tga" }
 	spriteType = { name = "GFX_PACT_portrait_QIM_i52" texturefile = "gfx/leaders/PACT/QIM_i52.tga" }
 	spriteType = { name = "GFX_PACT_portrait_QDN_d41" texturefile = "gfx/leaders/PACT/QDN_d41.tga" }

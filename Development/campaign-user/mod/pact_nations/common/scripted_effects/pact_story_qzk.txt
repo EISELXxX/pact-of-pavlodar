@@ -1,0 +1,226 @@
+# Собирает Development/tools/campaign/near_qzk.py. Правь генератор, а не этот файл.
+pact_qzk_start = {
+	set_variable = { pact_viewers = 4 }
+	set_variable = { pact_raids = 0 }
+	add_ideas = pact_qzk_i_crowd_1
+	build_railway = { level = 3 build_only_on_allied = yes start_state = 268 target_state = 139 } build_railway = { level = 3 build_only_on_allied = yes start_state = 268 target_state = 163 } build_railway = { level = 3 build_only_on_allied = yes start_state = 268 target_state = 199 } build_railway = { level = 3 build_only_on_allied = yes start_state = 268 target_state = 51 }
+	division_template = { name = "Фанатская дружина" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } artillery_brigade = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } }
+}
+# Большой чат растёт медленнее: иначе миллион набирался к середине 1937
+pact_qzk_grow = {
+	if = { limit = { check_variable = { pact_viewers > 999 } } subtract_from_temp_variable = { pact_grow = 1 } multiply_temp_variable = { pact_grow = 0.6 } add_to_temp_variable = { pact_grow = 1 } }
+	if = { limit = { check_variable = { pact_viewers > 9999 } } subtract_from_temp_variable = { pact_grow = 1 } multiply_temp_variable = { pact_grow = 0.6 } add_to_temp_variable = { pact_grow = 1 } }
+	if = { limit = { check_variable = { pact_viewers > 99999 } } subtract_from_temp_variable = { pact_grow = 1 } multiply_temp_variable = { pact_grow = 0.6 } add_to_temp_variable = { pact_grow = 1 } }
+	multiply_variable = { pact_viewers = pact_grow }
+	pact_qzk_level = yes
+}
+# Дух зависит от числа зрителей
+pact_qzk_level = {
+	clamp_variable = { var = pact_viewers min = 1 max = 2000000 }
+	round_variable = pact_viewers
+	if = { limit = {  check_variable = { pact_viewers < 100 } NOT = { has_idea = pact_qzk_i_crowd_1 } } remove_ideas = pact_qzk_i_crowd_2 remove_ideas = pact_qzk_i_crowd_3 remove_ideas = pact_qzk_i_crowd_4 remove_ideas = pact_qzk_i_crowd_5 remove_ideas = pact_qzk_i_crowd_6 add_ideas = pact_qzk_i_crowd_1 }
+	if = { limit = { check_variable = { pact_viewers > 99 } check_variable = { pact_viewers < 1000 } NOT = { has_idea = pact_qzk_i_crowd_2 } } remove_ideas = pact_qzk_i_crowd_1 remove_ideas = pact_qzk_i_crowd_3 remove_ideas = pact_qzk_i_crowd_4 remove_ideas = pact_qzk_i_crowd_5 remove_ideas = pact_qzk_i_crowd_6 add_ideas = pact_qzk_i_crowd_2 if = { limit = { NOT = { has_country_flag = pact_qzk_was_1 } } set_country_flag = pact_qzk_was_1 capital_scope = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } } }
+	if = { limit = { check_variable = { pact_viewers > 999 } check_variable = { pact_viewers < 10000 } NOT = { has_idea = pact_qzk_i_crowd_3 } } remove_ideas = pact_qzk_i_crowd_1 remove_ideas = pact_qzk_i_crowd_2 remove_ideas = pact_qzk_i_crowd_4 remove_ideas = pact_qzk_i_crowd_5 remove_ideas = pact_qzk_i_crowd_6 add_ideas = pact_qzk_i_crowd_3 if = { limit = { NOT = { has_country_flag = pact_qzk_was_2 } } set_country_flag = pact_qzk_was_2 capital_scope = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } } }
+	if = { limit = { check_variable = { pact_viewers > 9999 } check_variable = { pact_viewers < 100000 } NOT = { has_idea = pact_qzk_i_crowd_4 } } remove_ideas = pact_qzk_i_crowd_1 remove_ideas = pact_qzk_i_crowd_2 remove_ideas = pact_qzk_i_crowd_3 remove_ideas = pact_qzk_i_crowd_5 remove_ideas = pact_qzk_i_crowd_6 add_ideas = pact_qzk_i_crowd_4 if = { limit = { NOT = { has_country_flag = pact_qzk_was_3 } } set_country_flag = pact_qzk_was_3 capital_scope = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 3 } } } }
+	if = { limit = { check_variable = { pact_viewers > 99999 } check_variable = { pact_viewers < 1000000 } NOT = { has_idea = pact_qzk_i_crowd_5 } } remove_ideas = pact_qzk_i_crowd_1 remove_ideas = pact_qzk_i_crowd_2 remove_ideas = pact_qzk_i_crowd_3 remove_ideas = pact_qzk_i_crowd_4 remove_ideas = pact_qzk_i_crowd_6 add_ideas = pact_qzk_i_crowd_5 if = { limit = { NOT = { has_country_flag = pact_qzk_was_4 } } set_country_flag = pact_qzk_was_4 capital_scope = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 3 } } } }
+	if = { limit = { check_variable = { pact_viewers > 999999 } NOT = { has_idea = pact_qzk_i_crowd_6 } } remove_ideas = pact_qzk_i_crowd_1 remove_ideas = pact_qzk_i_crowd_2 remove_ideas = pact_qzk_i_crowd_3 remove_ideas = pact_qzk_i_crowd_4 remove_ideas = pact_qzk_i_crowd_5 add_ideas = pact_qzk_i_crowd_6 if = { limit = { NOT = { has_country_flag = pact_qzk_was_5 } } set_country_flag = pact_qzk_was_5 capital_scope = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 4 } } news_event = { id = pact_qzk.73 } } }
+}
+# Скоуп: игрок. Куда едут: сначала берег и граница с заводами, потом просто берег, потом что найдут
+pact_qzk_pick_state = {
+	clear_variable = pact_raid_state
+	random_owned_controlled_state = { limit = { is_core_of = PREV is_capital = no OR = { is_coastal = yes any_neighbor_state = { is_controlled_by = QZK } } OR = { arms_factory > 0 industrial_complex > 0 dockyard > 0 } } PREV = { set_variable = { pact_raid_state = PREV } } }
+	if = { limit = { NOT = { has_variable = pact_raid_state } } random_owned_controlled_state = { limit = { is_core_of = PREV is_capital = no OR = { is_coastal = yes any_neighbor_state = { is_controlled_by = QZK } } } PREV = { set_variable = { pact_raid_state = PREV } } } }
+	if = { limit = { NOT = { has_variable = pact_raid_state } } random_owned_controlled_state = { PREV = { set_variable = { pact_raid_state = PREV } } } }
+}
+# Скоуп: игрок. Сколько дивизий нужно для отпора
+pact_qzk_count_need = {
+	set_variable = { pact_raid_need = 2 }
+	if = { limit = { QZK = { check_variable = { pact_viewers > 999 } } } add_to_variable = { pact_raid_need = 1 } }
+	if = { limit = { QZK = { check_variable = { pact_viewers > 99999 } } } add_to_variable = { pact_raid_need = 1 } }
+	if = { limit = { QZK = { has_country_flag = pact_qzk_fog } } add_to_variable = { pact_raid_need = 1 } }
+	if = { limit = { has_country_flag = pact_qzk_guard } add_to_variable = { pact_raid_need = -1 } }
+}
+# Скоуп: игрок. Последний день задания
+pact_qzk_raid_end = {
+	QZK = { add_to_variable = { pact_raids = 1 } }
+	if = {
+		limit = { NOT = { QZK = { exists = yes is_subject = no } } }
+	}
+	else_if = {
+		limit = { pact_qzk_held = yes }
+		QZK = { multiply_variable = { pact_viewers = 0.6 } pact_qzk_level = yes add_manpower = -5000 add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 } }
+		country_event = pact_qzk.11
+	}
+	else = {
+		var:pact_raid_state = {
+			damage_building = { type = arms_factory damage = 2 }
+			damage_building = { type = industrial_complex damage = 2 }
+			damage_building = { type = dockyard damage = 1 }
+			damage_building = { type = infrastructure damage = 2 }
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+		if = { limit = { QZK = { has_country_flag = pact_qzk_maps } } add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 } add_equipment_to_stockpile = { type = artillery_equipment amount = -60 } }
+		add_war_support = -0.03
+		QZK = { set_temp_variable = { pact_grow = 2 } pact_qzk_grow = yes add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT } army_experience = 10 }
+		every_other_country = { limit = { has_country_flag = pact_qzk_friend } add_equipment_to_stockpile = { type = infantry_equipment amount = 400 } add_political_power = 15 }
+		country_event = pact_qzk.12
+	}
+}
+# Раз в неделю: скука, набеги, большой набег
+pact_qzk_week = {
+	if = { limit = { NOT = { has_country_flag = pact_qzk_moon } } set_country_flag = { flag = pact_qzk_moon value = 1 days = 30 }
+		if = { limit = { OR = { has_war = yes has_completed_focus = pact_qzk_forever } } set_temp_variable = { pact_grow = 1.12 } pact_qzk_grow = yes }
+		else = { multiply_variable = { pact_viewers = 0.95 } }
+		pact_qzk_level = yes
+	}
+	if = {
+		limit = { has_country_flag = pact_qzk_raids_on is_subject = no NOT = { has_country_flag = pact_qzk_rest } }
+		set_country_flag = { flag = pact_qzk_rest value = 1 days = 45 }
+		if = { limit = { has_country_flag = pact_qzk_often } set_country_flag = { flag = pact_qzk_rest value = 1 days = 30 } }
+		if = { limit = { has_variable = pact_qzk_order var:pact_qzk_order = { pact_qzk_prey = yes } } var:pact_qzk_order = { pact_qzk_pick_state = yes pact_qzk_count_need = yes pact_mail = yes set_country_flag = { flag = pact_qzk_was value = 1 days = 100 } country_event = pact_qzk.10 } clear_variable = pact_qzk_order }
+		else_if = { limit = { any_other_country = { pact_qzk_prey = yes NOT = { has_country_flag = pact_qzk_was } } } random_other_country = { limit = { pact_qzk_prey = yes NOT = { has_country_flag = pact_qzk_was } } pact_qzk_pick_state = yes pact_qzk_count_need = yes pact_mail = yes set_country_flag = { flag = pact_qzk_was value = 1 days = 100 } country_event = pact_qzk.10 } }
+		else = { random_other_country = { limit = { pact_qzk_prey = yes } pact_qzk_pick_state = yes pact_qzk_count_need = yes pact_mail = yes set_country_flag = { flag = pact_qzk_was value = 1 days = 100 } country_event = pact_qzk.10 } }
+	}
+	if = { limit = { has_variable = pact_qzk_order NOT = { var:pact_qzk_order = { exists = yes is_subject = no NOT = { has_war_with = QZK } } } } clear_variable = pact_qzk_order }
+	# большой набег
+	if = {
+		limit = { has_country_flag = pact_qzk_bigs_on is_ai = yes has_war = no is_subject = no num_divisions > 45 check_variable = { pact_viewers > 4999 } NOT = { has_country_flag = pact_qzk_bigrest } NOT = { has_country_flag = pact_qzk_bigcoming } NOT = { has_country_flag = pact_qzk_ready_school } NOT = { has_country_flag = pact_qzk_ready_lab } NOT = { has_country_flag = pact_qzk_ready_math } }
+		if = { limit = { any_other_country = { pact_qzk_prey = yes pact_can_hit = yes has_war = yes NOT = { has_country_flag = pact_qzk_bigwas } } } random_other_country = { limit = { pact_qzk_prey = yes pact_can_hit = yes has_war = yes NOT = { has_country_flag = pact_qzk_bigwas } } pact_qzk_big_call = yes } }
+		else_if = { limit = { any_other_country = { pact_qzk_prey = yes pact_can_hit = yes NOT = { has_country_flag = pact_qzk_bigwas } } } random_other_country = { limit = { pact_qzk_prey = yes pact_can_hit = yes NOT = { has_country_flag = pact_qzk_bigwas } } pact_qzk_big_call = yes } }
+	}
+	# большой набег: вторая смена, развязка, уборка
+	if = {
+		limit = { has_country_flag = pact_qzk_bigwar has_variable = pact_big_target }
+		if = {
+			limit = { NOT = { var:pact_big_target = { has_war_with = QZK } } }
+			clr_country_flag = pact_qzk_bigwar clr_country_flag = pact_qzk_second clr_country_flag = pact_qzk_bigask clear_variable = pact_big_target
+			if = { limit = { has_idea = pact_qzk_i_land } remove_ideas = pact_qzk_i_land }
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = pact_qzk_bigask } OR = { has_country_flag = { flag = pact_qzk_bigwar days > 74 } AND = { has_country_flag = { flag = pact_qzk_bigwar days > 20 } var:pact_big_target = { surrender_progress > 0.35 } } } }
+			set_country_flag = { flag = pact_qzk_bigask value = 1 days = 75 }
+			var:pact_big_target = { if = { limit = { pact_qzk_on_land = yes } country_event = pact_qzk.33 } else = { country_event = pact_qzk.32 } }
+		}
+		else_if = {
+			limit = { has_country_flag = { flag = pact_qzk_bigwar days > 24 } NOT = { has_country_flag = pact_qzk_second } var:pact_big_target = { pact_qzk_on_land = yes } }
+			set_country_flag = pact_qzk_second
+			var:pact_big_target = {
+				if = { limit = { any_owned_state = { is_controlled_by = QZK is_coastal = yes } } random_owned_state = { limit = { is_controlled_by = QZK is_coastal = yes } create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 4 allow_spawning_on_enemy_provs = yes } } }
+				else = { var:pact_raid_state = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 4 allow_spawning_on_enemy_provs = yes } } }
+			}
+		}
+	}
+}
+# Скоуп: цель большого набега
+pact_qzk_big_call = {
+	pact_mail = yes pact_qzk_pick_state = yes pact_qzk_count_need = yes
+	add_to_variable = { pact_raid_need = 2 } clamp_variable = { var = pact_raid_need min = 1 max = 6 }
+	set_country_flag = { flag = pact_qzk_bigwas value = 1 days = 700 }
+	QZK = { set_variable = { pact_big_target = PREV } set_country_flag = pact_qzk_bigcoming set_country_flag = { flag = pact_qzk_bigrest value = 1 days = 230 } }
+	country_event = pact_qzk.30
+}
+pact_qzk_daily = {
+	if = { limit = { is_ai = yes has_war = no is_subject = no } pact_qzk_ai_war = yes }
+	if = { limit = { has_country_flag = { flag = pact_qzk_bigcoming days > 21 } } pact_qzk_big_go = yes }
+	if = { limit = { has_war_with = QOT has_country_flag = pact_qzk_dojo } pact_qzk_dojo_end = yes }
+}
+pact_qzk_big_go = {
+	clr_country_flag = pact_qzk_bigcoming
+	if = {
+		limit = { var:pact_big_target = { pact_can_hit = yes } }
+		set_country_flag = pact_qzk_bigwar
+		add_timed_idea = { idea = pact_qzk_i_raid days = 75 }
+		add_timed_idea = { idea = pact_qzk_i_land days = 75 }
+		var:pact_big_target = {
+			if = { limit = { pact_qzk_held = yes } set_country_flag = { flag = pact_qzk_port_held value = 1 days = 60 } }
+			else = { clr_country_flag = pact_qzk_port_held }
+			QZK = { declare_war_on = { target = PREV type = annex_everything } }
+			if = { limit = { NOT = { has_country_flag = pact_qzk_port_held } } var:pact_raid_state = { set_state_controller_to = QZK } }
+			# чем больше чат, тем больше ладей
+			if = { limit = { QZK = { check_variable = { pact_viewers > 99999 } } } var:pact_raid_state = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 11 allow_spawning_on_enemy_provs = yes } } }
+			else_if = { limit = { QZK = { check_variable = { pact_viewers > 9999 } } } var:pact_raid_state = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 9 allow_spawning_on_enemy_provs = yes } } }
+			else = { var:pact_raid_state = { create_unit = { division = "name = \"Фанатская дружина\" division_template = \"Фанатская дружина\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 7 allow_spawning_on_enemy_provs = yes } } }
+			country_event = pact_qzk.31
+		}
+		set_temp_variable = { pact_grow = 1.5 } pact_qzk_grow = yes
+	}
+}
+# Скоуп: игрок. Что варвары увозят, если их не сбросили
+pact_qzk_loot = {
+	set_temp_variable = { pact_took = 0 }
+	every_owned_state = {
+		limit = { OR = { is_controlled_by = QZK QZK = { divisions_in_state = { state = PREV size > 0 } } } OR = { arms_factory > 0 industrial_complex > 0 } }
+		if = { limit = { check_variable = { pact_took < 4 } arms_factory > 0 } remove_building = { type = arms_factory level = 1 } add_to_temp_variable = { pact_took = 1 } }
+		else_if = { limit = { check_variable = { pact_took < 4 } } remove_building = { type = industrial_complex level = 1 } add_to_temp_variable = { pact_took = 1 } }
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -5000 }
+	add_equipment_to_stockpile = { type = support_equipment amount = -200 }
+	add_stability = -0.05
+	QZK = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ROOT }
+		set_temp_variable = { pact_grow = 1.6 } pact_qzk_grow = yes
+		random_owned_controlled_state = { limit = { is_core_of = PREV } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+	}
+}
+# ===== Войны по плану =====
+pact_qzk_ai_war = {
+	if = {
+		limit = { has_country_flag = { flag = pact_qzk_ready_dojo days > 14 } QOT = { pact_can_hit = yes } }
+		clr_country_flag = pact_qzk_ready_dojo set_country_flag = pact_qzk_dojo
+		add_timed_idea = { idea = pact_qzk_i_raid days = 100 }
+		139 = { create_unit = { division = "name = \"Дружина Кедра\" division_template = \"Дружина Кедра\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+		declare_war_on = { target = QOT type = take_claimed_state generator = { 137 179 150 211 } }
+		179 = { if = { limit = { is_owned_by = QOT } create_unit = { division = "name = \"Дружина Кедра\" division_template = \"Дружина Кедра\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QZK count = 3 allow_spawning_on_enemy_provs = yes } } }
+		news_event = { id = pact_qzk.70 }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qzk_ready_school days > 20 } QNS = { pact_can_hit = yes } num_divisions > 45 }
+		clr_country_flag = pact_qzk_ready_school
+		add_timed_idea = { idea = pact_qzk_i_raid days = 100 }
+		206 = { create_unit = { division = "name = \"Дружина Кедра\" division_template = \"Дружина Кедра\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		declare_war_on = { target = QNS type = annex_everything }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qzk_ready_lab days > 20 } QTS = { pact_can_hit = yes } num_divisions > 45 }
+		clr_country_flag = pact_qzk_ready_lab
+		add_timed_idea = { idea = pact_qzk_i_raid days = 100 }
+		declare_war_on = { target = QTS type = annex_everything }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qzk_ready_math days > 45 } QDV = { pact_can_hit = yes is_neighbor_of = QZK } }
+		clr_country_flag = pact_qzk_ready_math
+		add_timed_idea = { idea = pact_qzk_i_raid days = 100 }
+		declare_war_on = { target = QDV type = annex_everything }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qzk_ready_nurik days > 20 } QNR = { pact_can_hit = yes is_neighbor_of = QZK } }
+		clr_country_flag = pact_qzk_ready_nurik
+		declare_war_on = { target = QNR type = annex_everything }
+		news_event = { id = pact_qzk.74 }
+	}
+}
+# Чем кончается война с Орденом: четыре любые области Ордена, и он сломан
+pact_qzk_dojo_end = {
+	set_temp_variable = { pact_took = 0 }
+	every_controlled_state = { limit = { is_owned_by = QOT } add_to_temp_variable = { pact_took = 1 } }
+	if = {
+		limit = { has_country_flag = { flag = pact_qzk_dojo days > 45 } OR = { check_variable = { pact_took > 3 } QOT = { surrender_progress > 0.45 } } }
+		clr_country_flag = pact_qzk_dojo set_country_flag = pact_qzk_dojo_won set_global_flag = pact_order_broken
+		every_controlled_state = { limit = { is_owned_by = QOT is_capital = no } ROOT = { transfer_state = PREV } }
+		if = { limit = { 137 = { is_owned_by = QOT } } transfer_state = 137 }
+		every_enemy_country = { limit = { OR = { tag = QOT AND = { OR = { is_in_faction_with = QOT is_subject_of = QOT } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 700 } } }
+		QOT = { add_ideas = pact_qzk_i_broken }
+		remove_ideas = pact_qzk_i_raid
+		set_temp_variable = { pact_grow = 3 } pact_qzk_grow = yes
+		news_event = { id = pact_qzk.71 }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qzk_dojo days > 260 } }
+		clr_country_flag = pact_qzk_dojo set_country_flag = pact_qzk_dojo_lost
+		if = { limit = { controls_state = 137 137 = { is_owned_by = QOT } } transfer_state = 137 }
+		every_enemy_country = { limit = { OR = { tag = QOT AND = { OR = { is_in_faction_with = QOT is_subject_of = QOT } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 600 } } }
+		multiply_variable = { pact_viewers = 0.5 } pact_qzk_level = yes
+		news_event = { id = pact_qzk.72 }
+	}
+}

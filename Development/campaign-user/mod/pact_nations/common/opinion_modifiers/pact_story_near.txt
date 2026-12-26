@@ -1,0 +1,8 @@
+# Собирает Development/tools/campaign/near_core.py
+opinion_modifiers = {
+	pact_qzk_gang = { value = -40 days = 700 }
+	pact_qar_lesson_op = { value = -30 days = 700 }
+	pact_qar_balm = { value = 60 days = 700 }
+	pact_qmk_debt = { value = -60 days = 700 }
+	pact_qmk_paid = { value = 50 days = 700 }
+}

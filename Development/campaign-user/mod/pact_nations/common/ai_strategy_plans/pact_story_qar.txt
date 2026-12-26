@@ -1,0 +1,19 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+pact_qar_order_a = {
+	name = "pact_qar a"
+	desc = ""
+	allowed = { original_tag = QAR }
+	enable = { has_country_flag = pact_path_a }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qar_chest pact_qar_coach pact_qar_first pact_qar_madi pact_qar_exam pact_qar_seven pact_qar_laugh pact_qar_percent pact_qar_south pact_qar_visit pact_qar_keys pact_qar_moat pact_qar_echo pact_qar_throne pact_qar_law pact_qar_oasis pact_qar_tea pact_qar_rocks pact_qar_stick pact_qar_breath pact_qar_guard pact_qar_trap pact_qar_kick pact_qar_carpets pact_qar_caravan pact_qar_cadets pact_qar_forge pact_qar_mirror pact_qar_door pact_qar_noone pact_qar_pupil pact_qar_silk pact_qar_harbor pact_qar_house pact_qar_eighth }
+	weight = { factor = 1.0 }
+}
+pact_qar_order_b = {
+	name = "pact_qar b"
+	desc = ""
+	allowed = { original_tag = QAR }
+	enable = { has_country_flag = pact_path_b }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qar_chest pact_qar_coach pact_qar_first pact_qar_madi pact_qar_exam pact_qar_seven pact_qar_laugh pact_qar_percent pact_qar_south pact_qar_visit pact_qar_keys pact_qar_moat pact_qar_echo pact_qar_lord pact_qar_belt pact_qar_fifth pact_qar_order pact_qar_rocks pact_qar_stick pact_qar_breath pact_qar_guard pact_qar_trap pact_qar_kick pact_qar_carpets pact_qar_caravan pact_qar_cadets pact_qar_forge pact_qar_mirror pact_qar_lion pact_qar_door pact_qar_noone pact_qar_pupil pact_qar_silk pact_qar_harbor pact_qar_house pact_qar_eighth }
+	weight = { factor = 1.0 }
+}

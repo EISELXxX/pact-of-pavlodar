@@ -1,0 +1,19 @@
+# Собирает Development/tools/campaign/near_qzk.py. Правь генератор, а не этот файл.
+pact_qzk_order_a = {
+	name = "pact_qzk a"
+	desc = ""
+	allowed = { original_tag = QZK }
+	enable = { has_country_flag = pact_path_a }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qzk_air pact_qzk_boats pact_qzk_look pact_qzk_council pact_qzk_ex pact_qzk_four pact_qzk_fan pact_qzk_dojo pact_qzk_saw pact_qzk_map pact_qzk_fog pact_qzk_axe pact_qzk_pass pact_qzk_chat pact_qzk_bear pact_qzk_felt pact_qzk_squad pact_qzk_sawmill pact_qzk_novosib pact_qzk_barnaul pact_qzk_river pact_qzk_pilik pact_qzk_frost pact_qzk_grandpa pact_qzk_forever pact_qzk_nonstop pact_qzk_sea pact_qzk_debts pact_qzk_tower pact_qzk_fans pact_qzk_ban pact_qzk_dual pact_qzk_bath pact_qzk_express pact_qzk_dreams pact_qzk_nurik pact_qzk_million }
+	weight = { factor = 1.0 }
+}
+pact_qzk_order_b = {
+	name = "pact_qzk b"
+	desc = ""
+	allowed = { original_tag = QZK }
+	enable = { has_country_flag = pact_path_b }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qzk_air pact_qzk_boats pact_qzk_look pact_qzk_council pact_qzk_ex pact_qzk_four pact_qzk_fan pact_qzk_dojo pact_qzk_saw pact_qzk_map pact_qzk_fog pact_qzk_axe pact_qzk_pass pact_qzk_chat pact_qzk_bear pact_qzk_felt pact_qzk_squad pact_qzk_sawmill pact_qzk_novosib pact_qzk_barnaul pact_qzk_river pact_qzk_pilik pact_qzk_frost pact_qzk_grandpa pact_qzk_tsar pact_qzk_school pact_qzk_lab pact_qzk_math pact_qzk_debts pact_qzk_tower pact_qzk_fans pact_qzk_ban pact_qzk_dual pact_qzk_bath pact_qzk_express pact_qzk_dreams pact_qzk_nurik pact_qzk_crown }
+	weight = { factor = 1.0 }
+}

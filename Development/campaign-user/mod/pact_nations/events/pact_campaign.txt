@@ -1,0 +1,641 @@
+add_namespace = pact_campaign
+
+country_event = {
+	id = pact_campaign.1
+	title = pact_campaign.1.t
+	desc = pact_campaign.1.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.1.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_campaign_tt
+	}
+}
+
+country_event = {
+	id = pact_campaign.11
+	title = pact_campaign.11.t
+	desc = pact_campaign.11.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.11.o0
+		ai_chance = { factor = 10 }
+		425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.11.o1
+		ai_chance = { factor = 10 }
+		425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.12
+	title = pact_campaign.12.t
+	desc = pact_campaign.12.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.12.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 400 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.12.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.13
+	title = pact_campaign.13.t
+	desc = pact_campaign.13.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.13.o0
+		ai_chance = { factor = 10 }
+		481 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 464 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 365 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 354 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.13.o1
+		ai_chance = { factor = 10 }
+		425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.14
+	title = pact_campaign.14.t
+	desc = pact_campaign.14.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.14.o0
+		ai_chance = { factor = 10 }
+		385 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.14.o1
+		ai_chance = { factor = 10 }
+		385 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.15
+	title = pact_campaign.15.t
+	desc = pact_campaign.15.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.15.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.10
+	}
+	option = {
+		name = pact_campaign.15.o1
+		ai_chance = { factor = 10 }
+		army_experience = 60 add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.16
+	title = pact_campaign.16.t
+	desc = pact_campaign.16.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.16.o0
+		ai_chance = { factor = 10 }
+		425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 5 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.16.o1
+		ai_chance = { factor = 10 }
+		425 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = arms_factory level = 5 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.2
+	title = pact_campaign.2.t
+	desc = pact_campaign.2.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.2.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_campaign_tt
+	}
+}
+
+country_event = {
+	id = pact_campaign.21
+	title = pact_campaign.21.t
+	desc = pact_campaign.21.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.21.o0
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 2 category = electronics } add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 2 category = industry }
+	}
+	option = {
+		name = pact_campaign.21.o1
+		ai_chance = { factor = 10 }
+		381 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.22
+	title = pact_campaign.22.t
+	desc = pact_campaign.22.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.22.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 400 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.22.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.23
+	title = pact_campaign.23.t
+	desc = pact_campaign.23.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.23.o0
+		ai_chance = { factor = 10 }
+		222 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 241 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 264 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 307 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.23.o1
+		ai_chance = { factor = 10 }
+		381 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.24
+	title = pact_campaign.24.t
+	desc = pact_campaign.24.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.24.o0
+		ai_chance = { factor = 10 }
+		105 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 218 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 60 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 57 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.24.o1
+		ai_chance = { factor = 10 }
+		381 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.25
+	title = pact_campaign.25.t
+	desc = pact_campaign.25.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.25.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.10
+	}
+	option = {
+		name = pact_campaign.25.o1
+		ai_chance = { factor = 10 }
+		army_experience = 60 add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.26
+	title = pact_campaign.26.t
+	desc = pact_campaign.26.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.26.o0
+		ai_chance = { factor = 10 }
+		381 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 5 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.26.o1
+		ai_chance = { factor = 10 }
+		381 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = arms_factory level = 5 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.3
+	title = pact_campaign.3.t
+	desc = pact_campaign.3.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.3.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_campaign_tt
+	}
+}
+
+country_event = {
+	id = pact_campaign.31
+	title = pact_campaign.31.t
+	desc = pact_campaign.31.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.31.o0
+		ai_chance = { factor = 10 }
+		26 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.31.o1
+		ai_chance = { factor = 10 }
+		205 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.32
+	title = pact_campaign.32.t
+	desc = pact_campaign.32.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.32.o0
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 2 category = marine_tech } add_equipment_to_stockpile = { type = convoy amount = 40 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.32.o1
+		ai_chance = { factor = 10 }
+		267 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } 213 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.33
+	title = pact_campaign.33.t
+	desc = pact_campaign.33.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.33.o0
+		ai_chance = { factor = 10 }
+		244 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 244 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	}
+	option = {
+		name = pact_campaign.33.o1
+		ai_chance = { factor = 10 }
+		244 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.34
+	title = pact_campaign.34.t
+	desc = pact_campaign.34.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.34.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.34.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 2 category = naval_equipment } add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 1 category = industry }
+	}
+}
+
+country_event = {
+	id = pact_campaign.35
+	title = pact_campaign.35.t
+	desc = pact_campaign.35.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.35.o0
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 304 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 340 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 244 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.35.o1
+		ai_chance = { factor = 10 }
+		205 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.36
+	title = pact_campaign.36.t
+	desc = pact_campaign.36.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.36.o0
+		ai_chance = { factor = 10 }
+		205 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 5 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.36.o1
+		ai_chance = { factor = 10 }
+		26 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = dockyard level = 5 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.4
+	title = pact_campaign.4.t
+	desc = pact_campaign.4.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.4.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_campaign_tt
+	}
+}
+
+country_event = {
+	id = pact_campaign.41
+	title = pact_campaign.41.t
+	desc = pact_campaign.41.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.41.o0
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 3 category = armor }
+	}
+	option = {
+		name = pact_campaign.41.o1
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.42
+	title = pact_campaign.42.t
+	desc = pact_campaign.42.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.42.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 500 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.42.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.43
+	title = pact_campaign.43.t
+	desc = pact_campaign.43.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.43.o0
+		ai_chance = { factor = 10 }
+		213 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 3 instant_build = yes } } } army_experience = 30
+	}
+	option = {
+		name = pact_campaign.43.o1
+		ai_chance = { factor = 10 }
+		213 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.44
+	title = pact_campaign.44.t
+	desc = pact_campaign.44.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.44.o0
+		ai_chance = { factor = 10 }
+		205 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 267 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 213 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 26 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.44.o1
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.45
+	title = pact_campaign.45.t
+	desc = pact_campaign.45.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.45.o0
+		ai_chance = { factor = 10 }
+		375 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 279 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 353 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 328 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.45.o1
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.46
+	title = pact_campaign.46.t
+	desc = pact_campaign.46.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.46.o0
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 5 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.46.o1
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = arms_factory level = 5 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_campaign.5
+	title = pact_campaign.5.t
+	desc = pact_campaign.5.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.5.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_campaign_tt
+	}
+}
+
+country_event = {
+	id = pact_campaign.51
+	title = pact_campaign.51.t
+	desc = pact_campaign.51.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.51.o0
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.51.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT } add_manpower = 15000
+	}
+}
+
+country_event = {
+	id = pact_campaign.52
+	title = pact_campaign.52.t
+	desc = pact_campaign.52.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.52.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 400 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.52.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.53
+	title = pact_campaign.53.t
+	desc = pact_campaign.53.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.53.o0
+		ai_chance = { factor = 10 }
+		191 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 178 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 219 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 109 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.53.o1
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.54
+	title = pact_campaign.54.t
+	desc = pact_campaign.54.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.54.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+	option = {
+		name = pact_campaign.54.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 2 category = industry } add_tech_bonus = { name = pact_goals bonus = 1.0 uses = 1 category = infantry_weapons }
+	}
+}
+
+country_event = {
+	id = pact_campaign.55
+	title = pact_campaign.55.t
+	desc = pact_campaign.55.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.55.o0
+		ai_chance = { factor = 10 }
+		268 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 91 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 39 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } } 27 = { if = { limit = { is_owned_by = ROOT } add_core_of = ROOT } }
+	}
+	option = {
+		name = pact_campaign.55.o1
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_campaign.56
+	title = pact_campaign.56.t
+	desc = pact_campaign.56.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_campaign.56.o0
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 5 instant_build = yes } } }
+	}
+	option = {
+		name = pact_campaign.56.o1
+		ai_chance = { factor = 10 }
+		143 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 5 add_building_construction = { type = arms_factory level = 5 instant_build = yes } } }
+	}
+}

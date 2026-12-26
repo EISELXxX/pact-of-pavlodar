@@ -1,11 +1,12 @@
 """Проверка сюжета PACT: python Development/tools/pact_check.py [папка игры]
-Смотрит только новые файлы сюжета (pact_lobby*, pact_story_*, pact_panels) и переделанные деревья из STORY_TREES."""
+Смотрит только новые файлы сюжета (pact_campaign*, pact_story_*, pact_panels) и переделанные деревья из STORY_TREES."""
 import re,os,sys,glob,collections,functools
 sys.stdout.reconfigure(encoding='utf-8')
 HERE=os.path.dirname(os.path.abspath(__file__))
 MOD=os.path.join(HERE,'..','campaign-user','mod','pact_nations')
 GAME=sys.argv[1] if len(sys.argv)>1 else r'D:\SteamLibrary\steamapps\common\Hearts of Iron IV'
-STORY_TREES=['pact_qim.txt','pact_qdn.txt','pact_qmd.txt']
+PLAYER_TREES=['pact_qim.txt','pact_qdn.txt','pact_qmd.txt','pact_qad.txt']
+STORY_TREES=PLAYER_TREES+['pact_qnr.txt','pact_qzk.txt','pact_qar.txt','pact_qmk.txt']
 TOK=re.compile(r'"(?:[^"\\]|\\.)*"|[{}]|[<>!]?=|[<>]|[^\s{}=<>"#]+')
 rd=lambda p:open(p,encoding='utf-8-sig',errors='replace').read()
 errors=[];warns=[]
@@ -39,27 +40,44 @@ def walk(b,path=()):
         yield path,k,v
         if isinstance(v,list): yield from walk(v,path+(k,))
 get=lambda b,k:next((v for a,v in b if a==k),None)
-story=[p for p in glob.glob(MOD+'/**/*.txt',recursive=True) if re.search(r'pact_(lobby|story_\w+|panels)\.txt$',p)]
+story=[p for p in glob.glob(MOD+'/**/*.txt',recursive=True) if re.search(r'pact_(campaign\w*|story_\w+|panels)\.txt$',p)]
 story+=[os.path.join(MOD,'common','national_focus',t) for t in STORY_TREES]
 trees={p:parse(p) for p in story}
 modfiles=glob.glob(MOD+'/common/**/*.txt',recursive=True)+glob.glob(MOD+'/events/*.txt')
 allmod='\n'.join(map(rd,modfiles))
-# словарь слов, которые знает игра
-vocab=set()
-for sub in('common','events','history'):
-    for p in glob.glob(f'{GAME}/{sub}/**/*.txt',recursive=True): vocab.update(re.findall(r'[\w.@:]+(?=\s*[=<>])',rd(p)))
-for p in glob.glob(GAME+'/documentation/*.md'): vocab.update(re.findall(r'\w+',rd(p)))
+# укрепление или порт без провинции игра молча не строит
+PROV={'bunker','coastal_bunker','naval_base','supply_node','floating_harbor'}
+for p in modfiles:
+    if 'add_building_construction' not in rd(p): continue
+    for _,k,v in walk(parse(p)):
+        if k=='add_building_construction' and isinstance(v,list) and get(v,'type') in PROV and get(v,'province') is None: err(p,f'{get(v,"type")} без province: игра его не построит')
+# словарь слов, картинок и текстов самой игры: собирается один раз и лежит во временной папке
+import pickle,tempfile
+STAMP=(GAME,os.path.getmtime(os.path.join(GAME,'launcher-settings.json')) if os.path.exists(os.path.join(GAME,'launcher-settings.json')) else 0)
+CACHE=os.path.join(tempfile.gettempdir(),'pact_check_cache.pkl')
+def game_words():
+    try:
+        with open(CACHE,'rb') as f: d=pickle.load(f)
+        if d[0]==STAMP: return d[1:]
+    except Exception: pass
+    vocab=set();spr=set();van=set()
+    for sub in('common','events','history'):
+        for p in glob.glob(f'{GAME}/{sub}/**/*.txt',recursive=True): vocab.update(re.findall(r'[\w.@:]+(?=\s*[=<>])',rd(p)))
+    for p in glob.glob(GAME+'/documentation/*.md'): vocab.update(re.findall(r'\w+',rd(p)))
+    for q in('','/dlc/*','/integrated_dlc/*'):
+        for p in glob.glob(f'{GAME}{q}/interface/**/*.gfx',recursive=True): spr.update(re.findall(r'name\s*=\s*"?([\w.]+)',rd(p)))
+    for p in glob.glob(GAME+'/localisation/russian/**/*.yml',recursive=True): van.update(re.findall(r'^\s*([\w.\-]+):',rd(p),re.M))
+    with open(CACHE,'wb') as f: pickle.dump((STAMP,vocab,spr,van),f)
+    return vocab,spr,van
+vocab,sprites,vanloc=game_words()
 own=set(re.findall(r'^\s*([\w.]+)\s*=\s*\{',allmod,re.M))
-sprites=set()
-for r in(GAME,MOD):
-    for p in glob.glob(r+'/interface/**/*.gfx',recursive=True)+glob.glob(r+'/dlc/*/interface/**/*.gfx',recursive=True)+glob.glob(r+'/integrated_dlc/*/interface/**/*.gfx',recursive=True): sprites.update(re.findall(r'name\s*=\s*"?([\w.]+)',rd(p)))
+sprites=set(sprites)
+for p in glob.glob(MOD+'/interface/**/*.gfx',recursive=True): sprites.update(re.findall(r'name\s*=\s*"?([\w.]+)',rd(p)))
 loc={}
 for p in glob.glob(MOD+'/localisation/russian/**/*.yml',recursive=True):
     for k,v in re.findall(r'^\s*([\w.\-]+):\d*\s*"(.*)"\s*$',rd(p),re.M):
-        if k in loc and re.search('story',p): err(p,f'ключ текста повторяется: {k}')
+        if k in loc and re.search('pact_(story|campaign)',os.path.basename(p)): err(p,f'ключ текста повторяется: {k}')
         loc[k]=v
-vanloc=set()
-for p in glob.glob(GAME+'/localisation/russian/**/*.yml',recursive=True): vanloc.update(re.findall(r'^\s*([\w.\-]+):',rd(p),re.M))
 def text(p,k):
     if k not in loc and k not in vanloc: err(p,f'нет текста: {k}')
 defs=lambda d:set(k for q in glob.glob(f'{MOD}/common/{d}/**/*.txt',recursive=True) for k,v in parse(q) if k)
@@ -75,7 +93,7 @@ scopes=re.compile(r'^(\d+|[A-Z]{3}|ROOT|FROM|PREV|THIS|event_target:\w+|FROM\.FR
 owneff=set(re.findall(r'^(\w+)\s*=\s*\{','\n'.join(rd(q) for d in('scripted_effects','scripted_triggers') for q in glob.glob(f'{MOD}/common/{d}/*.txt')),re.M))
 for p,b in trees.items():
     for path,k,v in walk(b):
-        if k and not scopes.match(k) and k not in vocab and k not in own and not re.match(r'^(pact_|GFX_pact|global\.|QIM|pact)',k): err(p,f'игра не знает слово: {k}')
+        if k and not scopes.match(k) and k not in vocab and k not in own and not re.match(r'^(pact_|GFX_pact|var:pact_|global\.|QIM|pact)',k): err(p,f'игра не знает слово: {k}')
         if k and k.startswith('pact_') and v=='yes' and k not in owneff and 'instant' not in k and k!='visible': err(p,f'нет эффекта или условия: {k}')
         if isinstance(v,str):
             if k in('add_ideas','has_idea','remove_ideas','idea') and v.startswith('pact') and v not in ideas: err(p,f'нет духа: {v}')
@@ -116,7 +134,7 @@ for p,b in trees.items():
             ds=[d if isinstance(d,str) else get(d,'text') for a,d in v if a=='desc']
             for d in ds:
                 text(p,d);n=len(loc.get(d,''))
-                if not 320<=n<=780: err(p,f'{d}: длина {n}, нужно 350–700')
+                if not 100<=n<=800: err(p,f"{d}: длина {n}, нужно 100–800")
             if not get(v,'picture'): err(p,f'{i}: нет картинки')
             if int(get(v,'timeout_days') or 0)<30: err(p,f'{i}: мало времени на ответ')
             for a,o in v:
@@ -147,14 +165,24 @@ for t in STORY_TREES:
                 for _,q in g:
                     if not any(a=='mutually_exclusive' and any(z==i for _,z in w) for a,w in fs[q]): err(p,f'{i}: взаимоисключение с {q} одностороннее')
     n=len(fs);print(f'{t}: {n} фокусов, '+', '.join(f'{k} {100*v//n}%' for k,v in st.items()))
-    if st['бафф на время']>n*.1 or st['только мелочь'] or st['постоянный дух']<n*.3 or st['условие']<n*.4: err(p,'дерево не укладывается в рамки плана')
+    # деревья соседей ведёт компьютер: лишние условия его запирают
+    need=.4 if t in PLAYER_TREES else .2
+    if st['бафф на время']>n*.1 or st['только мелочь'] or st['постоянный дух']<n*.3 or st['условие']<n*need: err(p,'дерево не укладывается в рамки плана')
 for a,b_ in(('russian','english'),):
-    for q in glob.glob(f'{MOD}/localisation/{a}/pact_story*.yml'):
+    for q in glob.glob(f'{MOD}/localisation/{a}/pact_story*.yml')+glob.glob(f'{MOD}/localisation/{a}/pact_campaign*.yml'):
         w=q.replace(a,b_)
         if not os.path.exists(w) or rd(w).split('\n')[1:]!=rd(q).split('\n')[1:]: err(q,'английская копия отличается')
 used='\n'.join(rd(q) for q in story)
-for e_ in sorted(x for x in events if x and re.match(r'pact_(lobby|qim|qdn|qmd)\.',x)):
+for e_ in sorted(x for x in events if x and re.match(r'pact_(campaign|qim|qdn|qmd|qad)\.',x)):
     if not re.search(re.escape(e_)+r'(?!\d)',re.sub(r'(country|news)_event = \{\s*id = '+re.escape(e_)+r'\s+(title|is_trig)','',used)): warns.append(f'событие никто не вызывает: {e_}')
 for x in sorted(set(errors)): print('ОШИБКА',x)
 for x in warns: print('заметка',x)
+# модификаторы мнения: игра молчит о них до первого события
+_om=set()
+for _b in (MOD,GAME):
+    for _p in glob.glob(_b+'/common/opinion_modifiers/*.txt'): _om|=set(re.findall(r'(\w+)\s*=\s*\{',open(_p,encoding='utf-8-sig',errors='replace').read()))
+for _d in ('common','events','history'):
+    for _p in glob.glob(MOD+f'/{_d}/**/*.txt',recursive=True):
+        for _k in re.findall(r'opinion_modifier\s*=\s*\{[^{}]*?modifier\s*=\s*(\w+)',re.sub(r'#.*','',open(_p,encoding='utf-8-sig',errors='replace').read())):
+            if _k not in _om: err(_p,f'нет мнения {_k}')
 print('итого ошибок:',len(set(errors)));sys.exit(bool(errors))

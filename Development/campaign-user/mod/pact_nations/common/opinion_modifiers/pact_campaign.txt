@@ -1,0 +1,3 @@
+opinion_modifiers = {
+	pact_campaign_ally = { value = 60 }
+}

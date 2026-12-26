@@ -30,6 +30,6 @@ defined_text = {
 	text = { trigger = { num_of_military_factories < 12 } localization_key = pact_qmd_adv_10 }
 	text = { trigger = { has_completed_focus = pact_qmd_question NOT = { OR = { has_completed_focus = pact_qmd_hall has_completed_focus = pact_qmd_republic has_completed_focus = pact_qmd_kettle has_completed_focus = pact_qmd_protectorate } } } localization_key = pact_qmd_adv_11 }
 	text = { trigger = { is_in_faction = no } localization_key = pact_qmd_adv_12 }
-	text = { trigger = { has_country_flag = pact_doubled } localization_key = pact_qmd_adv_13 }
+	text = { trigger = { check_variable = { pact_belt > 5 } } localization_key = pact_qmd_adv_13 }
 	text = { trigger = { always = yes } localization_key = pact_qmd_adv_14 }
 }

@@ -5,8 +5,9 @@ from pathlib import Path
 
 DEV = Path(__file__).resolve().parents[1]
 MOD, BASE, OVER = 'pact_pavlodar_mp', DEV/'campaign-user/mod/pact_nations', DEV/'network-editor-overlay'
-ver = sys.argv[1]
+ver, NAME = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "Lobby-Closed")
 subprocess.run([sys.executable, str(DEV/'tools/pact_check.py')], check=True, stdout=subprocess.DEVNULL, cwd=DEV.parent)
+subprocess.run([sys.executable, str(DEV/'tools/pact_map_check.py')], check=True, stdout=subprocess.DEVNULL, cwd=DEV.parent)
 subprocess.run(['node', str(DEV/'build-dev-editor.cjs'), '--network'], check=True)
 
 files = {}
@@ -29,7 +30,7 @@ pack = {f'mod/{MOD}/{k}': v for k, v in files.items()}
 pack[f'mod/{MOD}.mod'] = (d + f'path="mod/{MOD}"\n').encode('utf-8')
 pack['УСТАНОВКА.txt'] = b'\xef\xbb\xbf' + (DEV/'УСТАНОВКА.txt').read_text(encoding='utf-8').replace('\r\n', '\n').replace('\n', '\r\n').encode('utf-8')
 
-out = DEV.parent/'Releases'/f'PACT-OF-PAVLODAR-v{ver}-Lobby-Closed.zip'
+out = DEV.parent/'Releases'/f'PACT-OF-PAVLODAR-v{ver}-{NAME}.zip'
 out.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for k, v in pack.items():

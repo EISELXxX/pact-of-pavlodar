@@ -1,0 +1,118 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+pact_qnr_army = {
+	allowed = { original_tag = QNR }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = mobile value = 70 }
+	ai_strategy = { type = role_ratio id = infantry value = 28 }
+	ai_strategy = { type = role_ratio id = garrison value = 2 }
+	ai_strategy = { type = ignore_army_incompetence value = 100 }
+}
+pact_qnr_to_qrs = {
+	allowed = { original_tag = QNR }
+	enable = { OR = { has_country_flag = pact_qnr_ready_1 date < 1936.6.1 } QRS = { exists = yes } NOT = { has_war_with = QRS } NOT = { is_in_faction_with = QRS } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QRS value = 200 }
+	ai_strategy = { type = prepare_for_war id = QRS value = 300 }
+	ai_strategy = { type = alliance id = QRS value = -500 }
+	ai_strategy = { type = front_unit_request tag = QRS value = 60 }
+}
+pact_qnr_vs_qrs = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QRS }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QRS value = 300 }
+	ai_strategy = { type = front_unit_request tag = QRS value = 450 }
+	ai_strategy = { type = front_control tag = QRS ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_to_qar = {
+	allowed = { original_tag = QNR }
+	enable = { has_country_flag = pact_qnr_one_done NOT = { has_country_flag = pact_qnr_two_done } QAR = { exists = yes } NOT = { has_war_with = QAR } NOT = { is_in_faction_with = QAR } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QAR value = 200 }
+	ai_strategy = { type = prepare_for_war id = QAR value = 300 }
+	ai_strategy = { type = alliance id = QAR value = -500 }
+	ai_strategy = { type = front_unit_request tag = QAR value = 60 }
+}
+pact_qnr_vs_qar = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QAR }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QAR value = 300 }
+	ai_strategy = { type = front_unit_request tag = QAR value = 200 }
+	ai_strategy = { type = front_control tag = QAR ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+}
+pact_qnr_to_qmk = {
+	allowed = { original_tag = QNR }
+	enable = { has_country_flag = pact_qnr_two_done NOT = { has_country_flag = pact_qnr_three_done } QMK = { exists = yes } NOT = { has_war_with = QMK } NOT = { is_in_faction_with = QMK } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QMK value = 200 }
+	ai_strategy = { type = prepare_for_war id = QMK value = 300 }
+	ai_strategy = { type = alliance id = QMK value = -500 }
+	ai_strategy = { type = front_unit_request tag = QMK value = 60 }
+}
+pact_qnr_vs_qmk = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QMK }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QMK value = 300 }
+	ai_strategy = { type = front_unit_request tag = QMK value = 200 }
+	ai_strategy = { type = front_control tag = QMK ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_to_qot = {
+	allowed = { original_tag = QNR }
+	enable = { has_country_flag = pact_qnr_ready_4 QOT = { exists = yes } NOT = { has_war_with = QOT } NOT = { is_in_faction_with = QOT } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QOT value = 200 }
+	ai_strategy = { type = prepare_for_war id = QOT value = 300 }
+	ai_strategy = { type = alliance id = QOT value = -500 }
+	ai_strategy = { type = front_unit_request tag = QOT value = 60 }
+}
+pact_qnr_vs_qot = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QOT }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QOT value = 300 }
+	ai_strategy = { type = front_unit_request tag = QOT value = 200 }
+	ai_strategy = { type = front_control tag = QOT ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_vs_qim = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QIM }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QIM value = 300 }
+	ai_strategy = { type = front_unit_request tag = QIM value = 250 }
+	ai_strategy = { type = front_control tag = QIM ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_vs_qmd = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QMD }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QMD value = 300 }
+	ai_strategy = { type = front_unit_request tag = QMD value = 250 }
+	ai_strategy = { type = front_control tag = QMD ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_vs_qad = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QAD }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QAD value = 300 }
+	ai_strategy = { type = front_unit_request tag = QAD value = 250 }
+	ai_strategy = { type = front_control tag = QAD ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_vs_qdn = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QDN }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QDN value = 300 }
+	ai_strategy = { type = front_unit_request tag = QDN value = 250 }
+	ai_strategy = { type = front_control tag = QDN ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}
+pact_qnr_vs_qdv = {
+	allowed = { original_tag = QNR }
+	enable = { has_war_with = QDV }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QDV value = 300 }
+	ai_strategy = { type = front_unit_request tag = QDV value = 250 }
+	ai_strategy = { type = front_control tag = QDV ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes manual_attack = yes }
+}

@@ -1,0 +1,33 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+pact_near_cat = {
+	pact_qar_hire = {
+		icon = generic_military
+		allowed = { pact_big = yes }
+		visible = { QAR = { exists = yes is_subject = no } NOT = { has_war_with = QAR } QAR = { has_completed_focus = pact_qar_guard } }
+		available = { has_equipment = { infantry_equipment > 2499 } QAR = { has_war = no num_divisions > 24 } NOT = { has_country_flag = pact_qar_marked } }
+		cost = 90
+		days_re_enable = 365
+		ai_will_do = { factor = 1 modifier = { factor = 5 has_war = yes } }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2500 } custom_effect_tooltip = pact_qar_hire_tt hidden_effect = { division_template = { name = "Стража Ворот" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.7 start_equipment_factor = 1.0" owner = PREV count = 3 } } QAR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT } } } }
+	}
+	pact_qar_lesson_d = {
+		icon = generic_army_support
+		allowed = { pact_big = yes }
+		visible = { QAR = { exists = yes is_subject = no } NOT = { has_war_with = QAR } }
+		available = { NOT = { has_idea = pact_qar_i_failed } NOT = { has_idea = pact_qar_i_lesson } }
+		cost = 45
+		days_re_enable = 250
+		ai_will_do = { factor = 1 }
+		complete_effect = { add_timed_idea = { idea = pact_qar_i_lesson days = 200 } army_experience = 20 hidden_effect = { QOT = { if = { limit = { exists = yes } add_opinion_modifier = { target = ROOT modifier = pact_qar_lesson_op } } } } }
+	}
+	pact_qar_bribe = {
+		icon = generic_wreckers
+		allowed = { pact_big = yes }
+		visible = { QAR = { exists = yes is_subject = no } }
+		available = { OR = { has_war_with = QAR has_wargoal_against = QAR } }
+		cost = 75
+		days_re_enable = 150
+		ai_will_do = { factor = 4 }
+		complete_effect = { custom_effect_tooltip = pact_qar_bribe_tt hidden_effect = { 354 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 383 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 365 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 367 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 440 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 422 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } 481 = { if = { limit = { is_controlled_by = QAR } damage_building = { type = bunker damage = 6 } damage_building = { type = coastal_bunker damage = 4 } } } } }
+	}
+}

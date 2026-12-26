@@ -1,0 +1,272 @@
+pact_goals = {
+	pact_goal_qim_1 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { num_of_factories > 29 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 100 country_event = { id = pact_campaign.11 hours = 6 } }
+	}
+	pact_goal_qim_2 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { num_divisions > 39 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { army_experience = 30 country_event = { id = pact_campaign.12 hours = 6 } }
+	}
+	pact_goal_qim_3 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { controls_state = 481 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.05 country_event = { id = pact_campaign.13 hours = 6 } }
+	}
+	pact_goal_qim_4 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { controls_state = 385 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_equipment_to_stockpile = { type = convoy amount = 30 producer = ROOT } country_event = { id = pact_campaign.14 hours = 6 } }
+	}
+	pact_goal_qim_5 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { OR = { controls_state = 381 controls_state = 205 controls_state = 261 controls_state = 143 } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.10 country_event = { id = pact_campaign.15 hours = 6 } }
+	}
+	pact_goal_qim_6 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QIM }
+		available = { num_of_controlled_states > 89 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_ideas = pact_i_great_power add_political_power = 200 country_event = { id = pact_campaign.16 hours = 6 } }
+	}
+	pact_goal_qdv_1 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { num_of_factories > 29 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 100 country_event = { id = pact_campaign.21 hours = 6 } }
+	}
+	pact_goal_qdv_2 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { num_divisions > 54 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { army_experience = 30 country_event = { id = pact_campaign.22 hours = 6 } }
+	}
+	pact_goal_qdv_3 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { controls_state = 222 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.05 country_event = { id = pact_campaign.23 hours = 6 } }
+	}
+	pact_goal_qdv_4 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { controls_state = 105 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 100 country_event = { id = pact_campaign.24 hours = 6 } }
+	}
+	pact_goal_qdv_5 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { OR = { controls_state = 425 controls_state = 205 controls_state = 261 controls_state = 143 } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.10 country_event = { id = pact_campaign.25 hours = 6 } }
+	}
+	pact_goal_qdv_6 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDV }
+		available = { num_of_controlled_states > 129 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_ideas = pact_i_great_power add_political_power = 200 country_event = { id = pact_campaign.26 hours = 6 } }
+	}
+	pact_goal_qdn_1 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { OR = { check_variable = { pact_votes > 3 } has_country_flag = pact_qdn_no_votes } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 75 country_event = { id = pact_campaign.31 hours = 6 } }
+	}
+	pact_goal_qdn_2 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { has_navy_size = { size > 29 } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { navy_experience = 40 country_event = { id = pact_campaign.32 hours = 6 } }
+	}
+	pact_goal_qdn_3 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { controls_state = 244 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.05 country_event = { id = pact_campaign.33 hours = 6 } }
+	}
+	pact_goal_qdn_4 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { any_other_country = { is_in_faction_with = ROOT } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_stability = 0.05 country_event = { id = pact_campaign.34 hours = 6 } }
+	}
+	pact_goal_qdn_5 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { controls_state = 261 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.10 country_event = { id = pact_campaign.35 hours = 6 } }
+	}
+	pact_goal_qdn_6 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QDN }
+		available = { num_of_controlled_states > 109 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_ideas = pact_i_great_power add_political_power = 200 country_event = { id = pact_campaign.36 hours = 6 } }
+	}
+	pact_goal_qad_1 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { num_of_military_factories > 19 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.05 country_event = { id = pact_campaign.41 hours = 6 } }
+	}
+	pact_goal_qad_2 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { num_divisions > 49 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { army_experience = 30 country_event = { id = pact_campaign.42 hours = 6 } }
+	}
+	pact_goal_qad_3 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { controls_state = 213 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_equipment_to_stockpile = { type = convoy amount = 40 producer = ROOT } country_event = { id = pact_campaign.43 hours = 6 } }
+	}
+	pact_goal_qad_4 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { controls_state = 205 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.10 country_event = { id = pact_campaign.44 hours = 6 } }
+	}
+	pact_goal_qad_5 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { controls_state = 375 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 100 country_event = { id = pact_campaign.45 hours = 6 } }
+	}
+	pact_goal_qad_6 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QAD }
+		available = { num_of_controlled_states > 94 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_ideas = pact_i_great_power add_political_power = 200 country_event = { id = pact_campaign.46 hours = 6 } }
+	}
+	pact_goal_qmd_1 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { check_variable = { pact_belt > 2 } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_political_power = 75 country_event = { id = pact_campaign.51 hours = 6 } }
+	}
+	pact_goal_qmd_2 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { num_divisions > 44 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { army_experience = 30 country_event = { id = pact_campaign.52 hours = 6 } }
+	}
+	pact_goal_qmd_3 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { controls_state = 191 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.05 country_event = { id = pact_campaign.53 hours = 6 } }
+	}
+	pact_goal_qmd_4 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { any_other_country = { is_in_faction_with = ROOT } }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_stability = 0.05 country_event = { id = pact_campaign.54 hours = 6 } }
+	}
+	pact_goal_qmd_5 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { controls_state = 268 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_war_support = 0.10 country_event = { id = pact_campaign.55 hours = 6 } }
+	}
+	pact_goal_qmd_6 = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = QMD }
+		available = { num_of_controlled_states > 119 }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = { add_ideas = pact_i_great_power add_political_power = 200 country_event = { id = pact_campaign.56 hours = 6 } }
+	}
+}

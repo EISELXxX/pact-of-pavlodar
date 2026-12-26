@@ -1,0 +1,23 @@
+# Строй сменился без фокуса: переворот, чужая помощь партии, навязанный мир.
+# Проверка tag, а не original_tag: у мятежной страны в гражданской войне свой лидер.
+on_actions = {
+	on_ruling_party_change = {
+		effect = {
+			if = {
+				limit = { tag = QIM has_government = communism }
+				drop_cosmetic_tag = yes
+				create_country_leader = { name = pact_leader_qim_com picture = "GFX_PACT_portrait_QIM_communism" ideology = pact_regime_qim_com traits = { pact_trait_qim } }
+			}
+			if = {
+				limit = { tag = QIM has_government = fascism }
+				drop_cosmetic_tag = yes
+				create_country_leader = { name = pact_leader_qim_fas picture = "GFX_PACT_portrait_QIM_fascism" ideology = pact_regime_qim_fas traits = { pact_trait_qim } }
+			}
+			if = {
+				limit = { tag = QDN has_government = communism }
+				drop_cosmetic_tag = yes
+				create_country_leader = { name = pact_leader_qdn_com picture = "GFX_PACT_portrait_QDN_communism" ideology = pact_regime_qdn_com traits = { pact_trait_qdn } }
+			}
+		}
+	}
+}

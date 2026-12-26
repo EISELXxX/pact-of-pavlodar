@@ -1,0 +1,9 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+on_actions = {
+	on_startup = { effect = { QNR = { pact_qnr_start = yes } } }
+	# если война началась не по сюжету (её объявил живой игрок или сам компьютер), развязка всё равно должна работать
+	on_declare_war = { effect = { if = { limit = { ROOT = { original_tag = QNR NOT = { has_country_flag = pact_qnr_one } NOT = { has_country_flag = pact_qnr_one_done } } FROM = { original_tag = QRS } } ROOT = { clr_country_flag = pact_qnr_ready_1 set_country_flag = pact_qnr_one pact_qnr_charge = yes } } if = { limit = { ROOT = { original_tag = QNR NOT = { has_country_flag = pact_qnr_two } NOT = { has_country_flag = pact_qnr_two_done } } FROM = { original_tag = QAR } } ROOT = { clr_country_flag = pact_qnr_ready_2 set_country_flag = pact_qnr_two pact_qnr_charge = yes } } if = { limit = { ROOT = { original_tag = QNR NOT = { has_country_flag = pact_qnr_three } NOT = { has_country_flag = pact_qnr_three_done } } FROM = { original_tag = QMK } } ROOT = { clr_country_flag = pact_qnr_ready_3 set_country_flag = pact_qnr_three pact_qnr_charge = yes } } } }
+	on_daily_QNR = { effect = { pact_qnr_daily = yes } }
+	on_weekly_QNR = { effect = { pact_qnr_week = yes } }
+	on_capitulation = { effect = { if = { limit = { ROOT = { original_tag = QNR } FROM = { exists = yes } } FROM = { country_event = { id = pact_qnr.63 days = 3 } } } } }
+}

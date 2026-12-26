@@ -1,0 +1,152 @@
+# ===== Танки. В свежем деревянном гараже сначала нужны технология и чертёж =====
+pact_qad_first_tank = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		if = {
+			limit = { NOT = { has_country_flag = pact_qad_blueprint } }
+			set_country_flag = pact_qad_blueprint
+			set_technology = { gwtank_chassis = 1 popup = no }
+			create_equipment_variant = {
+				name = "Адам-1"
+				type = light_tank_chassis_0
+				modules = {
+					main_armament_slot = tank_small_cannon
+					turret_type_slot = tank_light_one_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+			}
+		}
+	}
+	else = { set_technology = { gwtank = 1 popup = no } }
+}
+pact_qad_add_tanks_2 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 2 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 2 producer = QAD } }
+}
+pact_qad_add_tanks_10 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 10 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 10 producer = QAD } }
+}
+pact_qad_add_tanks_12 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 12 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 12 producer = QAD } }
+}
+pact_qad_add_tanks_15 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 15 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 15 producer = QAD } }
+}
+pact_qad_add_tanks_20 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 20 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 20 producer = QAD } }
+}
+pact_qad_add_tanks_40 = {
+	pact_qad_first_tank = yes
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = 40 producer = QAD variant_name = "Адам-1" } }
+	else = { add_equipment_to_stockpile = { type = gw_tank_equipment amount = 40 producer = QAD } }
+}
+# ===== Каждый день Адама =====
+pact_qad_daily = {
+	# Настоящие танки: склад плюс дивизии. Без дополнения про танки игра может вести их под другим именем
+	set_variable = { pact_tanks = num_equipment@light_tank_chassis }
+	add_to_variable = { pact_tanks = num_equipment@medium_tank_chassis }
+	add_to_variable = { pact_tanks = num_equipment@heavy_tank_chassis }
+	add_to_variable = { pact_tanks = num_equipment_in_armies@light_tank_chassis }
+	add_to_variable = { pact_tanks = num_equipment_in_armies@medium_tank_chassis }
+	add_to_variable = { pact_tanks = num_equipment_in_armies@heavy_tank_chassis }
+	if = {
+		limit = { check_variable = { pact_tanks < 1 } }
+		set_variable = { pact_tanks = num_equipment@light_tank_equipment }
+		add_to_variable = { pact_tanks = num_equipment@medium_tank_equipment }
+		add_to_variable = { pact_tanks = num_equipment@heavy_tank_equipment }
+		add_to_variable = { pact_tanks = num_equipment_in_armies@light_tank_equipment }
+		add_to_variable = { pact_tanks = num_equipment_in_armies@medium_tank_equipment }
+		add_to_variable = { pact_tanks = num_equipment_in_armies@heavy_tank_equipment }
+	}
+	pact_qad_check_garage = yes
+	# Соперник-компьютер получает помощь, живой игрок нет
+	if = { limit = { is_ai = yes NOT = { has_idea = pact_qad_i_rival } } add_ideas = pact_qad_i_rival }
+	if = { limit = { is_ai = no has_idea = pact_qad_i_rival } remove_ideas = pact_qad_i_rival }
+	if = { limit = { is_ai = yes } pact_qad_ai_war = yes }
+	if = { limit = { has_war_with = QDN NOT = { has_country_flag = pact_qad_war_30 } has_offensive_war = yes } set_country_flag = pact_qad_war_30 country_event = pact_qad.30 }
+	if = { limit = { has_war_with = QDN controls_state = 288 NOT = { has_country_flag = pact_qad_war_36 } } set_country_flag = pact_qad_war_36 country_event = pact_qad.36 }
+	if = { limit = { has_defensive_war = yes NOT = { has_country_flag = pact_qad_war_31 } } set_country_flag = pact_qad_war_31 country_event = pact_qad.31 }
+	if = { limit = { has_war = yes surrender_progress > 0.25 NOT = { has_country_flag = pact_qad_war_32 } } set_country_flag = pact_qad_war_32 country_event = pact_qad.32 }
+	if = { limit = { date > 1936.5.10 NOT = { has_country_flag = pact_qad_story_51 } } set_country_flag = pact_qad_story_51 country_event = { id = pact_qad.51 } }
+	if = { limit = { date > 1936.7.15 NOT = { has_country_flag = pact_qad_story_52 } QIM = { exists = yes NOT = { has_war_with = ROOT } } } set_country_flag = pact_qad_story_52 country_event = { id = pact_qad.52 } }
+	if = { limit = { date > 1936.9.1 NOT = { has_country_flag = pact_qad_story_53 } } set_country_flag = pact_qad_story_53 country_event = { id = pact_qad.53 } }
+	if = { limit = { date > 1936.12.20 NOT = { has_country_flag = pact_qad_story_54 } QZK = { exists = yes NOT = { has_war_with = ROOT } } } set_country_flag = pact_qad_story_54 country_event = { id = pact_qad.54 } }
+	if = { limit = { date > 1937.3.20 NOT = { has_country_flag = pact_qad_story_55 } QDV = { exists = yes NOT = { has_war_with = ROOT } } } set_country_flag = pact_qad_story_55 country_event = { id = pact_qad.55 } }
+	if = { limit = { date > 1937.6.10 NOT = { has_country_flag = pact_qad_story_56 } } set_country_flag = pact_qad_story_56 country_event = { id = pact_qad.56 } }
+}
+pact_qad_check_garage = {
+	if = { limit = { check_variable = { pact_garage = 0 } check_variable = { pact_tanks > 29 } } set_variable = { pact_garage = 1 } swap_ideas = { remove_idea = pact_qad_i_garage_0 add_idea = pact_qad_i_garage_1 } country_event = pact_qad.41 }
+	else_if = { limit = { check_variable = { pact_garage = 1 } check_variable = { pact_tanks > 99 } } set_variable = { pact_garage = 2 } swap_ideas = { remove_idea = pact_qad_i_garage_1 add_idea = pact_qad_i_garage_2 } country_event = pact_qad.42 }
+	else_if = { limit = { check_variable = { pact_garage = 2 } check_variable = { pact_tanks > 299 } } set_variable = { pact_garage = 3 } swap_ideas = { remove_idea = pact_qad_i_garage_2 add_idea = pact_qad_i_garage_3 } country_event = pact_qad.43 }
+	else_if = { limit = { check_variable = { pact_garage = 3 } check_variable = { pact_tanks > 699 } } set_variable = { pact_garage = 4 } swap_ideas = { remove_idea = pact_qad_i_garage_3 add_idea = pact_qad_i_garage_4 } country_event = pact_qad.44 }
+	else_if = { limit = { check_variable = { pact_garage = 4 } check_variable = { pact_tanks > 1499 } } set_variable = { pact_garage = 5 } swap_ideas = { remove_idea = pact_qad_i_garage_4 add_idea = pact_qad_i_garage_5 } country_event = pact_qad.45 }
+}
+# ===== Компьютер сам начинает войны, к которым готовился =====
+pact_qad_ai_war = {
+	# Максим: через три недели после требования
+	if = {
+		limit = { has_country_flag = { flag = pact_qad_ready_qmk days > 20 } QMK = { exists = yes is_in_faction = no } NOT = { has_war_with = QMK } NOT = { is_in_faction_with = QMK } NOT = { has_non_aggression_pact_with = QMK } has_war = no num_divisions > 24 }
+		clr_country_flag = pact_qad_ready_qmk
+		declare_war_on = { target = QMK type = annex_everything }
+	}
+	# Даниял: не раньше чем через полтора месяца после предупреждения
+	if = {
+		limit = { has_country_flag = { flag = pact_qad_ready days > 45 } QDN = { exists = yes } NOT = { has_war_with = QDN } NOT = { is_in_faction_with = QDN } NOT = { has_non_aggression_pact_with = QDN } NOT = { has_country_flag = pact_qad_sorry } has_war = no num_divisions > 34 }
+		declare_war_on = { target = QDN type = annex_everything }
+	}
+	if = {
+		limit = { has_country_flag = { flag = pact_qad_ready_qim days > 60 } QIM = { exists = yes } NOT = { has_war_with = QIM } NOT = { is_in_faction_with = QIM } NOT = { has_non_aggression_pact_with = QIM } has_war = no num_divisions > 44 }
+		clr_country_flag = pact_qad_ready_qim
+		declare_war_on = { target = QIM type = annex_everything }
+	}
+	if = {
+		limit = { has_country_flag = { flag = pact_qad_ready_qdv days > 60 } QDV = { exists = yes } NOT = { has_war_with = QDV } NOT = { is_in_faction_with = QDV } NOT = { has_non_aggression_pact_with = QDV } has_war = no num_divisions > 44 }
+		clr_country_flag = pact_qad_ready_qdv
+		declare_war_on = { target = QDV type = annex_everything }
+	}
+	if = {
+		limit = { has_country_flag = { flag = pact_qad_ready_qmd days > 60 } QMD = { exists = yes } NOT = { has_war_with = QMD } NOT = { is_in_faction_with = QMD } NOT = { has_non_aggression_pact_with = QMD } has_war = no num_divisions > 44 }
+		clr_country_flag = pact_qad_ready_qmd
+		declare_war_on = { target = QMD type = annex_everything }
+	}
+}
+# ===== Гвардия =====
+pact_qad_guard = {
+	pact_qad_first_tank = yes
+	if = { limit = { NOT = { has_country_flag = pact_qad_guard_tpl } } set_country_flag = pact_qad_guard_tpl division_template = {
+		name = "Танковая гвардия"
+		regiments = { light_armor = { x = 0 y = 0 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } motorized = { x = 2 y = 0 } motorized = { x = 2 y = 1 } motorized = { x = 2 y = 2 } }
+		support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } }
+	} }
+	capital_scope = { create_unit = { division = "name = \"Танковая гвардия\" division_template = \"Танковая гвардия\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+}
+# ===== Флот =====
+pact_qad_add_destroyers = { if = { limit = { has_dlc = "Man the Guns" } create_ship = { type = ship_hull_light_1 equipment_variant = "Тип «Красный Шпиль»" creator = QAD amount = 5 } } else = { create_ship = { type = destroyer_1 creator = QAD amount = 5 } } }
+pact_qad_add_subs = { if = { limit = { has_dlc = "Man the Guns" } create_ship = { type = ship_hull_submarine_1 equipment_variant = "Тип «Тень Адмирала»" creator = QAD amount = 4 } } else = { create_ship = { type = submarine_1 creator = QAD amount = 4 } } }
+pact_qad_transports = { if = { limit = { has_dlc = "Man the Guns" } set_technology = { mtg_transport = 1 popup = no } } else = { set_technology = { transport = 1 popup = no } } }
+# ===== Начало партии: Адам уже не отстаёт от соперника =====
+pact_qad_start = {
+	add_ideas = pact_qad_i_garage_0
+	set_variable = { pact_garage = 0 }
+	set_variable = { pact_tanks = 2 }
+	pact_qad_add_tanks_2 = yes
+	304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+	204 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+	261 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+	division_template = {
+		name = "Гаражная бригада"
+		regiments = { light_armor = { x = 0 y = 0 } light_armor = { x = 0 y = 1 } light_armor = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } }
+		support = { engineer = { x = 0 y = 0 } }
+	}
+}

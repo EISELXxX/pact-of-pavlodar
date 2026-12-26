@@ -4,13 +4,14 @@ state = {
     manpower = 129700
     state_category = rural
     provinces = { 285 }
-    resources = { coal = 1 oil = 1 }
+    resources = { coal = 5 oil = 1 }
     history = {
         victory_points = { 285 2 }
         owner = QLP
         add_core_of = QLP
         
         buildings = {
+            285 = { naval_base = 2 }
             infrastructure = 2
             
             

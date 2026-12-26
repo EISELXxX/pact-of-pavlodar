@@ -121,7 +121,7 @@ focus_tree = {
 		available = { date > 1937.8.31 has_civil_war = no has_idea = pact_qim_pc_egor has_idea = pact_qim_pc_ruslan }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = { character = pact_vi_leader_i51 ideology = pact_vi_regime_i51 } set_cosmetic_tag = pact_vi_i51 pact_qim_drop_shifts = yes add_ideas = pact_qim_three_desks set_country_flag = pact_doubled custom_effect_tooltip = pact_doubled_tt country_event = pact_qim.20 }
+		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = { character = pact_vi_leader_i51 ideology = pact_vi_regime_i51 } set_cosmetic_tag = pact_vi_i51 pact_qim_drop_shifts = yes add_ideas = pact_qim_three_desks pact_new_order = yes country_event = pact_qim.20 }
 	}
 
 	focus = {
@@ -198,7 +198,7 @@ focus_tree = {
 		available = { has_civil_war = no has_country_flag = pact_brothers_beaten }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { set_politics = { ruling_party = neutrality elections_allowed = no } promote_character = { character = pact_vi_leader_i52 ideology = pact_vi_regime_i52 } set_cosmetic_tag = pact_vi_i52 pact_qim_drop_shifts = yes add_ideas = pact_qim_eternal_shift set_country_flag = pact_doubled custom_effect_tooltip = pact_doubled_tt country_event = pact_qim.21 }
+		completion_reward = { set_politics = { ruling_party = neutrality elections_allowed = no } promote_character = { character = pact_vi_leader_i52 ideology = pact_vi_regime_i52 } set_cosmetic_tag = pact_vi_i52 pact_qim_drop_shifts = yes add_ideas = pact_qim_eternal_shift pact_new_order = yes country_event = pact_qim.21 }
 	}
 
 	focus = {
@@ -222,7 +222,7 @@ focus_tree = {
 		available = { OR = { controls_state = 308 controls_state = 267 controls_state = 340 controls_state = 187 } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { set_country_flag = pact_fast_capture custom_effect_tooltip = pact_qim_no_exit_tt hidden_effect = { pact_qim_wake_parts = yes } }
+		completion_reward = { add_war_support = 0.05 308 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } 267 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } 340 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } 187 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } }
 	}
 
 	focus = {
@@ -527,7 +527,7 @@ focus_tree = {
 		available = { date > 1936.8.31 controls_state = 432 }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { add_ideas = pact_qim_logs set_country_flag = pact_can_peek custom_effect_tooltip = pact_peek_unlock_tt }
+		completion_reward = { add_ideas = pact_qim_logs add_tech_bonus = { name = pact_qim_logs bonus = 1.0 uses = 2 category = electronics category = industry } }
 	}
 
 	focus = {
@@ -548,10 +548,10 @@ focus_tree = {
 		y = 3
 		cost = 5
 		prerequisite = { focus = pact_qim_logs }
-		available = { has_global_flag = pact_pages_done NOT = { has_global_flag = pact_umbrella_guilty } }
+		available = { controls_state = 432 num_of_factories > 19 }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 1 }
-		completion_reward = { set_country_flag = pact_page_public custom_effect_tooltip = pact_page_public_tt hidden_effect = { set_variable = { global.pact_public_page = pact_page } every_other_country = { limit = { pact_big = yes } country_event = pact_lobby.23 } } }
+		completion_reward = { add_tech_bonus = { name = pact_qim_show_page bonus = 1.0 uses = 2 category = infantry_weapons category = artillery } add_equipment_to_stockpile = { type = artillery_equipment amount = 150 producer = ROOT } }
 	}
 
 	focus = {
@@ -561,10 +561,10 @@ focus_tree = {
 		y = 3
 		cost = 5
 		prerequisite = { focus = pact_qim_logs }
-		available = { has_global_flag = pact_exposed NOT = { has_country_flag = pact_culprit } }
+		available = { any_other_country = { pact_big = yes NOT = { is_in_faction_with = ROOT } } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { random_other_country = { limit = { has_country_flag = pact_culprit } add_ideas = pact_qim_cut_off } add_ideas = pact_qim_clean_server }
+		completion_reward = { custom_effect_tooltip = pact_qim_cut_tt hidden_effect = { pact_qim_find_top = yes if = { limit = { has_country_flag = pact_qim_found } event_target:pact_qim_target = { add_ideas = pact_qim_cut_off } } } add_ideas = pact_qim_clean_server }
 	}
 
 	focus = {
@@ -574,7 +574,7 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = pact_qim_medusa }
-		available = { date > 1939.6.30 any_other_country = { pact_big = yes NOT = { has_war_with = ROOT } } }
+		available = { date > 1937.8.31 is_subject = no OR = { is_in_faction = no is_faction_leader = yes } any_other_country = { pact_big = yes is_in_faction = no NOT = { has_war_with = ROOT } } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
 		completion_reward = { country_event = pact_qim.26 custom_effect_tooltip = pact_qim_chair_tt }
@@ -643,7 +643,7 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = pact_qim_spare_server }
-		available = { date > 1938.8.31 custom_trigger_tooltip = { tooltip = pact_qim_last_call_need_tt any_other_country = { pact_big = yes check_variable = { pact_parts > 1 } NOT = { is_in_faction_with = ROOT } } } }
+		available = { date > 1937.12.31 custom_trigger_tooltip = { tooltip = pact_qim_last_call_need_tt any_other_country = { pact_big = yes NOT = { is_in_faction_with = ROOT } num_of_factories > 49 } } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 8 }
 		completion_reward = { custom_effect_tooltip = pact_qim_last_call_tt hidden_effect = { pact_qim_call_everyone = yes } }

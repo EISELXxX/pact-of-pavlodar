@@ -1,0 +1,19 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+pact_qmk_order_a = {
+	name = "pact_qmk a"
+	desc = ""
+	allowed = { original_tag = QMK }
+	enable = { has_country_flag = pact_path_a }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qmk_gloves pact_qmk_silver pact_qmk_ambass pact_qmk_sugar pact_qmk_coins pact_qmk_two pact_qmk_bank pact_qmk_guardp pact_qmk_march pact_qmk_horse pact_qmk_lionh pact_qmk_letters pact_qmk_nurik pact_qmk_small pact_qmk_crown pact_qmk_act pact_qmk_pupil pact_qmk_league pact_qmk_cloak pact_qmk_steppe pact_qmk_roar pact_qmk_back pact_qmk_collect pact_qmk_percent pact_qmk_vault pact_qmk_steelw pact_qmk_port pact_qmk_rail pact_qmk_opera pact_qmk_airf pact_qmk_expo pact_qmk_sealf pact_qmk_throne pact_qmk_emperor }
+	weight = { factor = 1.0 }
+}
+pact_qmk_order_b = {
+	name = "pact_qmk b"
+	desc = ""
+	allowed = { original_tag = QMK }
+	enable = { has_country_flag = pact_path_b }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qmk_gloves pact_qmk_silver pact_qmk_ambass pact_qmk_sugar pact_qmk_coins pact_qmk_two pact_qmk_bank pact_qmk_guardp pact_qmk_march pact_qmk_horse pact_qmk_lionh pact_qmk_letters pact_qmk_nurik pact_qmk_small pact_qmk_kimono pact_qmk_crown pact_qmk_cloak pact_qmk_steppe pact_qmk_roar pact_qmk_blackg pact_qmk_judge pact_qmk_darkh pact_qmk_back pact_qmk_act pact_qmk_pupil pact_qmk_league pact_qmk_collect pact_qmk_percent pact_qmk_vault pact_qmk_steelw pact_qmk_port pact_qmk_rail pact_qmk_opera pact_qmk_airf pact_qmk_expo pact_qmk_sealf pact_qmk_throne pact_qmk_emperor }
+	weight = { factor = 1.0 }
+}

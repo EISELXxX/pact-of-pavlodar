@@ -112,10 +112,10 @@ module.exports = function addEditorActions({add, scope, target, area, other, act
   add('army','spawn_corps','Корпус · 3 дивизии шаблона 1','Corps · three template 1 divisions',spawn(0,3),canSpawn,true)
  }
  for(const [tag,focus,ru,en] of [
-  ['QAD','A43','Адам · Наше море','Adam · Our Sea'],['QIM','pact_qim_second_pc','Имран · Собрать второй компьютер','Imran · Second Computer'],
-  ['QNR','N05','Нурик · Степная буря','Nurik · Steppe Storm'],['QNR','N08','Нурик · Письмо правителям','Nurik · Letter to the Rulers'],
+  ['QAD','pact_qad_our_sea','Адам · Наше море','Adam · Our Sea'],['QIM','pact_qim_second_pc','Имран · Собрать второй компьютер','Imran · Second Computer'],
+  ['QNR','pact_qnr_storm','Нурасыл · Степная буря','Nurasyl · Steppe Storm'],['QNR','pact_qnr_horizon','Нурасыл · Великая охота','Nurasyl · The Great Hunt'],
   ['QMD','pact_qmd_pot','Мадияр · Государственная мантоварка','Madiyar · State Manti Lab'],['QDV','P40','Давид · Конгресс Амбреллы','David · Umbrella Congress'],
-  ['QOT','T02','Орден · Выдвинуть императора','Order · Nominate the Emperor'],['QZK','Z41','Захар · Перевал','Zakhar · The Pass']
+  ['QOT','T02','Орден · Выдвинуть императора','Order · Nominate the Emperor'],['QZK','pact_qzk_chat','Захар · Большие набеги','Zakhar · Big Raids']
  ]) {
   const id=focus.startsWith('pact_')?focus:'pact_x_'+focus
   const tree=fs.readFileSync(path.join(campaign,'common/national_focus','pact_'+tag.toLowerCase()+'.txt'),'utf8')

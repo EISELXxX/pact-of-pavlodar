@@ -1,0 +1,8 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+# Дотянется ли орда. Скоуп: жертва
+pact_qnr_reach = { OR = {
+	is_neighbor_of = QNR
+	AND = { tag = QIM QAR = { exists = yes is_neighbor_of = QNR NOT = { has_war_with = QNR } } }
+	AND = { tag = QMD QOT = { exists = yes is_neighbor_of = QNR NOT = { has_war_with = QNR } } }
+	AND = { tag = QAD QMK = { exists = yes is_neighbor_of = QNR NOT = { has_war_with = QNR } } }
+} }

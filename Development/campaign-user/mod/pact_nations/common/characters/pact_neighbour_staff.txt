@@ -1,0 +1,387 @@
+# Генералы соседей. Собирает Development/tools/campaign/staff.py
+characters = {
+ pact_staff_qnr_1 = {
+  name = pact_staff_qnr_1
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord1.dds" }
+  }
+  field_marshal = {
+    skill = 4
+    attack_skill = 5
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_rush offensive_doctrine }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qnr_2 = {
+  name = pact_staff_qnr_2
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord2.dds" }
+  }
+  corps_commander = {
+    skill = 4
+    attack_skill = 5
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_gambler cavalry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qnr_3 = {
+  name = pact_staff_qnr_3
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 4
+    defense_skill = 2
+    planning_skill = 2
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_loot cavalry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qnr_4 = {
+  name = pact_staff_qnr_4
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_4.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 2
+    defense_skill = 2
+    planning_skill = 2
+    logistics_skill = 4
+    traits = { pact_g_mid pact_g_store desert_fox }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qnr_5 = {
+  name = pact_staff_qnr_5
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_5.dds" }
+  }
+  corps_commander = {
+    skill = 1
+    attack_skill = 2
+    defense_skill = 1
+    planning_skill = 1
+    logistics_skill = 1
+    traits = { pact_g_weak pact_g_student cavalry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qzk_1 = {
+  name = pact_staff_qzk_1
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds" }
+  }
+  field_marshal = {
+    skill = 4
+    attack_skill = 4
+    defense_skill = 5
+    planning_skill = 1
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_frost defensive_doctrine }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qzk_2 = {
+  name = pact_staff_qzk_2
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds" }
+  }
+  corps_commander = {
+    skill = 4
+    attack_skill = 6
+    defense_skill = 3
+    planning_skill = 1
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_ram infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qzk_3 = {
+  name = pact_staff_qzk_3
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 2
+    defense_skill = 4
+    planning_skill = 2
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_wall ranger }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qzk_4 = {
+  name = pact_staff_qzk_4
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 4
+    defense_skill = 2
+    planning_skill = 1
+    logistics_skill = 3
+    traits = { pact_g_mid pact_g_loot naval_invader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qzk_5 = {
+  name = pact_staff_qzk_5
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds" }
+  }
+  corps_commander = {
+    skill = 1
+    attack_skill = 2
+    defense_skill = 1
+    planning_skill = 1
+    logistics_skill = 1
+    traits = { pact_g_weak pact_g_loved }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qar_1 = {
+  name = pact_staff_qar_1
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds" }
+  }
+  field_marshal = {
+    skill = 4
+    attack_skill = 2
+    defense_skill = 6
+    planning_skill = 3
+    logistics_skill = 2
+    traits = { pact_g_strong pact_g_wall defensive_doctrine }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qar_2 = {
+  name = pact_staff_qar_2
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds" }
+  }
+  corps_commander = {
+    skill = 4
+    attack_skill = 3
+    defense_skill = 5
+    planning_skill = 2
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_quiet trait_mountaineer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qar_3 = {
+  name = pact_staff_qar_3
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_5.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 1
+    defense_skill = 5
+    planning_skill = 2
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_wall infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qar_4 = {
+  name = pact_staff_qar_4
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 2
+    defense_skill = 2
+    planning_skill = 2
+    logistics_skill = 4
+    traits = { pact_g_mid pact_g_store desert_fox }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qar_5 = {
+  name = pact_staff_qar_5
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_4.dds" }
+  }
+  corps_commander = {
+    skill = 1
+    attack_skill = 2
+    defense_skill = 2
+    planning_skill = 1
+    logistics_skill = 1
+    traits = { pact_g_weak pact_g_student hill_fighter }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_1 = {
+  name = pact_staff_qmk_1
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds" }
+  }
+  field_marshal = {
+    skill = 4
+    attack_skill = 3
+    defense_skill = 3
+    planning_skill = 5
+    logistics_skill = 3
+    traits = { pact_g_strong pact_g_planner thorough_planner }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_2 = {
+  name = pact_staff_qmk_2
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds" }
+  }
+  corps_commander = {
+    skill = 4
+    attack_skill = 4
+    defense_skill = 3
+    planning_skill = 4
+    logistics_skill = 2
+    traits = { pact_g_strong pact_g_tank panzer_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_3 = {
+  name = pact_staff_qmk_3
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 3
+    defense_skill = 3
+    planning_skill = 2
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_star infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_4 = {
+  name = pact_staff_qmk_4
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 1
+    defense_skill = 4
+    planning_skill = 3
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_gun trait_engineer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_5 = {
+  name = pact_staff_qmk_5
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 3
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_scout trickster }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qmk_6 = {
+  name = pact_staff_qmk_6
+  portraits = {
+    army = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds" }
+  }
+  corps_commander = {
+    skill = 1
+    attack_skill = 1
+    defense_skill = 1
+    planning_skill = 1
+    logistics_skill = 2
+    traits = { pact_g_weak pact_g_star }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qot_1 = {
+  name = pact_staff_qot_1
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds" }
+  }
+  field_marshal = {
+    skill = 4
+    attack_skill = 4
+    defense_skill = 4
+    planning_skill = 3
+    logistics_skill = 2
+    traits = { pact_g_strong pact_g_quiet inspirational_leader }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qot_2 = {
+  name = pact_staff_qot_2
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds" }
+  }
+  corps_commander = {
+    skill = 4
+    attack_skill = 3
+    defense_skill = 6
+    planning_skill = 2
+    logistics_skill = 2
+    traits = { pact_g_strong pact_g_wall trait_mountaineer }
+    legacy_id = -1
+  }
+ }
+
+ pact_staff_qot_3 = {
+  name = pact_staff_qot_3
+  portraits = {
+    army = { large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_5.dds" }
+  }
+  corps_commander = {
+    skill = 3
+    attack_skill = 3
+    defense_skill = 2
+    planning_skill = 3
+    logistics_skill = 2
+    traits = { pact_g_mid pact_g_loved infantry_leader }
+    legacy_id = -1
+  }
+ }
+
+}

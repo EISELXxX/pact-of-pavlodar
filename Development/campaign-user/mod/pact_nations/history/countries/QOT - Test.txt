@@ -7,6 +7,9 @@ set_convoys = 24
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { democratic = 10 neutrality = 10 fascism = 70 communism = 10 }
 recruit_character = QOT_pact_ruler
+recruit_character = pact_staff_qot_1
+recruit_character = pact_staff_qot_2
+recruit_character = pact_staff_qot_3
 add_ideas = pact_regime_qot
 
 # BEGIN PACT CAMPAIGN START

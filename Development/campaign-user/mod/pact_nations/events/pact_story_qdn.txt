@@ -78,9 +78,9 @@ country_event = {
 	}
 	option = {
 		name = pact_qdn.4.o1
-		trigger = { NOT = { has_country_flag = pact_lent } NOT = { has_war_with = FROM } pact_qdn_has_own_part = yes }
+		trigger = { NOT = { tag = QAD } pact_can_join_from = yes }
 		ai_chance = { factor = 20 modifier = { factor = 6 check_variable = { pact_dan_came > 1 } } }
-		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } add_equipment_to_stockpile = { type = convoy amount = 15 producer = ROOT } add_ideas = pact_connected custom_effect_tooltip = pact_qdn_lend_tt hidden_effect = { pact_qdn_lend_to = yes FROM = { country_event = { id = pact_qdn.15 days = 1 } } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT } add_equipment_to_stockpile = { type = convoy amount = 15 producer = ROOT } pact_join_from = yes hidden_effect = { FROM = { country_event = { id = pact_qdn.15 days = 1 } } }
 	}
 }
 
@@ -174,7 +174,7 @@ country_event = {
 	timeout_days = 50
 	option = {
 		name = pact_qdn.9.o0
-		trigger = { is_in_faction = no is_subject = no NOT = { has_war_with = FROM } }
+		trigger = { pact_loner = no is_in_faction = no is_subject = no NOT = { has_war_with = FROM } }
 		ai_chance = { factor = 60 }
 		add_equipment_to_stockpile = { type = convoy amount = 10 producer = ROOT } capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } FROM = { add_to_faction = ROOT } hidden_effect = { add_ai_strategy = { type = alliance id = "QDN" value = 200 } } hidden_effect = { FROM = { country_event = { id = pact_qdn.10 days = 1 } } }
 	}
@@ -247,26 +247,20 @@ country_event = {
 	is_triggered_only = yes
 	timeout_days = 60
 	option = {
-		name = pact_qdn.13.o0
-		trigger = { QAD = { exists = yes controls_state = 340 owns_state = 340 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
-		ai_chance = { factor = 10 }
-		custom_effect_tooltip = pact_qdn_court_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qdn.14 } } }
-	}
-	option = {
 		name = pact_qdn.13.o1
-		trigger = { QIM = { exists = yes controls_state = 432 owns_state = 432 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
+		trigger = { QIM = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 30 }
 		custom_effect_tooltip = pact_qdn_court_sent_tt hidden_effect = { QIM = { country_event = { id = pact_qdn.14 } } }
 	}
 	option = {
 		name = pact_qdn.13.o2
-		trigger = { QDV = { exists = yes controls_state = 308 owns_state = 308 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
+		trigger = { QDV = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 15 }
 		custom_effect_tooltip = pact_qdn_court_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qdn.14 } } }
 	}
 	option = {
 		name = pact_qdn.13.o3
-		trigger = { QMD = { exists = yes controls_state = 187 owns_state = 187 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } } }
+		trigger = { QMD = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } } }
 		ai_chance = { factor = 15 }
 		custom_effect_tooltip = pact_qdn_court_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qdn.14 } } }
 	}
@@ -286,9 +280,9 @@ country_event = {
 	timeout_days = 50
 	option = {
 		name = pact_qdn.14.o0
-		trigger = { NOT = { has_country_flag = pact_lent } NOT = { has_war_with = FROM } pact_qdn_has_own_part = yes }
+		trigger = { pact_can_join_from = yes }
 		ai_chance = { factor = 35 modifier = { factor = 3 has_war = yes } }
-		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } custom_effect_tooltip = pact_qdn_lend_tt hidden_effect = { pact_qdn_lend_to = yes FROM = { give_guarantee = ROOT add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 producer = ROOT } country_event = { id = pact_qdn.15 days = 1 } } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } pact_join_from = yes hidden_effect = { FROM = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 producer = ROOT } country_event = { id = pact_qdn.15 days = 1 } } }
 	}
 	option = {
 		name = pact_qdn.14.o1
@@ -307,7 +301,7 @@ country_event = {
 	option = {
 		name = pact_qdn.15.o0
 		ai_chance = { factor = 10 }
-		custom_effect_tooltip = pact_qdn_got_loan_tt
+		add_political_power = 75 add_stability = 0.03
 	}
 }
 
@@ -441,9 +435,9 @@ country_event = {
 	timeout_days = 50
 	option = {
 		name = pact_qdn.22.o0
-		trigger = { NOT = { has_country_flag = pact_lent } NOT = { has_war_with = FROM } pact_qdn_has_own_part = yes }
-		ai_chance = { factor = 60 modifier = { factor = 0.3 check_variable = { pact_parts > 2 } } }
-		add_research_slot = 1 custom_effect_tooltip = pact_qdn_lend_tt hidden_effect = { pact_qdn_lend_to = yes FROM = { country_event = { id = pact_qdn.15 days = 1 } } }
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { factor = 60 }
+		add_research_slot = 1 if = { limit = { pact_can_join_from = yes } pact_join_from = yes } hidden_effect = { FROM = { add_research_slot = 1 country_event = { id = pact_qdn.15 days = 1 } } }
 	}
 	option = {
 		name = pact_qdn.22.o1
@@ -624,7 +618,7 @@ country_event = {
 	timeout_days = 50
 	option = {
 		name = pact_qdn.31.o0
-		trigger = { is_in_faction = no is_subject = no NOT = { has_war_with = FROM } }
+		trigger = { pact_loner = no is_in_faction = no is_subject = no NOT = { has_war_with = FROM } }
 		ai_chance = { factor = 35 modifier = { factor = 0.3 pact_big = yes } modifier = { factor = 3 FROM = { check_variable = { pact_orders_done > 0 } } } modifier = { factor = 2 FROM = { check_variable = { pact_orders_done > 1 } } } modifier = { factor = 2 OR = { has_government = fascism has_government = neutrality } } modifier = { factor = 0.2 has_government = democratic } }
 		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT } FROM = { add_to_faction = ROOT } hidden_effect = { add_ai_strategy = { type = alliance id = "QDN" value = 200 } } hidden_effect = { FROM = { country_event = { id = pact_qdn.32 days = 1 } } }
 	}

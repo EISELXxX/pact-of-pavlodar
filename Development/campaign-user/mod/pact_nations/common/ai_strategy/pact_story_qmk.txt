@@ -1,0 +1,97 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+pact_qmk_army = {
+	allowed = { original_tag = QMK }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = infantry value = 85 }
+	ai_strategy = { type = role_ratio id = armor value = 12 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 60 }
+	ai_strategy = { type = build_building id = industrial_complex value = 60 }
+	ai_strategy = { type = building_target id = arms_factory value = 45 }
+}
+pact_qmk_to_qad = {
+	allowed = { original_tag = QMK }
+	enable = { has_country_flag = pact_qmk_ready_back QAD = { exists = yes } NOT = { has_war_with = QAD } NOT = { is_in_faction_with = QAD } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QAD value = 200 }
+	ai_strategy = { type = prepare_for_war id = QAD value = 300 }
+	ai_strategy = { type = alliance id = QAD value = -500 }
+	ai_strategy = { type = front_unit_request tag = QAD value = 120 }
+}
+pact_qmk_vs_qad = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QAD }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QAD value = 300 }
+	ai_strategy = { type = front_unit_request tag = QAD value = 200 }
+	ai_strategy = { type = front_control tag = QAD ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+}
+pact_qmk_wary = {
+	allowed = { original_tag = QMK }
+	enable = { has_war = no }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request tag = QAD value = 60 }
+	ai_strategy = { type = front_unit_request tag = QNR value = 40 }
+	ai_strategy = { type = contain id = QAD value = 100 }
+}
+pact_qmk_to_qar = {
+	allowed = { original_tag = QMK }
+	enable = { has_country_flag = pact_qmk_ready_qar QAR = { exists = yes } NOT = { has_war_with = QAR } NOT = { is_in_faction_with = QAR } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = antagonize id = QAR value = 200 }
+	ai_strategy = { type = prepare_for_war id = QAR value = 300 }
+	ai_strategy = { type = alliance id = QAR value = -500 }
+	ai_strategy = { type = front_unit_request tag = QAR value = 80 }
+}
+pact_qmk_vs_qar = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QAR }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QAR value = 300 }
+	ai_strategy = { type = front_unit_request tag = QAR value = 200 }
+	ai_strategy = { type = front_control tag = QAR ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+}
+pact_qmk_vs_qim = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QIM }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QIM value = 300 }
+	ai_strategy = { type = front_unit_request tag = QIM value = 200 }
+	ai_strategy = { type = front_control tag = QIM ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+	ai_strategy = { type = invade id = QIM value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = QIM value = 120 }
+	ai_strategy = { type = front_control tag = QIM ratio = 0.0 priority = 100 ordertype = invasion execute_order = yes }
+}
+pact_qmk_vs_qmd = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QMD }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QMD value = 300 }
+	ai_strategy = { type = front_unit_request tag = QMD value = 200 }
+	ai_strategy = { type = front_control tag = QMD ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+	ai_strategy = { type = invade id = QMD value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = QMD value = 120 }
+	ai_strategy = { type = front_control tag = QMD ratio = 0.0 priority = 100 ordertype = invasion execute_order = yes }
+}
+pact_qmk_vs_qdn = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QDN }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QDN value = 300 }
+	ai_strategy = { type = front_unit_request tag = QDN value = 200 }
+	ai_strategy = { type = front_control tag = QDN ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+	ai_strategy = { type = invade id = QDN value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = QDN value = 120 }
+	ai_strategy = { type = front_control tag = QDN ratio = 0.0 priority = 100 ordertype = invasion execute_order = yes }
+}
+pact_qmk_vs_qdv = {
+	allowed = { original_tag = QMK }
+	enable = { has_war_with = QDV }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = QDV value = 300 }
+	ai_strategy = { type = front_unit_request tag = QDV value = 200 }
+	ai_strategy = { type = front_control tag = QDV ratio = 0.0 priority = 100 ordertype = front execution_type = balanced execute_order = yes manual_attack = yes }
+	ai_strategy = { type = invade id = QDV value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = QDV value = 120 }
+	ai_strategy = { type = front_control tag = QDV ratio = 0.0 priority = 100 ordertype = invasion execute_order = yes }
+}

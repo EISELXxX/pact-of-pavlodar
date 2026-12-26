@@ -1,0 +1,448 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+add_namespace = pact_qar
+
+country_event = {
+	id = pact_qar.1
+	title = pact_qar.1.t
+	desc = pact_qar.1.d
+	picture = GFX_report_event_PER_shah_inspection
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.1.o0
+		ai_chance = { factor = 12 }
+		add_stability = 0.06 add_political_power = 50
+	}
+	option = {
+		name = pact_qar.1.o1
+		ai_chance = { factor = 9 }
+		481 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } army_experience = 25
+	}
+}
+
+country_event = {
+	id = pact_qar.2
+	title = pact_qar.2.t
+	desc = pact_qar.2.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.2.o0
+		ai_chance = { factor = 12 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT }
+	}
+	option = {
+		name = pact_qar.2.o1
+		ai_chance = { factor = 8 }
+		add_political_power = 70 add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = pact_qar.3
+	title = pact_qar.3.t
+	desc = pact_qar.3.d
+	picture = GFX_report_event_bunker_01
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.3.o0
+		ai_chance = { factor = 12 }
+		army_experience = 35 custom_effect_tooltip = pact_qar_sq_2_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	}
+	option = {
+		name = pact_qar.3.o1
+		ai_chance = { factor = 9 }
+		add_stability = 0.06 add_political_power = 60
+	}
+}
+
+country_event = {
+	id = pact_qar.20
+	title = pact_qar.20.t
+	desc = pact_qar.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 45
+	option = {
+		name = pact_qar.20.o0
+		ai_chance = { factor = 12 }
+		army_experience = 35 add_political_power = -25 add_stability = 0.03
+	}
+	option = {
+		name = pact_qar.20.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.07 custom_effect_tooltip = pact_qar_mark_tt hidden_effect = { set_country_flag = pact_qar_marked }
+	}
+	option = {
+		name = pact_qar.20.o2
+		ai_chance = { factor = 7 }
+		add_political_power = 60 add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = pact_qar.21
+	title = pact_qar.21.t
+	desc = pact_qar.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 45
+	option = {
+		name = pact_qar.21.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.08 add_stability = 0.02
+	}
+	option = {
+		name = pact_qar.21.o1
+		ai_chance = { factor = 11 }
+		army_experience = 30 add_political_power = 30
+	}
+	option = {
+		name = pact_qar.21.o2
+		ai_chance = { factor = 8 }
+		QAR = { add_opinion_modifier = { target = ROOT modifier = pact_qar_balm } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } add_political_power = -20
+	}
+}
+
+country_event = {
+	id = pact_qar.22
+	title = pact_qar.22.t
+	desc = pact_qar.22.d
+	picture = GFX_report_event_imperial_conference
+	is_triggered_only = yes
+	timeout_days = 45
+	option = {
+		name = pact_qar.22.o0
+		trigger = { is_in_faction = no QAR = { exists = yes is_faction_leader = yes NOT = { has_war_with = ROOT } } }
+		ai_chance = { factor = 9 }
+		hidden_effect = { QAR = { add_to_faction = ROOT } add_ai_strategy = { type = alliance id = "QAR" value = 300 } QOT = { add_opinion_modifier = { target = ROOT modifier = pact_qzk_gang } } } custom_effect_tooltip = pact_qar_join_tt army_experience = 20
+	}
+	option = {
+		name = pact_qar.22.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.06 every_owned_state = { limit = { is_core_of = ROOT is_capital = yes } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } }
+	}
+	option = {
+		name = pact_qar.22.o2
+		ai_chance = { factor = 9 }
+		add_political_power = 70
+	}
+}
+
+country_event = {
+	id = pact_qar.30
+	title = pact_qar.30.t
+	desc = pact_qar.30.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	timeout_days = 45
+	option = {
+		name = pact_qar.30.o0
+		trigger = { has_political_power > 69 has_equipment = { infantry_equipment > 1999 } }
+		ai_chance = { factor = 9 }
+		add_political_power = -70 add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } custom_effect_tooltip = pact_qar_paid_tt hidden_effect = { QAR = { set_country_flag = pact_qar_paid add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } } }
+	}
+	option = {
+		name = pact_qar.30.o1
+		ai_chance = { factor = 7 }
+		add_stability = -0.06 add_war_support = -0.06 custom_effect_tooltip = pact_qar_sorry_tt hidden_effect = { QAR = { set_country_flag = pact_qar_paid } }
+	}
+	option = {
+		name = pact_qar.30.o2
+		ai_chance = { factor = 12 }
+		add_stability = 0.06 add_war_support = 0.06 custom_effect_tooltip = pact_qar_laughed_tt hidden_effect = { QAR = { set_country_flag = pact_qar_insulted } }
+	}
+}
+
+country_event = {
+	id = pact_qar.31
+	title = pact_qar.31.t
+	desc = pact_qar.31.d
+	picture = GFX_report_event_generic_battle
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.31.o0
+		ai_chance = { factor = 12 }
+		add_war_support = 0.12 add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT }
+	}
+	option = {
+		name = pact_qar.31.o1
+		ai_chance = { factor = 10 }
+		add_stability = 0.08 army_experience = 30
+	}
+	option = {
+		name = pact_qar.31.o2
+		ai_chance = { factor = 9 }
+		add_manpower = 50000 add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = pact_qar.40
+	title = pact_qar.40.t
+	desc = pact_qar.40.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qar.40.o0
+		ai_chance = { factor = 5 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.40.o1
+		ai_chance = { factor = 10 }
+		add_timed_idea = { idea = pact_qar_i_passed days = 240 } army_experience = 35 custom_effect_tooltip = pact_qar_right_tt
+	}
+	option = {
+		name = pact_qar.40.o2
+		ai_chance = { factor = 4 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.40.o3
+		ai_chance = { factor = 3 }
+		add_war_support = -0.04 add_political_power = -15
+	}
+}
+
+country_event = {
+	id = pact_qar.41
+	title = pact_qar.41.t
+	desc = pact_qar.41.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qar.41.o0
+		ai_chance = { factor = 10 }
+		add_timed_idea = { idea = pact_qar_i_passed days = 240 } army_experience = 35 custom_effect_tooltip = pact_qar_right_tt
+	}
+	option = {
+		name = pact_qar.41.o1
+		ai_chance = { factor = 5 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.41.o2
+		ai_chance = { factor = 5 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.41.o3
+		ai_chance = { factor = 3 }
+		add_war_support = -0.04 add_political_power = -15
+	}
+}
+
+country_event = {
+	id = pact_qar.42
+	title = pact_qar.42.t
+	desc = pact_qar.42.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qar.42.o0
+		ai_chance = { factor = 5 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.42.o1
+		ai_chance = { factor = 6 }
+		add_timed_idea = { idea = pact_qar_i_failed days = 120 } add_stability = -0.03 custom_effect_tooltip = pact_qar_wrong_tt
+	}
+	option = {
+		name = pact_qar.42.o2
+		ai_chance = { factor = 10 }
+		add_timed_idea = { idea = pact_qar_i_passed days = 240 } army_experience = 35 custom_effect_tooltip = pact_qar_right_tt
+	}
+	option = {
+		name = pact_qar.42.o3
+		ai_chance = { factor = 3 }
+		add_war_support = -0.04 add_political_power = -15
+	}
+}
+
+country_event = {
+	id = pact_qar.43
+	title = pact_qar.43.t
+	desc = pact_qar.43.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qar.43.o0
+		trigger = { has_political_power > 29 }
+		ai_chance = { factor = 11 }
+		add_political_power = -30 army_experience = 10
+	}
+	option = {
+		name = pact_qar.43.o1
+		ai_chance = { factor = 9 }
+		add_timed_idea = { idea = pact_qar_i_homesick days = 150 } army_experience = 35
+	}
+	option = {
+		name = pact_qar.43.o2
+		ai_chance = { factor = 8 }
+		add_political_power = -15 custom_effect_tooltip = pact_qar_fake_tt hidden_effect = { QAR = { add_timed_idea = { idea = pact_qar_i_homesick days = 180 } } }
+	}
+}
+
+country_event = {
+	id = pact_qar.45
+	title = pact_qar.45.t
+	desc = pact_qar.45.d
+	picture = GFX_report_event_CZE_exiles_flag_army_soldiers_and_officers
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.45.o0
+		ai_chance = { factor = 12 }
+		add_political_power = -30 add_timed_idea = { idea = pact_qar_i_letters days = 150 }
+	}
+	option = {
+		name = pact_qar.45.o1
+		ai_chance = { factor = 9 }
+		add_manpower = 15000 add_stability = -0.04 add_timed_idea = { idea = pact_qar_i_letters days = 90 }
+	}
+	option = {
+		name = pact_qar.45.o2
+		ai_chance = { factor = 9 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 } add_war_support = 0.04 add_timed_idea = { idea = pact_qar_i_letters days = 120 }
+	}
+}
+
+country_event = {
+	id = pact_qar.46
+	title = pact_qar.46.t
+	desc = pact_qar.46.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.46.o0
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qar_help_tt hidden_effect = { division_template = { name = "Стража Ворот" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.7 start_equipment_factor = 1.0" owner = PREV count = 4 } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT }
+	}
+	option = {
+		name = pact_qar.46.o1
+		ai_chance = { factor = 4 }
+		add_war_support = 0.15 add_political_power = 100
+	}
+}
+
+country_event = {
+	id = pact_qar.50
+	title = pact_qar.50.t
+	desc = pact_qar.50.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.50.o0
+		ai_chance = { factor = 12 }
+		army_experience = 20 add_stability = 0.02
+	}
+	option = {
+		name = pact_qar.50.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.06 add_political_power = -20
+	}
+	option = {
+		name = pact_qar.50.o2
+		ai_chance = { factor = 9 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 250 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qar.51
+	title = pact_qar.51.t
+	desc = pact_qar.51.d
+	picture = GFX_report_event_generic_battle
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.51.o0
+		ai_chance = { factor = 13 }
+		army_experience = 30
+	}
+	option = {
+		name = pact_qar.51.o1
+		ai_chance = { factor = 7 }
+		add_stability = 0.05 add_political_power = 40
+	}
+}
+
+country_event = {
+	id = pact_qar.63
+	title = pact_qar.63.t
+	desc = pact_qar.63.d
+	picture = GFX_report_event_GER_bormann
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qar.63.o0
+		ai_chance = { factor = 14 }
+		army_experience = 60 custom_effect_tooltip = pact_qar_take_tt hidden_effect = { division_template = { name = "Стража Ворот" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 4 } } }
+	}
+	option = {
+		name = pact_qar.63.o1
+		ai_chance = { factor = 10 }
+		every_owned_state = { limit = { is_core_of = ROOT any_neighbor_state = { NOT = { is_owned_by = ROOT } } } add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+	}
+	option = {
+		name = pact_qar.63.o2
+		ai_chance = { factor = 7 }
+		add_political_power = 250 add_stability = 0.08
+	}
+}
+
+news_event = {
+	id = pact_qar.70
+	title = pact_qar.70.t
+	desc = pact_qar.70.d
+	picture = GFX_news_event_king_speech
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.70.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qar.71
+	title = pact_qar.71.t
+	desc = pact_qar.71.d
+	picture = GFX_news_event_generic_anglo_iraqi_war_2
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.71.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qar.72
+	title = pact_qar.72.t
+	desc = pact_qar.72.d
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qar.72.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}

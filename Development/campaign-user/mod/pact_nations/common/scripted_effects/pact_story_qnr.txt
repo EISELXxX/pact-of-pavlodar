@@ -1,0 +1,195 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+pact_qnr_start = {
+	set_variable = { pact_banners = 8 }
+	set_variable = { pact_hunger = 35 }
+	add_ideas = pact_qnr_i_horde_1
+	build_railway = { level = 3 build_only_on_allied = yes start_state = 329 target_state = 323 } build_railway = { level = 3 build_only_on_allied = yes start_state = 329 target_state = 389 } build_railway = { level = 3 build_only_on_allied = yes start_state = 329 target_state = 291 } build_railway = { level = 3 build_only_on_allied = yes start_state = 329 target_state = 289 }
+	division_template = { name = "Чёрный Тумен" is_locked = yes force_allow_recruiting = yes regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } cavalry = { x = 0 y = 2 } cavalry = { x = 1 y = 0 } cavalry = { x = 1 y = 1 } cavalry = { x = 1 y = 2 } cavalry = { x = 2 y = 0 } cavalry = { x = 2 y = 1 } cavalry = { x = 2 y = 2 } cavalry = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } }
+}
+# Дух зависит от числа знамён
+pact_qnr_level = {
+	clamp_variable = { var = pact_banners min = 0 max = 30 }
+	if = { limit = {  check_variable = { pact_banners < 15 } NOT = { has_idea = pact_qnr_i_horde_1 } } remove_ideas = pact_qnr_i_horde_2 remove_ideas = pact_qnr_i_horde_3 remove_ideas = pact_qnr_i_horde_4 remove_ideas = pact_qnr_i_horde_5 add_ideas = pact_qnr_i_horde_1 }
+	if = { limit = { check_variable = { pact_banners > 14 } check_variable = { pact_banners < 20 } NOT = { has_idea = pact_qnr_i_horde_2 } } remove_ideas = pact_qnr_i_horde_1 remove_ideas = pact_qnr_i_horde_3 remove_ideas = pact_qnr_i_horde_4 remove_ideas = pact_qnr_i_horde_5 add_ideas = pact_qnr_i_horde_2 }
+	if = { limit = { check_variable = { pact_banners > 19 } check_variable = { pact_banners < 25 } NOT = { has_idea = pact_qnr_i_horde_3 } } remove_ideas = pact_qnr_i_horde_1 remove_ideas = pact_qnr_i_horde_2 remove_ideas = pact_qnr_i_horde_4 remove_ideas = pact_qnr_i_horde_5 add_ideas = pact_qnr_i_horde_3 }
+	if = { limit = { check_variable = { pact_banners > 24 } check_variable = { pact_banners < 30 } NOT = { has_idea = pact_qnr_i_horde_4 } } remove_ideas = pact_qnr_i_horde_1 remove_ideas = pact_qnr_i_horde_2 remove_ideas = pact_qnr_i_horde_3 remove_ideas = pact_qnr_i_horde_5 add_ideas = pact_qnr_i_horde_4 }
+	if = { limit = { check_variable = { pact_banners > 29 } NOT = { has_idea = pact_qnr_i_horde_5 } } remove_ideas = pact_qnr_i_horde_1 remove_ideas = pact_qnr_i_horde_2 remove_ideas = pact_qnr_i_horde_3 remove_ideas = pact_qnr_i_horde_4 add_ideas = pact_qnr_i_horde_5 }
+}
+pact_qnr_unsaddle = { clr_country_flag = pact_qnr_rides clear_variable = pact_prey set_variable = { pact_hunger = 30 } }
+# Поход закончен
+pact_qnr_home = { clr_country_flag = pact_qnr_prey_war clr_country_flag = pact_qnr_wave clr_country_flag = pact_qnr_rides if = { limit = { has_idea = pact_near_i_guest } remove_ideas = pact_near_i_guest } set_variable = { pact_hunger = 15 } remove_ideas = pact_qnr_i_charge add_timed_idea = { idea = pact_qnr_i_tired days = 60 } country_event = { id = pact_qnr.5 days = 3 } }
+pact_qnr_charge = {
+	if = { limit = { has_completed_focus = pact_qnr_rumor } add_timed_idea = { idea = pact_qnr_i_charge days = 90 } }
+	else = { add_timed_idea = { idea = pact_qnr_i_charge days = 60 } }
+	remove_ideas = pact_qnr_i_tired
+}
+pact_qnr_daily = {
+	if = { limit = { is_ai = yes has_war = no is_subject = no } pact_qnr_ai_war = yes }
+	if = { limit = { has_war = yes } pact_qnr_treaties = yes }
+	if = { limit = { has_country_flag = { flag = pact_qnr_rides days > 29 } has_war = no } pact_qnr_strike = yes }
+}
+# ===== Три похода по плану =====
+pact_qnr_ai_war = {
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_ready_1 days > 14 } QRS = { pact_can_hit = yes } num_divisions > 22 }
+		clr_country_flag = pact_qnr_ready_1 set_country_flag = pact_qnr_one
+		pact_qnr_charge = yes
+		323 = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 6 } }
+		QRS = { add_timed_idea = { idea = pact_qnr_i_votes days = 100 } }
+		declare_war_on = { target = QRS type = take_claimed_state generator = { 316 310 296 269 } }
+		310 = { if = { limit = { is_owned_by = QRS } create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 4 allow_spawning_on_enemy_provs = yes } } }
+		269 = { if = { limit = { is_owned_by = QRS } create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 3 allow_spawning_on_enemy_provs = yes } } }
+		news_event = { id = pact_qnr.20 }
+		random_other_country = { limit = { pact_big = yes pact_mail_ok = yes } pact_mail = yes country_event = { id = pact_qnr.25 days = 25 } }
+		random_other_country = { limit = { pact_big = yes pact_mail_ok = yes } pact_mail = yes country_event = { id = pact_qnr.25 days = 32 } }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qnr_ready_2 days > 14 } QAR = { pact_can_hit = yes } num_divisions > 28 }
+		clr_country_flag = pact_qnr_ready_2 set_country_flag = pact_qnr_two
+		pact_qnr_charge = yes
+		389 = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		declare_war_on = { target = QAR type = take_claimed_state generator = { 413 383 365 354 } }
+		news_event = { id = pact_qnr.22 }
+		QMD = { if = { limit = { exists = yes } country_event = { id = pact_qnr.11 days = 5 } } }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qnr_ready_3 days > 14 } QMK = { pact_can_hit = yes } controls_state = 310 num_divisions > 34 }
+		clr_country_flag = pact_qnr_ready_3 set_country_flag = pact_qnr_three
+		pact_qnr_charge = yes
+		build_railway = { level = 3 build_only_on_allied = yes start_state = 329 target_state = 310 }
+		310 = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 5 } }
+		declare_war_on = { target = QMK type = take_claimed_state generator = { 302 318 332 333 } }
+		news_event = { id = pact_qnr.24 }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qnr_ready_4 days > 30 } NOT = { has_country_flag = pact_qnr_ready_3 } QOT = { pact_can_hit = yes } num_divisions > 40 }
+		clr_country_flag = pact_qnr_ready_4 set_country_flag = pact_qnr_prey_war
+		pact_qnr_charge = yes
+		291 = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		set_variable = { pact_prey = QOT }
+		declare_war_on = { target = QOT type = take_claimed_state generator = { 276 260 305 } }
+	}
+}
+# ===== Чем кончается поход =====
+pact_qnr_treaties = {
+	# Уния отдаёт восток и платит дань
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_one days > 20 } has_war_with = QRS OR = { AND = { controls_state = 316 controls_state = 310 controls_state = 296 controls_state = 269 } QRS = { surrender_progress > 0.60 } } }
+		clr_country_flag = pact_qnr_one set_country_flag = pact_qnr_one_done
+		if = { limit = { 316 = { is_owned_by = QRS } } transfer_state = 316 } if = { limit = { 310 = { is_owned_by = QRS } } transfer_state = 310 } if = { limit = { 296 = { is_owned_by = QRS } } transfer_state = 296 } if = { limit = { 269 = { is_owned_by = QRS } } transfer_state = 269 }
+		every_enemy_country = { limit = { OR = { tag = QRS AND = { OR = { is_in_faction_with = QRS is_subject_of = QRS } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 600 } } }
+		QRS = { add_ideas = pact_qnr_i_dan }
+		add_to_variable = { pact_banners = 4 } pact_qnr_level = yes pact_qnr_home = yes
+		news_event = { id = pact_qnr.21 }
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qnr_one days > 220 } has_war_with = QRS }
+		clr_country_flag = pact_qnr_one set_country_flag = pact_qnr_one_done
+		if = { limit = { controls_state = 316 316 = { is_owned_by = QRS } } transfer_state = 316 }
+		every_enemy_country = { limit = { OR = { tag = QRS AND = { OR = { is_in_faction_with = QRS is_subject_of = QRS } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 600 } } } pact_qnr_home = yes
+		news_event = { id = pact_qnr.21 }
+	}
+	# Арман: ничья через четыре месяца
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_two days > 130 } has_war_with = QAR }
+		clr_country_flag = pact_qnr_two set_country_flag = pact_qnr_two_done
+		if = { limit = { controls_state = 413 413 = { is_owned_by = QAR } } transfer_state = 413 }
+		every_enemy_country = { limit = { OR = { tag = QAR AND = { OR = { is_in_faction_with = QAR is_subject_of = QAR } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 500 } } }
+		pact_qnr_home = yes
+		news_event = { id = pact_qnr.23 }
+	}
+	# Максим: три месяца и четыре области либо семь месяцев и по домам
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_three days > 100 } has_war_with = QMK num_of_controlled_states > 32 QMK = { any_owned_state = { is_controlled_by = QNR } } }
+		clr_country_flag = pact_qnr_three set_country_flag = pact_qnr_three_done
+		QMK = { every_owned_state = { limit = { is_controlled_by = QNR is_capital = no } QNR = { transfer_state = PREV } } }
+		every_enemy_country = { limit = { OR = { tag = QMK AND = { OR = { is_in_faction_with = QMK is_subject_of = QMK } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 600 } } }
+		add_to_variable = { pact_banners = 4 } pact_qnr_level = yes pact_qnr_home = yes
+	}
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qnr_three days > 210 } has_war_with = QMK }
+		clr_country_flag = pact_qnr_three set_country_flag = pact_qnr_three_done
+		every_enemy_country = { limit = { OR = { tag = QMK AND = { OR = { is_in_faction_with = QMK is_subject_of = QMK } NOT = { any_controlled_state = { is_owned_by = ROOT } } } } } ROOT = { white_peace = PREV set_truce = { target = PREV days = 500 } } }
+		add_to_variable = { pact_banners = -2 } pact_qnr_level = yes pact_qnr_home = yes
+	}
+}
+# ===== Великая охота =====
+pact_qnr_hunt = {
+	if = {
+		limit = { has_country_flag = pact_qnr_hunting has_war = no is_subject = no is_ai = yes NOT = { has_country_flag = pact_qnr_rides } NOT = { has_country_flag = pact_qnr_ready_3 } num_divisions > 30 OR = { check_variable = { pact_hunger > 99 } AND = { check_variable = { pact_hunger > 45 } any_other_country = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes surrender_progress > 0.15 } } } }
+		if = { limit = { any_other_country = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes surrender_progress > 0.15 NOT = { has_country_flag = pact_qnr_paid } } }
+			random_other_country = { limit = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes surrender_progress > 0.15 NOT = { has_country_flag = pact_qnr_paid } } pact_qnr_become_prey = yes }
+		}
+		else_if = { limit = { any_other_country = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes has_country_flag = pact_qnr_marked NOT = { has_country_flag = pact_qnr_paid } } }
+			random_other_country = { limit = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes has_country_flag = pact_qnr_marked NOT = { has_country_flag = pact_qnr_paid } } pact_qnr_become_prey = yes }
+		}
+		else_if = { limit = { any_other_country = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes NOT = { has_country_flag = pact_qnr_paid } } }
+			random_other_country = { limit = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes NOT = { has_country_flag = pact_qnr_paid } } pact_qnr_become_prey = yes }
+		}
+		else = { random_other_country = { limit = { pact_near = yes is_neighbor_of = ROOT pact_can_hit = yes } pact_qnr_become_prey = yes } }
+	}
+}
+# Скоуп: жертва
+pact_qnr_become_prey = { QNR = { set_variable = { pact_prey = PREV } set_country_flag = pact_qnr_rides } if = { limit = { pact_big = yes } pact_near_pick_gate = yes country_event = pact_qnr.50 } }
+pact_qnr_other_prey = {
+	clr_country_flag = pact_qnr_rides
+	random_other_country = { limit = { pact_big = yes pact_can_hit = yes pact_qnr_reach = yes NOT = { has_country_flag = pact_qnr_paid } NOT = { has_country_flag = pact_qnr_pointed } } QNR = { set_variable = { pact_prey = PREV } set_country_flag = pact_qnr_rides } pact_near_pick_gate = yes country_event = { id = pact_qnr.52 days = 1 } }
+}
+pact_qnr_strike = {
+	clr_country_flag = pact_qnr_rides
+	if = {
+		limit = { has_variable = pact_prey var:pact_prey = { pact_can_hit = yes } }
+		pact_qnr_charge = yes
+		set_country_flag = pact_qnr_prey_war
+		clr_country_flag = pact_qnr_wave
+		# дорога к дальней цели: проход в обе стороны
+		if = { limit = { var:pact_prey = { tag = QIM NOT = { is_neighbor_of = QNR } } QAR = { exists = yes } } QAR = { diplomatic_relation = { country = QNR relation = military_access active = yes } } diplomatic_relation = { country = QAR relation = military_access active = yes } }
+		if = { limit = { var:pact_prey = { tag = QMD NOT = { is_neighbor_of = QNR } } QOT = { exists = yes } } QOT = { diplomatic_relation = { country = QNR relation = military_access active = yes } } diplomatic_relation = { country = QOT relation = military_access active = yes } }
+		if = { limit = { var:pact_prey = { tag = QAD NOT = { is_neighbor_of = QNR } } QMK = { exists = yes } } QMK = { diplomatic_relation = { country = QNR relation = military_access active = yes } } diplomatic_relation = { country = QMK relation = military_access active = yes } }
+		var:pact_prey = {
+			QNR = { declare_war_on = { target = PREV type = annex_everything } }
+			if = { limit = { pact_big = yes NOT = { is_neighbor_of = QNR } } if = { limit = { NOT = { has_variable = pact_gate } } pact_near_pick_gate = yes } else_if = { limit = { NOT = { var:pact_gate = { is_controlled_by = PREV } } } pact_near_pick_gate = yes } if = { limit = { has_variable = pact_gate } set_country_flag = { flag = pact_gate_used value = 1 days = 60 } if = { limit = { pact_near_gate_held = yes } set_country_flag = { flag = pact_gate_stood value = 1 days = 60 } } else = { clr_country_flag = pact_gate_stood var:pact_gate = { set_state_controller_to = QNR } } if = { limit = { QNR = { check_variable = { pact_banners > 29 } } } var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 15 allow_spawning_on_enemy_provs = yes } } } else_if = { limit = { QNR = { check_variable = { pact_banners > 24 } } } var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 13 allow_spawning_on_enemy_provs = yes } } } else_if = { limit = { QNR = { check_variable = { pact_banners > 19 } } } var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 11 allow_spawning_on_enemy_provs = yes } } } else_if = { limit = { QNR = { check_variable = { pact_banners > 14 } } } var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 9 allow_spawning_on_enemy_provs = yes } } } else = { var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 7 allow_spawning_on_enemy_provs = yes } } } QNR = { add_timed_idea = { idea = pact_near_i_guest days = 60 } } } }
+			else_if = { limit = { pact_big = yes } if = { limit = { NOT = { has_variable = pact_gate } } pact_near_pick_gate = yes } else_if = { limit = { NOT = { var:pact_gate = { is_controlled_by = PREV } } } pact_near_pick_gate = yes } if = { limit = { has_variable = pact_gate } set_country_flag = { flag = pact_gate_used value = 1 days = 60 } if = { limit = { pact_near_gate_held = yes } set_country_flag = { flag = pact_gate_stood value = 1 days = 60 } } else = { clr_country_flag = pact_gate_stood var:pact_gate = { set_state_controller_to = QNR } } var:pact_gate = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 5 allow_spawning_on_enemy_provs = yes } } QNR = { add_timed_idea = { idea = pact_near_i_guest days = 60 } } } }
+			if = { limit = { pact_big = yes } country_event = pact_qnr.51 }
+		}
+		set_variable = { pact_hunger = 40 }
+	}
+}
+# Раз в неделю: голод, послы и переговоры
+pact_qnr_week = {
+	if = { limit = { has_war = no }
+		add_to_variable = { pact_hunger = 3 }
+		if = { limit = { has_completed_focus = pact_qnr_eternal } add_to_variable = { pact_hunger = 1 } }
+		if = { limit = { has_completed_focus = pact_qnr_golden } add_to_variable = { pact_hunger = -1 } }
+	}
+	else = { add_to_variable = { pact_hunger = -2 } }
+	clamp_variable = { var = pact_hunger min = 0 max = 100 }
+	# поход закончился без договора
+	if = { limit = { has_country_flag = pact_qnr_one NOT = { has_war_with = QRS } } clr_country_flag = pact_qnr_one set_country_flag = pact_qnr_one_done }
+	if = { limit = { has_country_flag = pact_qnr_two NOT = { has_war_with = QAR } } clr_country_flag = pact_qnr_two set_country_flag = pact_qnr_two_done }
+	if = { limit = { has_country_flag = pact_qnr_three NOT = { has_war_with = QMK } } clr_country_flag = pact_qnr_three set_country_flag = pact_qnr_three_done }
+	# послы
+	if = {
+		limit = { has_completed_focus = pact_qnr_bowl is_subject = no NOT = { has_country_flag = pact_qnr_envoy } }
+		random_other_country = { limit = { pact_big = yes pact_mail_ok = yes NOT = { has_country_flag = pact_qnr_paid } NOT = { has_country_flag = pact_qnr_asked } NOT = { has_war_with = QNR } NOT = { is_in_faction_with = QNR } } set_country_flag = { flag = pact_qnr_asked value = 1 days = 240 } pact_mail = yes country_event = pact_qnr.40 QNR = { set_country_flag = { flag = pact_qnr_envoy value = 1 days = 45 } } }
+	}
+	if = { limit = { date > 1936.8.1 NOT = { has_country_flag = pact_qnr_horse } } set_country_flag = pact_qnr_horse country_event = pact_qnr.4 }
+	pact_qnr_hunt = yes
+	# вторая волна
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_prey_war days > 27 } NOT = { has_country_flag = pact_qnr_wave } has_variable = pact_prey var:pact_prey = { pact_big = yes has_war_with = QNR any_owned_state = { is_controlled_by = QNR } } }
+		set_country_flag = pact_qnr_wave
+		var:pact_prey = { random_owned_state = { limit = { is_controlled_by = QNR } create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QNR count = 6 allow_spawning_on_enemy_provs = yes } } }
+	}
+	# переговоры с жертвой
+	if = {
+		limit = { has_country_flag = { flag = pact_qnr_prey_war days > 75 } has_variable = pact_prey var:pact_prey = { has_war_with = QNR } NOT = { has_country_flag = pact_qnr_talk } }
+		set_temp_variable = { pact_lost = 0 } set_temp_variable = { pact_gone = 0 }
+		var:pact_prey = { every_owned_state = { limit = { is_controlled_by = QNR } add_to_temp_variable = { pact_lost = 1 } } }
+		every_owned_state = { limit = { NOT = { is_controlled_by = QNR } } add_to_temp_variable = { pact_gone = 1 } }
+		if = { limit = { check_variable = { pact_gone > 2 } check_variable = { pact_gone > pact_lost } } set_country_flag = { flag = pact_qnr_talk value = 1 days = 75 } var:pact_prey = { country_event = pact_qnr.61 } }
+		else_if = { limit = { check_variable = { pact_lost > 0 } } set_country_flag = { flag = pact_qnr_talk value = 1 days = 75 } var:pact_prey = { country_event = pact_qnr.60 } }
+		else_if = { limit = { has_country_flag = { flag = pact_qnr_prey_war days > 95 } } set_country_flag = { flag = pact_qnr_talk value = 1 days = 60 } var:pact_prey = { country_event = pact_qnr.62 } }
+	}
+	if = { limit = { has_country_flag = pact_qnr_prey_war has_war = no } clr_country_flag = pact_qnr_prey_war }
+}

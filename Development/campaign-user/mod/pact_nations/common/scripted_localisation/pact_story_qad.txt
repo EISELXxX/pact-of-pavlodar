@@ -1,0 +1,10 @@
+defined_text = {
+	name = GetQadGarage
+	text = { trigger = { NOT = { has_completed_focus = pact_qad_garage } } localization_key = pact_qad_status_off }
+	text = { trigger = { check_variable = { pact_garage = 0 } } localization_key = pact_qad_status_0 }
+	text = { trigger = { check_variable = { pact_garage = 1 } } localization_key = pact_qad_status_1 }
+	text = { trigger = { check_variable = { pact_garage = 2 } } localization_key = pact_qad_status_2 }
+	text = { trigger = { check_variable = { pact_garage = 3 } } localization_key = pact_qad_status_3 }
+	text = { trigger = { check_variable = { pact_garage = 4 } } localization_key = pact_qad_status_4 }
+	text = { trigger = { always = yes } localization_key = pact_qad_status_5 }
+}

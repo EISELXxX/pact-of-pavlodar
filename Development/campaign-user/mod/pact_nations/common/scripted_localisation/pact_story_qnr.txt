@@ -1,0 +1,10 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+defined_text = {
+	name = GetHordeState
+	text = { trigger = { exists = no } localization_key = pact_qnr_gethordestate_0 }
+	text = { trigger = { is_subject = yes } localization_key = pact_qnr_gethordestate_1 }
+	text = { trigger = { has_war = yes } localization_key = pact_qnr_gethordestate_2 }
+	text = { trigger = { has_country_flag = pact_qnr_rides } localization_key = pact_qnr_gethordestate_3 }
+	text = { trigger = { check_variable = { pact_hunger > 69 } } localization_key = pact_qnr_gethordestate_4 }
+	text = { trigger = { always = yes } localization_key = pact_qnr_gethordestate_5 }
+}

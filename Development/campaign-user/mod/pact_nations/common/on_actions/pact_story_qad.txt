@@ -1,0 +1,4 @@
+on_actions = {
+	on_startup = { effect = { QAD = { pact_qad_start = yes } } }
+	on_daily_QAD = { effect = { pact_qad_daily = yes } }
+}

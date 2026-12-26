@@ -1,0 +1,135 @@
+# Уровни и характеры генералов. Собирает Development/tools/campaign/staff.py
+leader_traits = {
+	pact_g_weak = {
+		type = land
+		trait_type = personality_trait
+		modifier = { max_planning = -0.05 land_reinforce_rate = -0.01 }
+		non_shared_modifier = { experience_gain_factor = 0.35 promote_cost_factor = -0.5 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_mid = {
+		type = land
+		trait_type = personality_trait
+		modifier = { land_reinforce_rate = 0.02 supply_consumption_factor = 0.05 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_strong = {
+		type = land
+		trait_type = personality_trait
+		modifier = { offence = 0.04 defence = 0.04 }
+		non_shared_modifier = { experience_gain_factor = -0.4 promote_cost_factor = 0.5 reassignment_duration_factor = 1.0 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_ram = {
+		type = land
+		trait_type = personality_trait
+		modifier = { offence = 0.10 defence = -0.10 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_wall = {
+		type = land
+		trait_type = personality_trait
+		modifier = { defence = 0.10 max_dig_in = 2 offence = -0.08 army_speed_factor = -0.05 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_planner = {
+		type = land
+		trait_type = personality_trait
+		modifier = { max_planning = 0.10 planning_speed = 0.10 army_speed_factor = -0.10 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_rush = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_speed_factor = 0.12 breakthrough_factor = 0.05 supply_consumption_factor = 0.15 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_store = {
+		type = land
+		trait_type = personality_trait
+		modifier = { supply_consumption_factor = -0.20 out_of_supply_factor = -0.15 offence = -0.07 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_loud = {
+		type = land
+		trait_type = personality_trait
+		modifier = { land_reinforce_rate = 0.04 offence = 0.04 army_morale_factor = -0.12 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_loved = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_morale_factor = 0.15 planning_speed = -0.20 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_gambler = {
+		type = land
+		trait_type = personality_trait
+		modifier = { breakthrough_factor = 0.15 defence = -0.05 }
+		non_shared_modifier = { wounded_chance_factor = 0.5 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_tank = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_armor_attack_factor = 0.15 army_infantry_attack_factor = -0.08 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_gun = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_artillery_attack_factor = 0.15 army_speed_factor = -0.08 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_scout = {
+		type = land
+		trait_type = personality_trait
+		modifier = { recon_factor = 0.30 org_loss_when_moving = -0.10 supply_consumption_factor = 0.08 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_night = {
+		type = land
+		trait_type = personality_trait
+		modifier = { land_night_attack = 0.15 dig_in_speed_factor = 0.15 army_morale_factor = -0.08 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_sea = {
+		type = land
+		trait_type = personality_trait
+		modifier = { amphibious_invasion = 0.20 invasion_preparation = -0.20 supply_consumption_factor = 0.10 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_star = {
+		type = land
+		trait_type = personality_trait
+		modifier = { offence = 0.05 army_morale_factor = 0.05 planning_speed = -0.15 }
+		non_shared_modifier = { promote_cost_factor = 1.0 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_quiet = {
+		type = land
+		trait_type = personality_trait
+		modifier = { dig_in_speed_factor = 0.30 breakthrough_factor = -0.08 }
+		non_shared_modifier = { wounded_chance_factor = -0.5 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_student = {
+		type = land
+		trait_type = personality_trait
+		modifier = { offence = -0.04 defence = -0.04 }
+		non_shared_modifier = { experience_gain_factor = 0.25 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_frost = {
+		type = land
+		trait_type = personality_trait
+		modifier = { winter_attrition_factor = -0.40 defence = 0.05 army_speed_factor = -0.06 }
+		new_commander_weight = { factor = 0 }
+	}
+	pact_g_loot = {
+		type = land
+		trait_type = personality_trait
+		modifier = { equipment_capture = 0.05 supply_consumption_factor = -0.05 army_org_factor = -0.05 }
+		new_commander_weight = { factor = 0 }
+	}
+}

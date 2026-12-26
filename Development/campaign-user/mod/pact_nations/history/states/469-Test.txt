@@ -3,14 +3,15 @@ state = {
     name = "PACT_STATE_469"
     manpower = 141100
     state_category = rural
-    provinces = { 4539 4569 4613 }
-    resources = { rubber = 3 steel = 2 }
+    provinces = { 4539 4569 4613 7609 }
+    resources = { rubber = 3 steel = 2 chromium = 20 }
     history = {
         victory_points = { 4569 1 }
         owner = QDV
         add_core_of = QDV
         
         buildings = {
+            4569 = { naval_base = 1 }
             infrastructure = 2
             
             

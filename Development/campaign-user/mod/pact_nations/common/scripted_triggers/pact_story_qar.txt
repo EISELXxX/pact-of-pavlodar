@@ -1,0 +1,3 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+pact_qar_gate = { OR = { state = 354 state = 383 state = 365 state = 367 state = 440 state = 422 state = 481 } }
+pact_qar_guest = { pact_big = yes pact_mail_ok = yes NOT = { has_war_with = QAR } }

@@ -3,8 +3,8 @@ state = {
     name = "PACT_STATE_164"
     manpower = 562000
     state_category = rural
-    provinces = { 1413 1435 1524 1584 1569 1618 1576 1614 1657 1673 1538 1648 }
-    resources = { steel = 3 aluminium = 2 coal = 2 }
+    provinces = { 1413 5510 5511 1435 5525 1524 5584 1584 5632 1569 1618 1576 1614 5661 1657 1673 1538 5596 1648 }
+    resources = { steel = 2 aluminium = 2 coal = 2 }
     history = {
         victory_points = { 1413 1 }
         owner = QMD

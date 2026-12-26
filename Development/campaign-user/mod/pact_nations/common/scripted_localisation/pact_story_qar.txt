@@ -1,0 +1,10 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+defined_text = {
+	name = GetGateState
+	text = { trigger = { exists = no } localization_key = pact_qar_getgatestate_0 }
+	text = { trigger = { is_subject = yes } localization_key = pact_qar_getgatestate_1 }
+	text = { trigger = { has_war = yes check_variable = { pact_gates < 7 } } localization_key = pact_qar_getgatestate_2 }
+	text = { trigger = { has_idea = pact_qar_i_lord } localization_key = pact_qar_getgatestate_3 }
+	text = { trigger = { has_country_flag = pact_qar_insulted NOT = { has_country_flag = pact_qar_paid } } localization_key = pact_qar_getgatestate_4 }
+	text = { trigger = { always = yes } localization_key = pact_qar_getgatestate_5 }
+}

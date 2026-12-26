@@ -1,0 +1,3 @@
+pact_goals = { icon = generic_political_actions priority = 300 visible_when_empty = yes visible = { pact_big = yes } }
+pact_powers = { icon = generic_foreign_policy priority = 290 visible = { pact_big = yes } }
+pact_qim_shifts = { icon = generic_industry priority = 295 visible = { tag = QIM } }

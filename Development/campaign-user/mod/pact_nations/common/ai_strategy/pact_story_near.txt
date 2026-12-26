@@ -1,0 +1,113 @@
+# Собирает Development/tools/campaign/near_near.py. Правь генератор, а не этот файл.
+# Планы компьютера за соседей. Страны с отдельным характером дополняют их в своих файлах.
+pact_near_army = {
+	allowed = { OR = { original_tag = QMK original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QOT original_tag = QRS original_tag = QAB original_tag = QTS original_tag = QNS original_tag = QLP } }
+	enable = { NOT = { original_tag = QNR } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = infantry value = 90 }
+	ai_strategy = { type = role_ratio id = garrison value = 2 }
+}
+pact_near_make = {
+	allowed = { OR = { original_tag = QMK original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QOT original_tag = QRS original_tag = QAB original_tag = QTS original_tag = QNS original_tag = QLP } }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = force_build_armies value = 40 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = 60 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 50 }
+	ai_strategy = { type = unit_ratio id = fighter value = 15 }
+	ai_strategy = { type = unit_ratio id = cas value = 5 }
+	ai_strategy = { type = unit_ratio id = submarine value = 15 }
+	ai_strategy = { type = added_military_to_civilian_factory_ratio value = 40 }
+	ai_strategy = { type = building_target id = arms_factory value = 35 }
+	ai_strategy = { type = building_target id = industrial_complex value = 20 }
+	ai_strategy = { type = build_building id = arms_factory value = 60 }
+	ai_strategy = { type = build_building id = industrial_complex value = 30 }
+}
+pact_near_calm = {
+	allowed = { OR = { original_tag = QMK original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QOT original_tag = QRS original_tag = QAB original_tag = QTS original_tag = QNS original_tag = QLP } }
+	enable = { has_war = no OR = { original_tag = QRS original_tag = QTS original_tag = QNS original_tag = QLP original_tag = QAB } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = avoid_starting_wars value = -200 }
+}
+pact_near_proud_qnr = {
+	allowed = { original_tag = QNR }
+	enable = { is_in_faction = no }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = QIM value = -500 }
+	ai_strategy = { type = alliance id = QDV value = -500 }
+	ai_strategy = { type = alliance id = QDN value = -500 }
+	ai_strategy = { type = alliance id = QAD value = -500 }
+	ai_strategy = { type = alliance id = QMD value = -500 }
+	ai_strategy = { type = alliance id = QMK value = -500 }
+	ai_strategy = { type = alliance id = QZK value = -500 }
+	ai_strategy = { type = alliance id = QAR value = -500 }
+	ai_strategy = { type = alliance id = QOT value = -500 }
+	ai_strategy = { type = alliance id = QRS value = -500 }
+	ai_strategy = { type = alliance id = QAB value = -500 }
+	ai_strategy = { type = alliance id = QTS value = -500 }
+	ai_strategy = { type = alliance id = QNS value = -500 }
+	ai_strategy = { type = alliance id = QLP value = -500 }
+}
+pact_near_proud_qzk = {
+	allowed = { original_tag = QZK }
+	enable = { is_in_faction = no }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = QIM value = -500 }
+	ai_strategy = { type = alliance id = QDV value = -500 }
+	ai_strategy = { type = alliance id = QDN value = -500 }
+	ai_strategy = { type = alliance id = QAD value = -500 }
+	ai_strategy = { type = alliance id = QMD value = -500 }
+	ai_strategy = { type = alliance id = QMK value = -500 }
+	ai_strategy = { type = alliance id = QNR value = -500 }
+	ai_strategy = { type = alliance id = QAR value = -500 }
+	ai_strategy = { type = alliance id = QOT value = -500 }
+	ai_strategy = { type = alliance id = QRS value = -500 }
+	ai_strategy = { type = alliance id = QAB value = -500 }
+	ai_strategy = { type = alliance id = QTS value = -500 }
+	ai_strategy = { type = alliance id = QNS value = -500 }
+	ai_strategy = { type = alliance id = QLP value = -500 }
+}
+pact_near_proud_qar = {
+	allowed = { original_tag = QAR }
+	enable = { is_in_faction = no }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = QIM value = -500 }
+	ai_strategy = { type = alliance id = QDV value = -500 }
+	ai_strategy = { type = alliance id = QDN value = -500 }
+	ai_strategy = { type = alliance id = QAD value = -500 }
+	ai_strategy = { type = alliance id = QMD value = -500 }
+	ai_strategy = { type = alliance id = QMK value = -500 }
+	ai_strategy = { type = alliance id = QNR value = -500 }
+	ai_strategy = { type = alliance id = QZK value = -500 }
+	ai_strategy = { type = alliance id = QOT value = -500 }
+	ai_strategy = { type = alliance id = QRS value = -500 }
+	ai_strategy = { type = alliance id = QAB value = -500 }
+	ai_strategy = { type = alliance id = QTS value = -500 }
+	ai_strategy = { type = alliance id = QNS value = -500 }
+	ai_strategy = { type = alliance id = QLP value = -500 }
+}
+pact_near_proud_qmk = {
+	allowed = { original_tag = QMK }
+	enable = { is_in_faction = no }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = QIM value = -500 }
+	ai_strategy = { type = alliance id = QDV value = -500 }
+	ai_strategy = { type = alliance id = QDN value = -500 }
+	ai_strategy = { type = alliance id = QAD value = -500 }
+	ai_strategy = { type = alliance id = QMD value = -500 }
+	ai_strategy = { type = alliance id = QNR value = -500 }
+	ai_strategy = { type = alliance id = QZK value = -500 }
+	ai_strategy = { type = alliance id = QAR value = -500 }
+	ai_strategy = { type = alliance id = QOT value = -500 }
+	ai_strategy = { type = alliance id = QRS value = -500 }
+	ai_strategy = { type = alliance id = QAB value = -500 }
+	ai_strategy = { type = alliance id = QTS value = -500 }
+	ai_strategy = { type = alliance id = QNS value = -500 }
+	ai_strategy = { type = alliance id = QLP value = -500 }
+}
+pact_near_by_story = {
+	allowed = { OR = { original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QMK } }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = avoid_starting_wars value = -300 }
+}

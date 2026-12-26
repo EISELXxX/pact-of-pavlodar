@@ -1,0 +1,13 @@
+on_actions = {
+	# on_startup не привязан к стране, поэтому область задаём сами
+	on_startup = { effect = { QIM = { pact_campaign_start = yes } } }
+	# ROOT победил, FROM исчезает
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { ROOT = { original_tag = QIM } }
+				ROOT = { set_country_flag = pact_brothers_beaten country_event = { id = pact_qim.19 days = 3 } }
+			}
+		}
+	}
+}

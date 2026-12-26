@@ -1,0 +1,19 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+pact_qnr_order_a = {
+	name = "pact_qnr a"
+	desc = ""
+	allowed = { original_tag = QNR }
+	enable = { has_country_flag = pact_path_a }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qnr_kurultai pact_qnr_storm pact_qnr_bowl pact_qnr_hire pact_qnr_road pact_qnr_rifles pact_qnr_wolves pact_qnr_saddle pact_qnr_envoys pact_qnr_false pact_qnr_eternal pact_qnr_bunchuk pact_qnr_draw pact_qnr_horizon pact_qnr_walls pact_qnr_lion pact_qnr_feast pact_qnr_cauldron pact_qnr_oil pact_qnr_circle pact_qnr_smoke pact_qnr_cannons pact_qnr_night pact_qnr_iron pact_qnr_smith pact_qnr_price pact_qnr_guests pact_qnr_rumor pact_qnr_mail pact_qnr_herdschool pact_qnr_store pact_qnr_tenk pact_qnr_pasture pact_qnr_thirty pact_qnr_wind pact_qnr_scales pact_qnr_names pact_qnr_barge }
+	weight = { factor = 1.0 }
+}
+pact_qnr_order_b = {
+	name = "pact_qnr b"
+	desc = ""
+	allowed = { original_tag = QNR }
+	enable = { has_country_flag = pact_path_b }
+	abort = { has_country_flag = pact_no_order }
+	ai_national_focuses = { pact_qnr_kurultai pact_qnr_storm pact_qnr_bowl pact_qnr_hire pact_qnr_road pact_qnr_rifles pact_qnr_wolves pact_qnr_saddle pact_qnr_envoys pact_qnr_false pact_qnr_golden pact_qnr_bunchuk pact_qnr_draw pact_qnr_horizon pact_qnr_vassal pact_qnr_lion pact_qnr_feast pact_qnr_cauldron pact_qnr_oil pact_qnr_circle pact_qnr_smoke pact_qnr_cannons pact_qnr_night pact_qnr_iron pact_qnr_smith pact_qnr_price pact_qnr_guests pact_qnr_rumor pact_qnr_mail pact_qnr_herdschool pact_qnr_store pact_qnr_toll pact_qnr_silk pact_qnr_thirty pact_qnr_wind pact_qnr_scales pact_qnr_names pact_qnr_barge }
+	weight = { factor = 1.0 }
+}

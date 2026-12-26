@@ -1,0 +1,17 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+defined_text = {
+	name = GetCrownState
+	text = { trigger = { exists = no } localization_key = pact_qmk_getcrownstate_0 }
+	text = { trigger = { has_country_flag = pact_qmk_dark } localization_key = pact_qmk_getcrownstate_1 }
+	text = { trigger = { is_subject = yes } localization_key = pact_qmk_getcrownstate_2 }
+	text = { trigger = { has_country_flag = pact_qmk_ready_top } localization_key = pact_qmk_getcrownstate_3 }
+	text = { trigger = { has_country_flag = pact_qmk_table has_variable = pact_first } localization_key = pact_qmk_getcrownstate_4 }
+	text = { trigger = { always = yes } localization_key = pact_qmk_getcrownstate_5 }
+}
+defined_text = {
+	name = GetDebtState
+	text = { trigger = { check_variable = { pact_debt > 0 } check_variable = { pact_sanc > 0 } } localization_key = pact_qmk_getdebtstate_0 }
+	text = { trigger = { check_variable = { pact_debt > 0 } } localization_key = pact_qmk_getdebtstate_1 }
+	text = { trigger = { check_variable = { pact_sanc > 0 } } localization_key = pact_qmk_getdebtstate_2 }
+	text = { trigger = { always = yes } localization_key = pact_qmk_getdebtstate_3 }
+}

@@ -1,76 +1,76 @@
 ideas = {
   country = {
-    pact_regime_qdn = {
+    pact_regime_qdn = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qdn
       removal_cost = -1
       modifier = { stability_factor = 0.04 war_support_factor = -0.04 }
     }
-    pact_regime_qzk = {
+    pact_regime_qzk = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qzk
       removal_cost = -1
       modifier = { production_speed_infrastructure_factor = 0.08 research_speed_factor = -0.02 }
     }
-    pact_regime_qad = {
+    pact_regime_qad = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qad
       removal_cost = -1
       modifier = { production_factory_max_efficiency_factor = 0.05 political_power_gain = -0.04 }
     }
-    pact_regime_qmk = {
+    pact_regime_qmk = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qmk
       removal_cost = -1
       modifier = { political_power_gain = 0.05 training_time_army_factor = 0.04 }
     }
-    pact_regime_qim = {
+    pact_regime_qim = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qim
       removal_cost = -1
       modifier = { production_factory_max_efficiency_factor = 0.05 stability_factor = -0.03 }
     }
-    pact_regime_qar = {
+    pact_regime_qar = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qar
       removal_cost = -1
       modifier = { army_org_factor = 0.04 research_speed_factor = -0.02 }
     }
-    pact_regime_qrs = {
+    pact_regime_qrs = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qrs
       removal_cost = -1
       modifier = { stability_factor = 0.03 political_power_gain = -0.02 }
     }
-    pact_regime_qnr = {
+    pact_regime_qnr = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qnr
       removal_cost = -1
       modifier = { stability_factor = 0.03 production_speed_industrial_complex_factor = -0.03 }
     }
-    pact_regime_qot = {
+    pact_regime_qot = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qot
       removal_cost = -1
       modifier = { war_support_factor = 0.04 stability_factor = -0.04 }
     }
-    pact_regime_qab = {
+    pact_regime_qab = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qab
       removal_cost = -1
       modifier = { research_speed_factor = 0.04 stability_factor = -0.03 }
     }
-    pact_regime_qmd = {
+    pact_regime_qmd = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qmd
       removal_cost = -1
       modifier = { training_time_army_factor = -0.06 political_power_gain = -0.03 }
     }
-    pact_regime_qts = {
+    pact_regime_qts = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qts
       removal_cost = -1
       modifier = { research_speed_factor = 0.06 war_support_factor = -0.03 }
     }
-    pact_regime_qns = {
+    pact_regime_qns = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qns
       removal_cost = -1
       modifier = { stability_factor = 0.04 political_power_gain = 0.02 research_speed_factor = -0.01 }
     }
-    pact_regime_qlp = {
+    pact_regime_qlp = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qlp
       removal_cost = -1
       modifier = { political_power_gain = 0.04 research_speed_factor = 0.03 war_support_factor = -0.04 }
     }
-    pact_regime_qdv = {
+    pact_regime_qdv = { allowed_civil_war = { is_dynamic_country = no }
       picture = pact_regime_qdv
       removal_cost = -1
       modifier = { research_speed_factor = 0.05 political_power_gain = -0.05 }

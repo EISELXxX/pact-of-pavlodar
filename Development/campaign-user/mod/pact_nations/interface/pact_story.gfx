@@ -1,10 +1,4 @@
 spriteTypes = {
-	spriteType = { name = "GFX_pact_super_1" texturefile = "gfx/interface/pact/super_telephone.dds" }
-	spriteType = { name = "GFX_pact_super_2" texturefile = "gfx/interface/pact/super_courier.dds" }
-	spriteType = { name = "GFX_pact_super_3" texturefile = "gfx/interface/pact/super_horseman.dds" }
-	spriteType = { name = "GFX_pact_super_4" texturefile = "gfx/interface/pact/super_airfield.dds" }
-	spriteType = { name = "GFX_pact_super_5" texturefile = "gfx/interface/pact/super_harbor.dds" }
-	spriteType = { name = "GFX_pact_super_6" texturefile = "gfx/interface/pact/super_wager.dds" }
 	spriteType = { name = "GFX_pact_shift_1_on" texturefile = "gfx/interface/pact/shift_1_on.dds" }
 	spriteType = { name = "GFX_pact_shift_1_off" texturefile = "gfx/interface/pact/shift_1_off.dds" }
 	spriteType = { name = "GFX_pact_shift_2_on" texturefile = "gfx/interface/pact/shift_2_on.dds" }
@@ -36,4 +30,19 @@ spriteTypes = {
 	spriteType = { name = "GFX_pact_belt_6" texturefile = "gfx/interface/pact/belt_6.dds" }
 	spriteType = { name = "GFX_pact_belt_6_next" texturefile = "gfx/interface/pact/belt_6_next.dds" }
 	spriteType = { name = "GFX_pact_belt_6_off" texturefile = "gfx/interface/pact/belt_6_off.dds" }
+	spriteType = { name = "GFX_pact_garage_1" texturefile = "gfx/interface/pact/garage_1.dds" }
+	spriteType = { name = "GFX_pact_garage_1_next" texturefile = "gfx/interface/pact/garage_1_next.dds" }
+	spriteType = { name = "GFX_pact_garage_1_off" texturefile = "gfx/interface/pact/garage_1_off.dds" }
+	spriteType = { name = "GFX_pact_garage_2" texturefile = "gfx/interface/pact/garage_2.dds" }
+	spriteType = { name = "GFX_pact_garage_2_next" texturefile = "gfx/interface/pact/garage_2_next.dds" }
+	spriteType = { name = "GFX_pact_garage_2_off" texturefile = "gfx/interface/pact/garage_2_off.dds" }
+	spriteType = { name = "GFX_pact_garage_3" texturefile = "gfx/interface/pact/garage_3.dds" }
+	spriteType = { name = "GFX_pact_garage_3_next" texturefile = "gfx/interface/pact/garage_3_next.dds" }
+	spriteType = { name = "GFX_pact_garage_3_off" texturefile = "gfx/interface/pact/garage_3_off.dds" }
+	spriteType = { name = "GFX_pact_garage_4" texturefile = "gfx/interface/pact/garage_4.dds" }
+	spriteType = { name = "GFX_pact_garage_4_next" texturefile = "gfx/interface/pact/garage_4_next.dds" }
+	spriteType = { name = "GFX_pact_garage_4_off" texturefile = "gfx/interface/pact/garage_4_off.dds" }
+	spriteType = { name = "GFX_pact_garage_5" texturefile = "gfx/interface/pact/garage_5.dds" }
+	spriteType = { name = "GFX_pact_garage_5_next" texturefile = "gfx/interface/pact/garage_5_next.dds" }
+	spriteType = { name = "GFX_pact_garage_5_off" texturefile = "gfx/interface/pact/garage_5_off.dds" }
 }

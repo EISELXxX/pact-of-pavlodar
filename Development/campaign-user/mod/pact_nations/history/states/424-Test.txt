@@ -2,9 +2,9 @@ state = {
     id = 424
     name = "PACT_STATE_424"
     manpower = 758800
-    state_category = town
-    provinces = { 4101 4128 4171 4202 4245 4266 4288 4290 4364 4269 4355 4356 }
-    resources = { oil = 10 coal = 8 }
+    state_category = large_town
+    provinces = { 4101 4128 7338 4171 7373 7374 7375 4202 7392 4245 7411 4266 7431 4288 7440 4290 7441 4364 4269 4355 4356 }
+    resources = { oil = 14 coal = 8 }
     history = {
         victory_points = { 4128 5 }
         owner = QIM

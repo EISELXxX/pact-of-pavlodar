@@ -1,0 +1,8 @@
+# Собирает Development/tools/campaign/near_near.py. Правь генератор, а не этот файл.
+on_actions = {
+	on_startup = { effect = { QOT = { pact_near_roads = yes } QMK = { pact_near_start = yes } QNR = { pact_near_start = yes } QZK = { pact_near_start = yes } QAR = { pact_near_start = yes } QOT = { pact_near_start = yes } QRS = { pact_near_start = yes } QAB = { pact_near_start = yes } QTS = { pact_near_start = yes } QNS = { pact_near_start = yes } QLP = { pact_near_start = yes } set_variable = { global.pact_fear = 0 } QIM = { country_event = { id = pact_near.1 days = 12 } } QDV = { country_event = { id = pact_near.1 days = 12 } } QDN = { country_event = { id = pact_near.1 days = 12 } } QAD = { country_event = { id = pact_near.1 days = 12 } } QMD = { country_event = { id = pact_near.1 days = 12 } } } }
+	on_monthly = { effect = { if = { limit = { pact_near = yes } pact_near_month = yes } if = { limit = { pact_big = yes } pact_near_fat = yes } } }
+	on_weekly = { effect = { if = { limit = { pact_near = yes is_ai = yes has_war = yes is_subject = no NOT = { has_country_flag = pact_qnr_prey_war } } pact_near_talks = yes } if = { limit = { pact_near = yes is_ai = yes has_war = yes } pact_near_ai_talks = yes pact_near_war_roads = yes } } }
+	# ROOT сломан, FROM победитель
+	on_capitulation = { effect = { if = { limit = { FROM = { pact_big = yes } OR = { pact_near = yes pact_big = yes } } pact_near_scare = yes } } }
+}

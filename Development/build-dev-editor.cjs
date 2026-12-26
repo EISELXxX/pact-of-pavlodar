@@ -120,19 +120,16 @@ decision('state','transfer','Передать выбранную область 
  'transfer_state = '+area,'',['Передача сразу меняет границу. Выбранная область остаётся отмеченной, но для строительства заново выбери её владельца.','Transfer changes the border immediately. Reselect its new owner before building.'])
 const scenarios=[
  ['sea','Требование Адама к Даниялу','Adam’s demand to Daniyal','QDN',100],
- ['steppe','Первый поход Нурика','Nurik’s first campaign','QRS',110],
- ['taiga','Требование Захара к Ордену','Zakhar’s demand to the Order','QOT',140],
- ['crown','Предложение Максиму','The offer to Maxim','QMK',210],
+ ['crown','Орден зовёт Максима','The Order calls Maxim','QMK','pact_qmk.2'],
  ['umbrella','Договор Амбреллы','Umbrella contract','QAB',240],
- ['second','Второй поход Нурика','Nurik’s second campaign','QAR',120],
- ['third','Третий поход Нурика','Nurik’s third campaign','QMK',130],
  ['oath','Мадияр предлагает присягу','Madiyar offers the oath','QOT',220],
  ['split','Арман получает предложение','Arman receives the offer','QAR',221]
 ]
-const events=fs.readFileSync(path.join(campaign,'events/pact_crises.txt'),'utf8')
-for(const [id,ru,en,tag,event] of scenarios){
- assert(new RegExp('id = pact_crisis\\.'+event+'\\b').test(events),id)
- const effect=scope(tag,'country_event = { id = pact_crisis.'+event+' hours = 1 }')
+const events=['pact_crises','pact_story_qmk'].map(file=>fs.readFileSync(path.join(campaign,'events',file+'.txt'),'utf8')).join('\n')
+for(const [id,ru,en,tag,number] of scenarios){
+ const event=typeof number==='string'?number:'pact_crisis.'+number
+ assert(new RegExp('id = '+event.replace('.','\\.')+'\\b').test(events),id)
+ const effect=scope(tag,(id==='crown'?'set_country_flag = pact_qmk_offered ':'')+'country_event = { id = '+event+' hours = 1 }')
  add('story','test_'+id,ru,en,effect,scope(tag,'exists = yes'))
  decision('story','test_'+id,'Проверить · '+ru,'Test · '+en,open,tag+' = { exists = yes }',
  effect,'',

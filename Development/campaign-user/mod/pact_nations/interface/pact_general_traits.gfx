@@ -1,0 +1,23 @@
+spriteTypes = {
+	spriteType = { name = "GFX_trait_pact_g_weak" texturefile = "gfx/interface/traits/personal/trait_recently_promoted.dds" }
+	spriteType = { name = "GFX_trait_pact_g_mid" texturefile = "gfx/interface/traits/personal/trait_career_officer.dds" }
+	spriteType = { name = "GFX_trait_pact_g_strong" texturefile = "gfx/interface/traits/personal/trait_war_hero.dds" }
+	spriteType = { name = "GFX_trait_pact_g_ram" texturefile = "gfx/interface/traits/trait_aggressive_assaulter.dds" }
+	spriteType = { name = "GFX_trait_pact_g_wall" texturefile = "gfx/interface/traits/trait_unyielding_defender.dds" }
+	spriteType = { name = "GFX_trait_pact_g_planner" texturefile = "gfx/interface/traits/trait_thorough_planner.dds" }
+	spriteType = { name = "GFX_trait_pact_g_rush" texturefile = "gfx/interface/traits/trait_fast_planner.dds" }
+	spriteType = { name = "GFX_trait_pact_g_store" texturefile = "gfx/interface/traits/trait_logistics_wizard.dds" }
+	spriteType = { name = "GFX_trait_pact_g_loud" texturefile = "gfx/interface/traits/personal/trait_harsh_leader.dds" }
+	spriteType = { name = "GFX_trait_pact_g_loved" texturefile = "gfx/interface/traits/trait_inspirational_leader.dds" }
+	spriteType = { name = "GFX_trait_pact_g_gambler" texturefile = "gfx/interface/traits/personal/trait_reckless.dds" }
+	spriteType = { name = "GFX_trait_pact_g_tank" texturefile = "gfx/interface/traits/trait_panzer_expert.dds" }
+	spriteType = { name = "GFX_trait_pact_g_gun" texturefile = "gfx/interface/traits/trait_bearer_of_artillery.dds" }
+	spriteType = { name = "GFX_trait_pact_g_scout" texturefile = "gfx/interface/traits/trait_scavenger.dds" }
+	spriteType = { name = "GFX_trait_pact_g_night" texturefile = "gfx/interface/traits/trait_ambusher.dds" }
+	spriteType = { name = "GFX_trait_pact_g_sea" texturefile = "gfx/interface/traits/trait_naval_invader.dds" }
+	spriteType = { name = "GFX_trait_pact_g_star" texturefile = "gfx/interface/traits/personal/trait_media_personality.dds" }
+	spriteType = { name = "GFX_trait_pact_g_quiet" texturefile = "gfx/interface/traits/personal/trait_cautious.dds" }
+	spriteType = { name = "GFX_trait_pact_g_student" texturefile = "gfx/interface/traits/trait_organisational_leader.dds" }
+	spriteType = { name = "GFX_trait_pact_g_frost" texturefile = "gfx/interface/traits/trait_winter_expert.dds" }
+	spriteType = { name = "GFX_trait_pact_g_loot" texturefile = "gfx/interface/traits/trait_scavenger.dds" }
+}

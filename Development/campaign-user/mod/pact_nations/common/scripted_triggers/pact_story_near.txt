@@ -1,0 +1,15 @@
+# Собирает Development/tools/campaign/near_near.py. Правь генератор, а не этот файл.
+# Десять соседей, за которых играет компьютер
+pact_near = { OR = { original_tag = QMK original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QOT original_tag = QRS original_tag = QAB original_tag = QTS original_tag = QNS original_tag = QLP } }
+# Эти четверо под чужой флаг не встают: у каждого своя дорога. Свои союзы у Армана и Максима есть
+pact_loner = { OR = { original_tag = QNR original_tag = QZK original_tag = QAR original_tag = QMK } }
+# Устояла ли пограничная область: в ней шесть дивизий. Скоуп: игрок
+pact_near_gate_held = { has_variable = pact_gate var:pact_gate = { is_controlled_by = PREV PREV = { divisions_in_state = { state = PREV size > 5 } } } }
+# Есть ли у Максима или его Лиги граница с игроком. Скоуп: игрок
+pact_lion_touch = { any_neighbor_country = { OR = { tag = QMK is_in_faction_with = QMK } } }
+# С двумя соседями из пяти игрок уже воюет: третий подождёт. Скоуп: игрок
+pact_near_two = { pact_big = yes OR = { AND = { has_war_with = QMK has_war_with = QNR } AND = { has_war_with = QMK has_war_with = QZK } AND = { has_war_with = QMK has_war_with = QAR } AND = { has_war_with = QMK has_war_with = QOT } AND = { has_war_with = QNR has_war_with = QZK } AND = { has_war_with = QNR has_war_with = QAR } AND = { has_war_with = QNR has_war_with = QOT } AND = { has_war_with = QZK has_war_with = QAR } AND = { has_war_with = QZK has_war_with = QOT } AND = { has_war_with = QAR has_war_with = QOT } } }
+# Можно ли напасть. Скоуп: жертва, PREV: тот, кто нападает
+pact_can_hit = { exists = yes is_subject = no NOT = { has_war_with = PREV } NOT = { is_in_faction_with = PREV } NOT = { has_truce_with = PREV } NOT = { has_non_aggression_pact_with = PREV } NOT = { pact_near_two = yes } }
+# Не больше одного письма от соседей за 24 дня
+pact_mail_ok = { exists = yes is_subject = no NOT = { has_country_flag = pact_near_mail } }

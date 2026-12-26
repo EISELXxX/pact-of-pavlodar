@@ -4,13 +4,14 @@ state = {
     manpower = 299300
     state_category = town
     provinces = { 213 }
-    resources = { oil = 1 aluminium = 1 }
+    resources = { oil = 5 aluminium = 1 }
     history = {
         victory_points = { 213 3 }
         owner = QDN
         add_core_of = QDN
         
         buildings = {
+            213 = { naval_base = 2 }
             infrastructure = 2
             
             

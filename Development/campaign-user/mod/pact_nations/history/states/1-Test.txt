@@ -2,8 +2,8 @@ state = {
     id = 1
     name = "PACT_STATE_1"
     manpower = 818700
-    state_category = town
-    provinces = { 69 70 73 78 77 74 93 94 80 89 104 }
+    state_category = large_town
+    provinces = { 69 70 73 78 4900 77 4898 4899 74 4897 93 94 80 89 4902 104 }
     resources = { coal = 3 steel = 3 }
     history = {
         victory_points = { 77 5 }

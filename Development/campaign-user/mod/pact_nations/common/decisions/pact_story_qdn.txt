@@ -261,7 +261,7 @@ pact_qdn_deeds = {
 	}
 	pact_qdn_invite_port = {
 		icon = generic_form_nation
-		targets = { QZK QMK QAR QLP QTS QAB QNS }
+		targets = { QLP QTS QAB QNS QRS QOT }
 		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
 		allowed = { tag = QDN }
 		visible = { has_country_flag = pact_qdn_league FROM = { is_in_faction = no is_subject = no } }
@@ -353,7 +353,7 @@ pact_qdn_deeds = {
 	}
 	pact_qdn_call_axis = {
 		icon = generic_political_rally
-		targets = { QIM QDV QAD QMD QZK QNR QOT QMK QAR QRS QAB QTS QNS QLP }
+		targets = { QIM QDV QAD QMD QOT QRS QAB QTS QNS QLP }
 		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
 		allowed = { tag = QDN }
 		visible = { has_country_flag = pact_qdn_axis FROM = { is_in_faction = no is_subject = no } }

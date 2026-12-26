@@ -4,13 +4,14 @@ state = {
     manpower = 271000
     state_category = rural
     provinces = { 1926 }
-    resources = { oil = 1 steel = 1 }
+    resources = { oil = 5 steel = 1 }
     history = {
         victory_points = { 1926 2 }
         owner = QAD
         add_core_of = QAD
         
         buildings = {
+            1926 = { naval_base = 2 }
             infrastructure = 2
             
             

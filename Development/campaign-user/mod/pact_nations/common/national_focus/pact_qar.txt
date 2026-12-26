@@ -1,182 +1,478 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
 focus_tree = {
- id = pact_tree_qar
- country = { factor = 0 modifier = { add = 100 original_tag = QAR } }
- initial_show_position = { focus = pact_x_H01 }
- continuous_focus_position = { x = 50 y = 1170 }
- shortcut = { name = pact_x_jump_home target = pact_x_H01 trigger = { always = yes } }
- shortcut = { name = pact_x_jump_narrative target = pact_x_H01 trigger = { always = yes } }
- shortcut = { name = pact_x_jump_projects target = pact_x_H2_1 trigger = { always = yes } }
- shortcut = { name = pact_x_jump_alliance target = pact_x_G01 trigger = { always = yes } }
- shared_focus = pact_x_G01
+	id = pact_tree_qar
+	country = { factor = 0 modifier = { add = 100 original_tag = QAR } }
+	initial_show_position = { focus = pact_qar_chest }
+	continuous_focus_position = { x = 50 y = 1700 }
+	shortcut = { name = pact_qar_jump_0 target = pact_qar_chest trigger = { always = yes } }
+	shortcut = { name = pact_qar_jump_1 target = pact_qar_throne trigger = { always = yes } }
+	shortcut = { name = pact_qar_jump_2 target = pact_qar_carpets trigger = { always = yes } }
 
-focus = {
- id = pact_x_H01
- icon = GFX_pact_x_map
- x = 2
- y = 0
- cost = 4.00000
- ai_will_do = { factor = 4 }
- completion_reward = { add_timed_idea = { idea = pact_x_supply days = 90 } if = { limit = { NOT = { has_global_flag = pact_x_story_h1 } } set_global_flag = pact_x_story_h1 if = { limit = { QAR = { exists = yes } } QAR = { country_event = { id = pact_x.452 days = 7 } } } else = { QAR = { country_event = { id = pact_x.452 days = 7 } } } } }
-}
+	focus = {
+		id = pact_qar_chest
+		icon = GFX_focus_generic_monarchy_1
+		x = 22
+		y = 0
+		cost = 4
+		ai_will_do = { factor = 100 }
+		completion_reward = { add_ideas = pact_qar_i_shah country_event = pact_qar.1 }
+	}
 
-focus = {
- id = pact_x_H02
- icon = GFX_pact_x_book
- x = 0
- y = 1
- cost = 4.00000
- prerequisite = { focus = pact_x_H01 }
- ai_will_do = { factor = 3 }
- completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 } }
-}
+	focus = {
+		id = pact_qar_seven
+		icon = GFX_focus_BEL_belgian_gates
+		x = 22
+		y = 1
+		cost = 4
+		prerequisite = { focus = pact_qar_chest }
+		ai_will_do = { factor = 120 }
+		completion_reward = { custom_effect_tooltip = pact_qar_fort_1_tt hidden_effect = { 354 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 383 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 365 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 367 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes } } } } 440 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes } } } } 422 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes } } } } 481 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes } } } } } army_experience = 15 }
+	}
 
-focus = {
- id = pact_x_H03
- icon = GFX_pact_x_radio
- x = 2
- y = 1
- cost = 4.00000
- prerequisite = { focus = pact_x_H01 }
- ai_will_do = { factor = 3 }
- completion_reward = { add_timed_idea = { idea = pact_x_doctrine days = 90 } }
-}
+	focus = {
+		id = pact_qar_keys
+		icon = GFX_goal_generic_fortify_city
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_seven }
+		ai_will_do = { factor = 80 }
+		completion_reward = { custom_effect_tooltip = pact_qar_sq_4_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } } } 383 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 365 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } }
+	}
 
-focus = {
- id = pact_x_H04
- icon = GFX_pact_x_key
- x = 2
- y = 2
- cost = 5.00000
- prerequisite = { focus = pact_x_H02 }
- prerequisite = { focus = pact_x_H03 }
- ai_will_do = { factor = 3 }
- completion_reward = { add_command_power = 20 add_political_power = 25 add_timed_idea = { idea = pact_x_security days = 90 } }
-}
+	focus = {
+		id = pact_qar_moat
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = 24
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_seven }
+		ai_will_do = { factor = 70 }
+		completion_reward = { add_ideas = pact_qar_i_moat 367 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } }
+	}
 
-focus = {
- id = pact_x_H05
- icon = GFX_pact_x_star
- x = 0
- y = 3
- cost = 6.00000
- prerequisite = { focus = pact_x_H04 }
- mutually_exclusive = { focus = pact_x_H06 }
- ai_will_do = { factor = 3 }
- completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 120 } }
-}
+	focus = {
+		id = pact_qar_echo
+		icon = GFX_focus_generic_mountain_fortification
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = pact_qar_keys }
+		prerequisite = { focus = pact_qar_moat }
+		ai_will_do = { factor = 70 }
+		completion_reward = { add_ideas = pact_qar_i_echo add_tech_bonus = { name = pact_qar_echo bonus = 1.0 uses = 1 category = construction_tech } }
+	}
 
-focus = {
- id = pact_x_H06
- icon = GFX_pact_x_shield
- x = 2
- y = 3
- cost = 6.00000
- prerequisite = { focus = pact_x_H04 }
- mutually_exclusive = { focus = pact_x_H05 }
- ai_will_do = { factor = 3 }
- completion_reward = { army_experience = 20 }
-}
+	focus = {
+		id = pact_qar_mirror
+		icon = GFX_focus_BEL_eben_emael_fortress
+		x = 22
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_echo }
+		ai_will_do = { factor = 60 }
+		completion_reward = { custom_effect_tooltip = pact_qar_fort_2_tt hidden_effect = { 354 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 383 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 365 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 367 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 440 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 422 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 481 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } } custom_effect_tooltip = pact_qar_mirror_tt hidden_effect = { set_country_flag = pact_qar_mirror } }
+	}
 
-focus = {
- id = pact_x_H07
- icon = GFX_pact_x_belt
- x = 2
- y = 4
- cost = 5.00000
- prerequisite = { focus = pact_x_H05 focus = pact_x_H06 }
- ai_will_do = { factor = 3 }
- completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 } }
-}
+	focus = {
+		id = pact_qar_eighth
+		icon = GFX_focus_SIA_the_thunder_at_the_gates
+		x = 22
+		y = 5
+		cost = 6
+		prerequisite = { focus = pact_qar_mirror }
+		available = { custom_trigger_tooltip = { tooltip = pact_qar_eighth_need check_variable = { pact_gates > 3 } controls_state = 481 } }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 60 }
+		completion_reward = { 481 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } custom_effect_tooltip = pact_qar_sq_4_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } } } custom_effect_tooltip = pact_qar_eighth_tt hidden_effect = { set_country_flag = pact_qar_eighth } }
+	}
 
-focus = {
- id = pact_x_H08
- icon = GFX_pact_x_star
- x = 2
- y = 5
- cost = 7.00000
- prerequisite = { focus = pact_x_H07 }
- ai_will_do = { factor = 3 }
- completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_ideas = pact_x_charter_courts if = { limit = { QOT = { has_completed_focus = pact_x_T08 } } QOT = { add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_stability = 0.05 } }
-}
+	focus = {
+		id = pact_qar_coach
+		icon = GFX_focus_JAP_empower_the_shogun
+		x = 12
+		y = 1
+		cost = 4
+		prerequisite = { focus = pact_qar_chest }
+		ai_will_do = { factor = 90 }
+		completion_reward = { add_ideas = pact_qar_i_coach army_experience = 25 custom_effect_tooltip = pact_qar_coach_tt hidden_effect = { set_country_flag = pact_qar_letters } }
+	}
 
-focus = {
- id = pact_x_H2_1
- icon = GFX_pact_x_hall
- x = 9
- y = 1
- cost = 4.00000
- prerequisite = { focus = pact_x_H01 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_civil days = 90 }    set_variable = { pact_x_progress_h2 = 1 } set_country_flag = pact_x_project_h2 add_timed_idea = { idea = pact_x_tooling days = 90 } }
-}
+	focus = {
+		id = pact_qar_first
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_coach }
+		ai_will_do = { factor = 60 }
+		completion_reward = { hidden_effect = { QDN = { if = { limit = { exists = yes } country_event = { id = pact_qar.20 days = 3 } } } } add_political_power = 60 add_ideas = pact_qar_i_silent }
+	}
 
-focus = {
- id = pact_x_H2_2
- icon = GFX_pact_x_crown
- x = 7
- y = 2
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_1 }
- mutually_exclusive = { focus = pact_x_H2_3 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_doctrine days = 90 }    add_to_variable = { pact_x_progress_h2 = 1 } set_country_flag = pact_x_project_h2_domestic }
-}
+	focus = {
+		id = pact_qar_madi
+		icon = GFX_goal_generic_forceful_treaty
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_coach }
+		ai_will_do = { factor = 60 }
+		completion_reward = { hidden_effect = { QMD = { if = { limit = { exists = yes } country_event = { id = pact_qar.21 days = 3 } } } } add_political_power = 40 add_stability = 0.05 }
+	}
 
-focus = {
- id = pact_x_H2_3
- icon = GFX_pact_x_flag
- x = 9
- y = 2
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_1 }
- mutually_exclusive = { focus = pact_x_H2_2 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_defence days = 90 }    add_to_variable = { pact_x_progress_h2 = 1 } set_country_flag = pact_x_project_h2_open }
-}
+	focus = {
+		id = pact_qar_exam
+		icon = GFX_focus_generic_military_mission
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = pact_qar_first }
+		prerequisite = { focus = pact_qar_madi }
+		available = { date > 1936.6.1 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 90 }
+		completion_reward = { custom_effect_tooltip = pact_qar_exam_tt hidden_effect = { set_country_flag = pact_qar_exams } army_experience = 25 }
+	}
 
-focus = {
- id = pact_x_H2_4
- icon = GFX_pact_x_chess
- x = 9
- y = 3
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_2 focus = pact_x_H2_3 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_doctrine days = 90 }    add_to_variable = { pact_x_progress_h2 = 1 } if = { limit = { QMD = { exists = yes NOT = { has_war_with = QAR } } } QMD = { set_country_flag = pact_x_project_h2_pending country_event = { id = pact_x.4913 } country_event = { id = pact_x.5003 days = 14 } } } }
-}
+	focus = {
+		id = pact_qar_door
+		icon = GFX_goal_generic_demand_territory
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_exam }
+		ai_will_do = { factor = 90 }
+		completion_reward = { add_ideas = pact_qar_i_door custom_effect_tooltip = pact_qar_door_tt hidden_effect = { set_country_flag = pact_qar_door } }
+	}
 
-focus = {
- id = pact_x_H2_5
- icon = GFX_pact_x_sword
- x = 7
- y = 4
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_4 }
- mutually_exclusive = { focus = pact_x_H2_6 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_assault days = 90 }    add_to_variable = { pact_x_progress_h2 = 1 } if = { limit = { has_country_flag = pact_x_project_h2_signed } add_timed_idea = { idea = pact_x_workshop days = 90 } } else = { add_timed_idea = { idea = pact_x_civil days = 60 } } }
-}
+	focus = {
+		id = pact_qar_noone
+		icon = GFX_goal_generic_defence
+		x = 14
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_exam }
+		ai_will_do = { factor = 60 }
+		completion_reward = { add_ideas = pact_qar_i_noone country_event = pact_qar.3 }
+	}
 
-focus = {
- id = pact_x_H2_6
- icon = GFX_pact_x_star
- x = 9
- y = 4
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_4 }
- mutually_exclusive = { focus = pact_x_H2_5 }
- ai_will_do = { factor = 2 }
- completion_reward = { add_timed_idea = { idea = pact_x_coalition days = 90 }    add_to_variable = { pact_x_progress_h2 = 1 } add_timed_idea = { idea = pact_x_civil days = 120 } }
-}
+	focus = {
+		id = pact_qar_pupil
+		icon = GFX_focus_generic_education
+		x = 12
+		y = 5
+		cost = 6
+		prerequisite = { focus = pact_qar_door }
+		prerequisite = { focus = pact_qar_noone }
+		ai_will_do = { factor = 80 }
+		completion_reward = { add_research_slot = 1 custom_effect_tooltip = pact_qar_sq_3_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 3 } } } add_tech_bonus = { name = pact_qar_pupil bonus = 1.0 uses = 2 category = support_tech } }
+	}
 
-focus = {
- id = pact_x_H2_7
- icon = GFX_pact_x_star
- x = 9
- y = 5
- cost = 4.00000
- prerequisite = { focus = pact_x_H2_5 focus = pact_x_H2_6 }
- ai_will_do = { factor = 2 }
- completion_reward = { capital_scope = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 } } capital_scope = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_command_power = 20 remove_ideas = pact_x_coalition add_ideas = pact_x_charter_courts    if = { limit = { check_variable = { pact_x_progress_h2 > 3 } } add_timed_idea = { idea = pact_x_civil days = 180 } if = { limit = { has_country_flag = pact_x_project_h2_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_civil days = 60 } } set_country_flag = pact_x_project_h2_closed }
-}
+	focus = {
+		id = pact_qar_throne
+		icon = GFX_focus_generic_monarchy_2
+		x = 18
+		y = 6
+		cost = 6
+		prerequisite = { focus = pact_qar_mirror focus = pact_qar_exam }
+		mutually_exclusive = { focus = pact_qar_lord }
+		available = { custom_trigger_tooltip = { tooltip = pact_qar_throne_need date > 1937.1.1 } }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 30 }
+		completion_reward = { add_ideas = pact_qar_i_throne custom_effect_tooltip = pact_qar_fort_2_tt hidden_effect = { 354 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 383 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 365 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 367 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 440 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 422 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } 481 = { if = { limit = { is_controlled_by = QAR } add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } } } } } 481 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } } }
+	}
+
+	focus = {
+		id = pact_qar_law
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 16
+		y = 7
+		cost = 5
+		prerequisite = { focus = pact_qar_throne }
+		ai_will_do = { factor = 30 }
+		completion_reward = { add_ideas = pact_qar_i_law add_political_power = 120 }
+	}
+
+	focus = {
+		id = pact_qar_oasis
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = pact_qar_throne }
+		ai_will_do = { factor = 30 }
+		completion_reward = { 447 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } } 464 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } } 447 = { if = { limit = { is_controlled_by = ROOT } add_resource = { type = oil amount = 18 } } } 464 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } }
+	}
+
+	focus = {
+		id = pact_qar_tea
+		icon = GFX_goal_generic_alliance
+		x = 18
+		y = 8
+		cost = 6
+		prerequisite = { focus = pact_qar_law }
+		prerequisite = { focus = pact_qar_oasis }
+		ai_will_do = { factor = 60 }
+		completion_reward = { custom_effect_tooltip = pact_qar_tea_tt hidden_effect = { set_country_flag = pact_qar_helps } add_manpower = 40000 add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = ROOT } }
+	}
+
+	focus = {
+		id = pact_qar_lord
+		icon = GFX_focus_JAP_contact_the_masterless_samurai
+		x = 26
+		y = 6
+		cost = 6
+		prerequisite = { focus = pact_qar_mirror focus = pact_qar_exam }
+		mutually_exclusive = { focus = pact_qar_throne }
+		available = { custom_trigger_tooltip = { tooltip = pact_qar_lord_need date > 1937.1.1 } }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 26 }
+		completion_reward = { add_ideas = pact_qar_i_lord custom_effect_tooltip = pact_qar_sq_4b_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Чёрное Кимоно\" division_template = \"Чёрное Кимоно\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 4 } } } hidden_effect = { news_event = { id = pact_qar.70 } } }
+	}
+
+	focus = {
+		id = pact_qar_belt
+		icon = GFX_goal_generic_special_forces
+		x = 24
+		y = 7
+		cost = 5
+		prerequisite = { focus = pact_qar_lord }
+		ai_will_do = { factor = 50 }
+		completion_reward = { add_ideas = pact_qar_i_belt add_tech_bonus = { name = pact_qar_belt bonus = 1.0 uses = 1 category = mountaineers_tech } army_experience = 35 }
+	}
+
+	focus = {
+		id = pact_qar_fifth
+		icon = GFX_focus_generic_advisors
+		x = 28
+		y = 7
+		cost = 5
+		prerequisite = { focus = pact_qar_lord }
+		ai_will_do = { factor = 50 }
+		completion_reward = { custom_effect_tooltip = pact_qar_sq_3b_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Чёрное Кимоно\" division_template = \"Чёрное Кимоно\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 3 } } } add_tech_bonus = { name = pact_qar_fifth bonus = 1.0 uses = 2 category = support_tech } add_political_power = 60 }
+	}
+
+	focus = {
+		id = pact_qar_order
+		icon = GFX_focus_generic_little_entente
+		x = 26
+		y = 8
+		cost = 6
+		prerequisite = { focus = pact_qar_belt }
+		prerequisite = { focus = pact_qar_fifth }
+		available = { is_subject = no date > 1937.6.1 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 80 }
+		completion_reward = { custom_effect_tooltip = pact_qar_order_tt hidden_effect = { if = { limit = { is_in_faction = no } create_faction = pact_qar_faction } QOT = { if = { limit = { exists = yes } add_manpower = -40000 add_stability = -0.10 } } } hidden_effect = { QMD = { if = { limit = { exists = yes } country_event = { id = pact_qar.22 days = 3 } } } } custom_effect_tooltip = pact_qar_sq_4b_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Чёрное Кимоно\" division_template = \"Чёрное Кимоно\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 4 } } } }
+	}
+
+	focus = {
+		id = pact_qar_lion
+		icon = GFX_focus_generic_total_war
+		x = 26
+		y = 9
+		cost = 7
+		prerequisite = { focus = pact_qar_order }
+		available = { date > 1938.2.1 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 70 }
+		completion_reward = { if = { limit = { QMK = { exists = yes } } add_state_claim = 318 add_state_claim = 332 add_state_claim = 333 add_state_claim = 358 if = { limit = { is_ai = no } create_wargoal = { type = take_claimed_state target = QMK generator = { 318 332 333 358 } } } } hidden_effect = { set_country_flag = pact_qar_ready_qmk } custom_effect_tooltip = pact_qar_sq_4_tt hidden_effect = { 354 = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ROOT } }
+	}
+
+	focus = {
+		id = pact_qar_laugh
+		icon = GFX_focus_generic_the_giant_wakes
+		x = 32
+		y = 1
+		cost = 4
+		prerequisite = { focus = pact_qar_chest }
+		available = { date > 1936.7.1 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 90 }
+		completion_reward = { hidden_effect = { QIM = { if = { limit = { exists = yes } country_event = { id = pact_qar.30 days = 4 } } } } add_political_power = 40 custom_effect_tooltip = pact_qar_laugh_tt add_war_support = 0.05 }
+	}
+
+	focus = {
+		id = pact_qar_percent
+		icon = GFX_focus_generic_money_for_equipment
+		x = 30
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_laugh }
+		ai_will_do = { factor = 50 }
+		completion_reward = { 481 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } 440 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT } }
+	}
+
+	focus = {
+		id = pact_qar_south
+		icon = GFX_goal_generic_fortify_city
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_laugh }
+		ai_will_do = { factor = 70 }
+		completion_reward = { 429 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 468 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } 464 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } 429 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+	}
+
+	focus = {
+		id = pact_qar_visit
+		icon = GFX_goal_generic_territory_or_war
+		x = 32
+		y = 3
+		cost = 6
+		prerequisite = { focus = pact_qar_percent }
+		prerequisite = { focus = pact_qar_south }
+		available = { custom_trigger_tooltip = { tooltip = pact_qar_visit_need NOT = { has_country_flag = pact_qar_paid } QIM = { exists = yes } } date > 1937.2.1 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 60 }
+		completion_reward = { if = { limit = { QIM = { exists = yes } } add_state_claim = 439 add_state_claim = 457 if = { limit = { is_ai = no } create_wargoal = { type = take_claimed_state target = QIM generator = { 439 457 } } } } custom_effect_tooltip = pact_qar_sq_4_tt hidden_effect = { 429 = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } } } hidden_effect = { set_country_flag = pact_qar_ready_qim } }
+	}
+
+	focus = {
+		id = pact_qar_carpets
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 41
+		y = 1
+		cost = 4
+		prerequisite = { focus = pact_qar_chest }
+		ai_will_do = { factor = 70 }
+		completion_reward = { 481 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 447 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_political_power = 40 }
+	}
+
+	focus = {
+		id = pact_qar_caravan
+		icon = GFX_focus_RAJ_the_silk_road
+		x = 39
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_carpets }
+		ai_will_do = { factor = 60 }
+		completion_reward = { add_ideas = pact_qar_i_caravan 383 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 383 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
+	}
+
+	focus = {
+		id = pact_qar_cadets
+		icon = GFX_focus_generic_manpower
+		x = 43
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_carpets }
+		ai_will_do = { factor = 70 }
+		completion_reward = { add_ideas = pact_qar_i_cadets custom_effect_tooltip = pact_qar_sq_2_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 2 } } } add_manpower = 15000 }
+	}
+
+	focus = {
+		id = pact_qar_forge
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = pact_qar_caravan }
+		prerequisite = { focus = pact_qar_cadets }
+		ai_will_do = { factor = 80 }
+		completion_reward = { 481 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } 422 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_tech_bonus = { name = pact_qar_forge bonus = 1.0 uses = 1 category = artillery } }
+	}
+
+	focus = {
+		id = pact_qar_silk
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 39
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_forge }
+		ai_will_do = { factor = 50 }
+		completion_reward = { 481 = { if = { limit = { is_controlled_by = ROOT } add_resource = { type = steel amount = 24 } } } 440 = { if = { limit = { is_controlled_by = ROOT } add_resource = { type = tungsten amount = 12 } } } 440 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+	}
+
+	focus = {
+		id = pact_qar_harbor
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 43
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_forge }
+		ai_will_do = { factor = 30 }
+		completion_reward = { 464 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } } } 464 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } 468 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } } add_tech_bonus = { name = pact_qar_harbor bonus = 1.0 uses = 1 category = naval_equipment } }
+	}
+
+	focus = {
+		id = pact_qar_house
+		icon = GFX_goal_generic_scientific_exchange
+		x = 41
+		y = 5
+		cost = 6
+		prerequisite = { focus = pact_qar_silk }
+		prerequisite = { focus = pact_qar_harbor }
+		ai_will_do = { factor = 70 }
+		completion_reward = { add_tech_bonus = { name = pact_qar_house bonus = 1.0 uses = 2 category = industry } 481 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } } 447 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } 422 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+	}
+
+	focus = {
+		id = pact_qar_rocks
+		icon = GFX_goal_generic_special_forces
+		x = 49
+		y = 1
+		cost = 4
+		prerequisite = { focus = pact_qar_chest }
+		ai_will_do = { factor = 60 }
+		completion_reward = { add_tech_bonus = { name = pact_qar_rocks bonus = 1.0 uses = 1 category = mountaineers_tech } army_experience = 20 }
+	}
+
+	focus = {
+		id = pact_qar_stick
+		icon = GFX_goal_generic_small_arms
+		x = 47
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_rocks }
+		ai_will_do = { factor = 80 }
+		completion_reward = { add_tech_bonus = { name = pact_qar_stick bonus = 1.0 uses = 2 category = infantry_weapons } add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT } }
+	}
+
+	focus = {
+		id = pact_qar_breath
+		icon = GFX_goal_generic_army_doctrines
+		x = 51
+		y = 2
+		cost = 5
+		prerequisite = { focus = pact_qar_rocks }
+		ai_will_do = { factor = 50 }
+		completion_reward = { add_ideas = pact_qar_i_breath army_experience = 20 }
+	}
+
+	focus = {
+		id = pact_qar_guard
+		icon = GFX_focus_PER_expand_imperial_guard
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = pact_qar_stick }
+		prerequisite = { focus = pact_qar_breath }
+		available = { num_divisions > 21 }
+		cancel_if_invalid = no
+		ai_will_do = { factor = 90 }
+		completion_reward = { custom_effect_tooltip = pact_qar_sq_5_tt hidden_effect = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.7 start_equipment_factor = 1.0" owner = PREV count = 5 } } } add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ROOT } }
+	}
+
+	focus = {
+		id = pact_qar_trap
+		icon = GFX_focus_generic_desert_training
+		x = 47
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_guard }
+		ai_will_do = { factor = 60 }
+		completion_reward = { add_ideas = pact_qar_i_trap }
+	}
+
+	focus = {
+		id = pact_qar_kick
+		icon = GFX_goal_generic_national_unity
+		x = 51
+		y = 4
+		cost = 5
+		prerequisite = { focus = pact_qar_guard }
+		ai_will_do = { factor = 60 }
+		completion_reward = { add_ideas = pact_qar_i_kick add_tech_bonus = { name = pact_qar_kick bonus = 1.0 uses = 1 category = support_tech } }
+	}
 }

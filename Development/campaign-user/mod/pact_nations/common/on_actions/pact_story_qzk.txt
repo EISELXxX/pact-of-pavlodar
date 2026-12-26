@@ -1,0 +1,9 @@
+# Собирает Development/tools/campaign/near_qzk.py. Правь генератор, а не этот файл.
+on_actions = {
+	on_startup = { effect = { QZK = { pact_qzk_start = yes } } }
+	# если война началась не по сюжету (её объявил живой игрок или сам компьютер), развязка всё равно должна работать
+	on_declare_war = { effect = { if = { limit = { ROOT = { original_tag = QZK NOT = { has_country_flag = pact_qzk_dojo } NOT = { has_country_flag = pact_qzk_dojo_won } NOT = { has_country_flag = pact_qzk_dojo_lost } } FROM = { original_tag = QOT } } ROOT = { clr_country_flag = pact_qzk_ready_dojo set_country_flag = pact_qzk_dojo  } } } }
+	on_daily_QZK = { effect = { pact_qzk_daily = yes } }
+	on_weekly_QZK = { effect = { pact_qzk_week = yes } }
+	on_capitulation = { effect = { if = { limit = { ROOT = { original_tag = QZK } FROM = { exists = yes } } FROM = { country_event = { id = pact_qzk.63 days = 3 } } } } }
+}

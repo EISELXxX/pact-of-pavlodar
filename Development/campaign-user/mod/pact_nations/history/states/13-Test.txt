@@ -4,12 +4,13 @@ state = {
     manpower = 136300
     state_category = rural
     provinces = { 110 122 119 }
-    resources = { coal = 2 steel = 2 }
+    resources = { coal = 4 steel = 2 }
     history = {
         owner = QMD
         add_core_of = QMD
         
         buildings = {
+            122 = { naval_base = 1 }
             infrastructure = 2
             
             

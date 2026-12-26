@@ -322,7 +322,7 @@ country_event = {
  id = pact_x.73
  is_triggered_only = yes
  hidden = yes
- immediate = { if = { limit = { NOT = { has_country_flag = pact_x_crisis_i_resolved } } set_country_flag = pact_x_crisis_i_resolved if = { limit = { check_variable = { pact_x_crisis_i_trust > 2 } check_variable = { pact_x_crisis_i_readiness > 2 } } set_country_flag = pact_x_crisis_i_settled add_timed_idea = { idea = pact_x_coalition days = 120 } country_event = { id = pact_x.74 } } else = { set_country_flag = pact_x_crisis_i_rupture add_timed_idea = { idea = pact_x_poor days = 90 } if = { limit = { controls_state = 457 has_civil_war = no NOT = { capital_scope = { state = 457 } } NOT = { has_government = democratic } } start_civil_war = { ideology = democratic size = 0.18 states = { 457 } } } } } }
+ immediate = { if = { limit = { NOT = { has_country_flag = pact_x_crisis_i_resolved } } set_country_flag = pact_x_crisis_i_resolved if = { limit = { check_variable = { pact_x_crisis_i_trust > 2 } check_variable = { pact_x_crisis_i_readiness > 2 } } set_country_flag = pact_x_crisis_i_settled add_timed_idea = { idea = pact_x_coalition days = 120 } country_event = { id = pact_x.74 } } else = { set_country_flag = pact_x_crisis_i_rupture add_timed_idea = { idea = pact_x_poor days = 90 } if = { limit = { controls_state = 457 has_civil_war = no NOT = { capital_scope = { state = 457 } } NOT = { has_government = democratic } } set_country_flag = pact_egor_gone start_civil_war = { ideology = democratic size = 0.18 states = { 457 } } pact_qim_egor_leads = yes } } } }
 }
 
 country_event = {
@@ -2427,7 +2427,7 @@ country_event = {
  title = pact_x.460.t
  desc = pact_x.460.d
  trigger = { has_global_flag = pact_x_story_u1 NOT = { has_global_flag = pact_x_story_u1_complete } NOT = { has_global_flag = pact_x_story_u1_start } }
- option = { name = pact_x.460.0 trigger = { NOT = { has_global_flag = pact_x_story_u1_start } } set_global_flag = pact_x_story_u1_start add_equipment_to_stockpile = { type = train_equipment amount = 2 producer = ROOT } if = { limit = { QRS = { exists = yes } } QRS = { country_event = { id = pact_x.461 days = 9 } } } else = { QRS = { country_event = { id = pact_x.461 days = 9 } } } ai_chance = { factor = 60 } }
+ option = { name = pact_x.460.0 trigger = { NOT = { has_global_flag = pact_x_story_u1_start } } set_global_flag = pact_x_story_u1_start if = { limit = { has_tech = basic_train } add_equipment_to_stockpile = { type = train_equipment amount = 2 producer = ROOT } } if = { limit = { QRS = { exists = yes } } QRS = { country_event = { id = pact_x.461 days = 9 } } } else = { QRS = { country_event = { id = pact_x.461 days = 9 } } } ai_chance = { factor = 60 } }
  option = { name = pact_x.460.1 trigger = { NOT = { has_global_flag = pact_x_story_u1_start } } set_global_flag = pact_x_story_u1_start add_timed_idea = { idea = pact_x_supply days = 90 } if = { limit = { QRS = { exists = yes } } QRS = { country_event = { id = pact_x.462 days = 7 } } } else = { QRS = { country_event = { id = pact_x.462 days = 7 } } } ai_chance = { factor = 40 } }
 }
 

@@ -3,7 +3,7 @@ state = {
     name = "PACT_STATE_170"
     manpower = 562000
     state_category = rural
-    provinces = { 1481 1592 1543 1602 1604 1634 1742 1628 1729 1760 1768 1782 }
+    provinces = { 1481 5555 5556 1592 5637 5638 5639 1543 5604 1602 5645 5646 5647 1604 5649 1634 5681 5682 1742 1628 5672 1729 5758 5759 5760 1760 5782 1768 1782 }
     resources = { steel = 3 aluminium = 3 }
     history = {
         victory_points = { 1782 2 }

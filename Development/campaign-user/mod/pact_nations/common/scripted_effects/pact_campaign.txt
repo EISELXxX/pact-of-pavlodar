@@ -1,0 +1,82 @@
+# ===== Начало партии =====
+pact_campaign_start = {
+	QIM = { set_variable = { pact_id = 1 } country_event = { id = pact_campaign.1 days = 2 } }
+	432 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QDV = { set_variable = { pact_id = 2 } country_event = { id = pact_campaign.2 days = 2 } }
+	308 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QDN = { set_variable = { pact_id = 3 } country_event = { id = pact_campaign.3 days = 2 } }
+	267 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QAD = { set_variable = { pact_id = 4 } country_event = { id = pact_campaign.4 days = 2 } }
+	340 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	QMD = { set_variable = { pact_id = 5 } country_event = { id = pact_campaign.5 days = 2 } }
+	187 = {
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+		add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+	}
+	# Сервер даёт Имрану два слота исследований, но компьютер в доме один
+	QIM = { add_research_slot = 2 add_ideas = pact_qim_one_pc }
+}
+
+# ===== Страна сменила строй: понятная награда вместо скрытых счётчиков =====
+pact_new_order = {
+	add_political_power = 150
+	add_war_support = 0.05
+	capital_scope = {
+		add_extra_state_shared_building_slots = 3
+		add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+# ===== Союз. Скоуп: кто согласился, FROM: кто звал =====
+pact_join_from = {
+	FROM = {
+		if = { limit = { is_in_faction = no } create_faction = pact_own_faction }
+		add_to_faction = ROOT
+		add_opinion_modifier = { target = ROOT modifier = pact_campaign_ally }
+	}
+	add_opinion_modifier = { target = FROM modifier = pact_campaign_ally }
+	# Стратегии держат ИИ в союзе, иначе он выходит через день-два
+	hidden_effect = {
+		if = { limit = { FROM = { tag = QIM } } add_ai_strategy = { type = alliance id = "QIM" value = 300 } }
+		if = { limit = { tag = QIM } FROM = { add_ai_strategy = { type = alliance id = "QIM" value = 300 } } }
+		if = { limit = { FROM = { tag = QDV } } add_ai_strategy = { type = alliance id = "QDV" value = 300 } }
+		if = { limit = { tag = QDV } FROM = { add_ai_strategy = { type = alliance id = "QDV" value = 300 } } }
+		if = { limit = { FROM = { tag = QDN } } add_ai_strategy = { type = alliance id = "QDN" value = 300 } }
+		if = { limit = { tag = QDN } FROM = { add_ai_strategy = { type = alliance id = "QDN" value = 300 } } }
+		if = { limit = { FROM = { tag = QAD } } add_ai_strategy = { type = alliance id = "QAD" value = 300 } }
+		if = { limit = { tag = QAD } FROM = { add_ai_strategy = { type = alliance id = "QAD" value = 300 } } }
+		if = { limit = { FROM = { tag = QMD } } add_ai_strategy = { type = alliance id = "QMD" value = 300 } }
+		if = { limit = { tag = QMD } FROM = { add_ai_strategy = { type = alliance id = "QMD" value = 300 } } }
+	}
+}
+
+# Четыре обученные дивизии из списка состава. Скоуп: кому
+pact_send_roster = {
+	custom_effect_tooltip = pact_roster_tt
+	hidden_effect = {
+	division_template = {
+		name = "Замена из списка"
+		regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } }
+		support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } }
+	}
+	capital_scope = { create_unit = { division = "name = \"Замена\" division_template = \"Замена из списка\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+	}
+}

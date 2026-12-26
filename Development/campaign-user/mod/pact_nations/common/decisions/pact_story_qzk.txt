@@ -1,0 +1,56 @@
+# Собирает Development/tools/campaign/near_qzk.py. Правь генератор, а не этот файл.
+pact_near_cat = {
+	pact_qzk_raid_m = {
+		icon = border_war
+		allowed = { pact_big = yes }
+		activation = { always = no }
+		available = { hidden_trigger = { always = no } }
+		highlight_states = { highlight_state_targets = { state = var:pact_raid_state } }
+		days_mission_timeout = 21
+		is_good = no
+		fire_only_once = no
+		timeout_effect = { custom_effect_tooltip = pact_qzk_raid_out_tt hidden_effect = { pact_qzk_raid_end = yes } }
+	}
+	pact_qzk_jam = {
+		icon = generic_wreckers
+		allowed = { pact_big = yes }
+		visible = { QZK = { exists = yes is_subject = no } QZK = { has_completed_focus = pact_qzk_air } }
+		available = { QZK = { NOT = { has_idea = pact_qzk_i_quiet } } }
+		cost = 60
+		days_re_enable = 90
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_country_flag = pact_qzk_jammed } }
+		complete_effect = { custom_effect_tooltip = pact_qzk_view_0_5_tt hidden_effect = { QZK = { multiply_variable = { pact_viewers = 0.5 } pact_qzk_level = yes } } custom_effect_tooltip = pact_qzk_jam_tt hidden_effect = { QZK = { add_timed_idea = { idea = pact_qzk_i_quiet days = 90 } set_country_flag = { flag = pact_qzk_rest value = 1 days = 60 } } if = { limit = { has_country_flag = pact_qzk_jammed } country_event = { id = pact_qzk.50 days = 8 } } else = { set_country_flag = { flag = pact_qzk_jammed value = 1 days = 365 } } } }
+	}
+	pact_qzk_donate = {
+		icon = generic_prepare_civil_war
+		allowed = { pact_big = yes }
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes is_subject = no NOT = { tag = ROOT } } }
+		visible = { QZK = { exists = yes is_subject = no } QZK = { has_country_flag = pact_qzk_raids_on } NOT = { is_in_faction_with = FROM } }
+		available = { has_equipment = { infantry_equipment > 1499 } NOT = { has_war_with = QZK } QZK = { NOT = { has_variable = pact_qzk_order } } }
+		cost = 50
+		days_re_enable = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 } custom_effect_tooltip = pact_qzk_donate_tt hidden_effect = { QZK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT } set_variable = { pact_qzk_order = FROM } set_variable = { pact_qzk_donor = ROOT } } FROM = { country_event = { id = pact_qzk.51 days = 6 } } } custom_effect_tooltip = pact_qzk_view_1_5_tt hidden_effect = { QZK = { set_temp_variable = { pact_grow = 1.5 } pact_qzk_grow = yes } } }
+	}
+	pact_qzk_guard = {
+		icon = border_war
+		allowed = { pact_big = yes }
+		visible = { QZK = { exists = yes is_subject = no } QZK = { has_country_flag = pact_qzk_raids_on } }
+		available = { has_equipment = { infantry_equipment > 999 } NOT = { has_country_flag = pact_qzk_guard } }
+		cost = 40
+		days_re_enable = 200
+		ai_will_do = { factor = 2 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 } custom_effect_tooltip = pact_qzk_guard_tt hidden_effect = { set_country_flag = { flag = pact_qzk_guard value = 1 days = 200 } } }
+	}
+	pact_qzk_voice = {
+		icon = generic_political_discourse
+		allowed = { pact_big = yes }
+		visible = { QZK = { exists = yes is_subject = no } QNR = { exists = yes is_subject = no } }
+		available = { date > 1936.6.1 NOT = { has_global_flag = pact_qzk_voiced } NOT = { QZK = { has_war_with = QNR } } }
+		cost = 80
+		days_re_enable = 400
+		ai_will_do = { factor = 1 }
+		complete_effect = { custom_effect_tooltip = pact_qzk_voice_tt hidden_effect = { set_global_flag = { flag = pact_qzk_voiced value = 1 days = 365 } QZK = { multiply_variable = { pact_viewers = 0.7 } pact_qzk_level = yes add_timed_idea = { idea = pact_qzk_i_fight days = 180 } add_manpower = -25000 add_equipment_to_stockpile = { type = infantry_equipment amount = -4000 } } QNR = { add_to_variable = { pact_banners = -3 } pact_qnr_level = yes add_timed_idea = { idea = pact_qzk_i_fight days = 180 } add_manpower = -25000 add_equipment_to_stockpile = { type = infantry_equipment amount = -4000 } } random_list = { 50 = { country_event = { id = pact_qzk.52 days = 20 } } 50 = { } } } }
+	}
+}

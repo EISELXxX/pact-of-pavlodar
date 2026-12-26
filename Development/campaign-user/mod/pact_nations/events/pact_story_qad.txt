@@ -1,0 +1,907 @@
+add_namespace = pact_qad
+
+country_event = {
+	id = pact_qad.1
+	title = pact_qad.1.t
+	desc = pact_qad.1.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.1.o0
+		ai_chance = { factor = 20 }
+		custom_effect_tooltip = pact_qad_tanks_12_tt hidden_effect = { pact_qad_add_tanks_12 = yes }
+	}
+	option = {
+		name = pact_qad.1.o1
+		ai_chance = { factor = 10 }
+		304 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = pact_qad.2
+	title = pact_qad.2.t
+	desc = pact_qad.2.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.2.o0
+		ai_chance = { factor = 8 }
+		add_ideas = pact_qad_i_honest
+	}
+	option = {
+		name = pact_qad.2.o1
+		ai_chance = { factor = 12 }
+		add_ideas = pact_qad_i_paper
+	}
+}
+
+country_event = {
+	id = pact_qad.3
+	title = pact_qad.3.t
+	desc = pact_qad.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.3.o0
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qad_i_shift_home
+	}
+	option = {
+		name = pact_qad.3.o1
+		ai_chance = { factor = 12 }
+		add_ideas = pact_qad_i_shift_late
+	}
+}
+
+country_event = {
+	id = pact_qad.4
+	title = pact_qad.4.t
+	desc = pact_qad.4.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.4.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 60
+	}
+	option = {
+		name = pact_qad.4.o1
+		ai_chance = { factor = 10 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = pact_qad.5
+	title = pact_qad.5.t
+	desc = pact_qad.5.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.5.o0
+		ai_chance = { factor = 12 }
+		304 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.5.o1
+		ai_chance = { factor = 8 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = pact_qad.6
+	title = pact_qad.6.t
+	desc = pact_qad.6.d
+	picture = GFX_report_event_fascist_speech
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.6.o0
+		ai_chance = { factor = 10 }
+		add_manpower = 40000 add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	}
+	option = {
+		name = pact_qad.6.o1
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qad_tanks_20_tt hidden_effect = { pact_qad_add_tanks_20 = yes }
+	}
+}
+
+country_event = {
+	id = pact_qad.7
+	title = pact_qad.7.t
+	desc = pact_qad.7.d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.7.o0
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qad_party bonus = 1.0 uses = 1 category = industry } add_tech_bonus = { name = pact_qad_party2 bonus = 1.0 uses = 1 category = electronics }
+	}
+	option = {
+		name = pact_qad.7.o1
+		ai_chance = { factor = 10 }
+		261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 304 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.8
+	title = pact_qad.8.t
+	desc = pact_qad.8.d
+	picture = GFX_report_event_spr_republican_soldiers
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.8.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 120
+	}
+	option = {
+		name = pact_qad.8.o1
+		ai_chance = { factor = 10 }
+		army_experience = 25 add_manpower = 20000
+	}
+}
+
+country_event = {
+	id = pact_qad.9
+	title = pact_qad.9.t
+	desc = pact_qad.9.d
+	picture = GFX_report_event_soviet_tank_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.9.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = pact_qad.9.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = ROOT } add_political_power = 40
+	}
+}
+
+country_event = {
+	id = pact_qad.10
+	title = pact_qad.10.t
+	desc = pact_qad.10.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.10.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 100
+	}
+	option = {
+		name = pact_qad.10.o1
+		ai_chance = { factor = 12 }
+		254 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.11
+	title = pact_qad.11.t
+	desc = pact_qad.11.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.11.o0
+		trigger = { QDN = { exists = yes } }
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qad_bill_tt hidden_effect = { QDN = { country_event = { id = pact_qad.13 days = 1 } } }
+	}
+	option = {
+		name = pact_qad.11.o1
+		ai_chance = { factor = 8 }
+		299 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } navy_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qad.12
+	title = pact_qad.12.t
+	desc = pact_qad.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.12.o0
+		ai_chance = { factor = 14 }
+		add_war_support = 0.05 add_political_power = 30
+	}
+	option = {
+		name = pact_qad.12.o1
+		ai_chance = { factor = 10 }
+		army_experience = 30
+	}
+}
+
+country_event = {
+	id = pact_qad.13
+	title = pact_qad.13.t
+	desc = pact_qad.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.13.o0
+		trigger = { has_political_power > 49 }
+		ai_chance = { factor = 5 }
+		add_political_power = -50 hidden_effect = { QAD = { country_event = { id = pact_qad.34 days = 1 } } }
+	}
+	option = {
+		name = pact_qad.13.o1
+		ai_chance = { factor = 15 }
+		add_war_support = 0.05 hidden_effect = { QAD = { country_event = { id = pact_qad.35 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.14
+	title = pact_qad.14.t
+	desc = pact_qad.14.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.14.o0
+		trigger = { controls_state = 213 }
+		ai_chance = { factor = 12 }
+		213 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } } 213 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } } }
+	}
+	option = {
+		name = pact_qad.14.o1
+		trigger = { controls_state = 288 }
+		ai_chance = { factor = 14 }
+		288 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = 2672 } } }
+	}
+	option = {
+		name = pact_qad.14.o2
+		ai_chance = { factor = 12 }
+		set_technology = { interwar_antitank = 1 } add_equipment_to_stockpile = { type = anti_tank_equipment amount = 150 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qad.16
+	title = pact_qad.16.t
+	desc = pact_qad.16.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.16.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 40
+	}
+	option = {
+		name = pact_qad.16.o1
+		ai_chance = { factor = 8 }
+		add_resource = { type = steel amount = 20 state = 304 }
+	}
+}
+
+country_event = {
+	id = pact_qad.17
+	title = pact_qad.17.t
+	desc = pact_qad.17.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.17.o0
+		ai_chance = { factor = 75 }
+		add_ideas = pact_qad_i_steel_deal FROM = { add_ideas = pact_qad_i_steel_deal } set_truce = { target = FROM days = 400 } hidden_effect = { FROM = { country_event = { id = pact_qad.18 days = 1 } } }
+	}
+	option = {
+		name = pact_qad.17.o1
+		ai_chance = { factor = 25 }
+		add_political_power = 50 hidden_effect = { FROM = { country_event = { id = pact_qad.19 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.18
+	title = pact_qad.18.t
+	desc = pact_qad.18.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.18.o0
+		ai_chance = { factor = 10 }
+		304 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.18.o1
+		ai_chance = { factor = 8 }
+		299 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.19
+	title = pact_qad.19.t
+	desc = pact_qad.19.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.19.o0
+		trigger = { QMK = { exists = yes } }
+		ai_chance = { factor = 12 }
+		if = { limit = { QMK = { exists = yes } } add_state_claim = 397 add_state_claim = 375 create_wargoal = { type = annex_everything target = QMK } } hidden_effect = { set_country_flag = pact_qad_ready_qmk }
+	}
+	option = {
+		name = pact_qad.19.o1
+		ai_chance = { factor = 6 }
+		add_resource = { type = steel amount = 30 state = 319 }
+	}
+}
+
+country_event = {
+	id = pact_qad.20
+	title = pact_qad.20.t
+	desc = pact_qad.20.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.20.o0
+		trigger = { pact_can_join_from = yes }
+		ai_chance = { factor = 70 }
+		pact_join_from = yes hidden_effect = { FROM = { country_event = { id = pact_qad.21 days = 1 } } }
+	}
+	option = {
+		name = pact_qad.20.o1
+		ai_chance = { factor = 30 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = pact_qad.21
+	title = pact_qad.21.t
+	desc = pact_qad.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.21.o0
+		ai_chance = { factor = 10 }
+		army_experience = 20
+	}
+	option = {
+		name = pact_qad.21.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT } add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qad.22
+	title = pact_qad.22.t
+	desc = pact_qad.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.22.o0
+		ai_chance = { factor = 12 }
+		add_ideas = pact_qad_i_is_map
+	}
+	option = {
+		name = pact_qad.22.o1
+		ai_chance = { factor = 10 }
+		add_ideas = pact_qad_i_is_book
+	}
+}
+
+country_event = {
+	id = pact_qad.23
+	title = pact_qad.23.t
+	desc = pact_qad.23.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.23.o0
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qad_twenty bonus = 1.0 uses = 1 category = industry }
+	}
+	option = {
+		name = pact_qad.23.o1
+		ai_chance = { factor = 8 }
+		add_stability = 0.05 add_manpower = 10000
+	}
+}
+
+country_event = {
+	id = pact_qad.24
+	title = pact_qad.24.t
+	desc = pact_qad.24.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.24.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 60
+	}
+	option = {
+		name = pact_qad.24.o1
+		ai_chance = { factor = 10 }
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = pact_qad.25
+	title = pact_qad.25.t
+	desc = pact_qad.25.d
+	picture = GFX_report_event_soviet_tanks_snow
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.25.o0
+		ai_chance = { factor = 12 }
+		add_war_support = 0.04 army_experience = 15
+	}
+	option = {
+		name = pact_qad.25.o1
+		ai_chance = { factor = 8 }
+		254 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = pact_qad.26
+	title = pact_qad.26.t
+	desc = pact_qad.26.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.26.o0
+		ai_chance = { factor = 12 }
+		225 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.26.o1
+		ai_chance = { factor = 8 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qad.27
+	title = pact_qad.27.t
+	desc = pact_qad.27.d
+	picture = GFX_report_event_france_tank_production
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.27.o0
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qad_tanks_12_tt hidden_effect = { pact_qad_add_tanks_12 = yes }
+	}
+	option = {
+		name = pact_qad.27.o1
+		ai_chance = { factor = 8 }
+		add_tech_bonus = { name = pact_qad_radio bonus = 0.5 uses = 1 category = armor }
+	}
+}
+
+country_event = {
+	id = pact_qad.28
+	title = pact_qad.28.t
+	desc = pact_qad.28.d
+	picture = GFX_report_event_polish_tanks_02
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.28.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = pact_qad.28.o1
+		ai_chance = { factor = 10 }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = pact_qad.29
+	title = pact_qad.29.t
+	desc = pact_qad.29.d
+	picture = GFX_report_event_SOV_tank_column
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.29.o0
+		ai_chance = { factor = 10 }
+		army_experience = 50 add_command_power = 30
+	}
+	option = {
+		name = pact_qad.29.o1
+		ai_chance = { factor = 12 }
+		254 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.30
+	title = pact_qad.30.t
+	desc = pact_qad.30.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.30.o0
+		ai_chance = { factor = 12 }
+		army_experience = 25 add_command_power = 25
+	}
+	option = {
+		name = pact_qad.30.o1
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = convoy amount = 40 producer = ROOT } navy_experience = 20
+	}
+}
+
+country_event = {
+	id = pact_qad.31
+	title = pact_qad.31.t
+	desc = pact_qad.31.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.31.o0
+		ai_chance = { factor = 10 }
+		add_manpower = 30000 add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT }
+	}
+	option = {
+		name = pact_qad.31.o1
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qad_tanks_40_tt hidden_effect = { pact_qad_add_tanks_40 = yes }
+	}
+}
+
+country_event = {
+	id = pact_qad.32
+	title = pact_qad.32.t
+	desc = pact_qad.32.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.32.o0
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qad_last_tt hidden_effect = { pact_qad_guard = yes }
+	}
+	option = {
+		name = pact_qad.32.o1
+		ai_chance = { factor = 10 }
+		add_manpower = 80000 add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = pact_qad.33
+	title = pact_qad.33.t
+	desc = pact_qad.33.d
+	picture = GFX_report_event_soviet_invasion_map
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.33.o0
+		trigger = { QIM = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		if = { limit = { QIM = { exists = yes } } add_state_claim = 432 create_wargoal = { type = take_claimed_state target = QIM generator = { 432 } } } hidden_effect = { set_country_flag = pact_qad_ready_qim }
+	}
+	option = {
+		name = pact_qad.33.o1
+		trigger = { QDV = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 10 }
+		if = { limit = { QDV = { exists = yes } } add_state_claim = 308 create_wargoal = { type = take_claimed_state target = QDV generator = { 308 } } } hidden_effect = { set_country_flag = pact_qad_ready_qdv }
+	}
+	option = {
+		name = pact_qad.33.o2
+		trigger = { QMD = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+		ai_chance = { factor = 8 }
+		if = { limit = { QMD = { exists = yes } } add_state_claim = 187 create_wargoal = { type = take_claimed_state target = QMD generator = { 187 } } } hidden_effect = { set_country_flag = pact_qad_ready_qmd }
+	}
+	option = {
+		name = pact_qad.33.o3
+		ai_chance = { factor = 1 }
+		add_stability = 0.10 261 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.34
+	title = pact_qad.34.t
+	desc = pact_qad.34.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.34.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 75 add_stability = 0.05 hidden_effect = { set_country_flag = { flag = pact_qad_sorry value = 1 days = 180 } }
+	}
+	option = {
+		name = pact_qad.34.o1
+		ai_chance = { factor = 10 }
+		299 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } } } hidden_effect = { set_country_flag = { flag = pact_qad_sorry value = 1 days = 180 } }
+	}
+}
+
+country_event = {
+	id = pact_qad.36
+	title = pact_qad.36.t
+	desc = pact_qad.36.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.36.o0
+		ai_chance = { factor = 80 }
+		build_railway = { level = 3 path = { 2859 6570 2794 2672 6430 2649 6431 6401 2579 } } 288 = { add_building_construction = { type = supply_node province = 2672 level = 1 instant_build = yes } } hidden_effect = { if = { limit = { is_ai = yes } pact_qad_guard = yes } }
+	}
+	option = {
+		name = pact_qad.36.o1
+		ai_chance = { factor = 20 }
+		custom_effect_tooltip = pact_qad_guard_div_tt hidden_effect = { pact_qad_guard = yes }
+	}
+}
+
+country_event = {
+	id = pact_qad.35
+	title = pact_qad.35.t
+	desc = pact_qad.35.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.35.o0
+		ai_chance = { factor = 12 }
+		add_war_support = 0.07
+	}
+	option = {
+		name = pact_qad.35.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qad_laugh bonus = 1.0 uses = 1 category = naval_equipment } navy_experience = 20
+	}
+}
+
+country_event = {
+	id = pact_qad.41
+	title = pact_qad.41.t
+	desc = pact_qad.41.d
+	picture = GFX_report_event_polish_tanks_01
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.41.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 40
+	}
+	option = {
+		name = pact_qad.41.o1
+		ai_chance = { factor = 10 }
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qad.42
+	title = pact_qad.42.t
+	desc = pact_qad.42.d
+	picture = GFX_report_event_french_tanks
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.42.o0
+		ai_chance = { factor = 10 }
+		304 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.42.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qad.43
+	title = pact_qad.43.t
+	desc = pact_qad.43.d
+	picture = GFX_report_event_soviet_tank_parade
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.43.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.10
+	}
+	option = {
+		name = pact_qad.43.o1
+		ai_chance = { factor = 12 }
+		army_experience = 50
+	}
+}
+
+country_event = {
+	id = pact_qad.44
+	title = pact_qad.44.t
+	desc = pact_qad.44.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.44.o0
+		ai_chance = { factor = 12 }
+		301 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.44.o1
+		ai_chance = { factor = 8 }
+		254 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qad.45
+	title = pact_qad.45.t
+	desc = pact_qad.45.d
+	picture = GFX_report_event_SOV_tank_column
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.45.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.10 add_political_power = 150
+	}
+	option = {
+		name = pact_qad.45.o1
+		ai_chance = { factor = 10 }
+		add_command_power = 50 army_experience = 50
+	}
+}
+
+country_event = {
+	id = pact_qad.51
+	title = pact_qad.51.t
+	desc = pact_qad.51.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.51.o0
+		ai_chance = { factor = 10 }
+		navy_experience = 25
+	}
+	option = {
+		name = pact_qad.51.o1
+		ai_chance = { factor = 10 }
+		army_experience = 20
+	}
+	option = {
+		name = pact_qad.51.o2
+		ai_chance = { factor = 8 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = pact_qad.52
+	title = pact_qad.52.t
+	desc = pact_qad.52.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 60
+	trigger = { QIM = { exists = yes NOT = { has_war_with = ROOT } } }
+	option = {
+		name = pact_qad.52.o0
+		ai_chance = { factor = 12 }
+		add_tech_bonus = { name = pact_qad_tour bonus = 1.0 uses = 1 category = electronics } if = { limit = { QIM = { exists = yes } } QIM = { add_political_power = 30 } }
+	}
+	option = {
+		name = pact_qad.52.o1
+		ai_chance = { factor = 10 }
+		add_political_power = 60
+	}
+}
+
+country_event = {
+	id = pact_qad.53
+	title = pact_qad.53.t
+	desc = pact_qad.53.d
+	picture = GFX_report_event_polish_tanks_02
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.53.o0
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05 add_political_power = 25
+	}
+	option = {
+		name = pact_qad.53.o1
+		ai_chance = { factor = 10 }
+		add_fuel = 15000 army_experience = 10
+	}
+}
+
+country_event = {
+	id = pact_qad.54
+	title = pact_qad.54.t
+	desc = pact_qad.54.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	timeout_days = 60
+	trigger = { QZK = { exists = yes NOT = { has_war_with = ROOT } } }
+	option = {
+		name = pact_qad.54.o0
+		ai_chance = { factor = 12 }
+		add_resource = { type = steel amount = 15 state = 254 }
+	}
+	option = {
+		name = pact_qad.54.o1
+		ai_chance = { factor = 10 }
+		add_manpower = 15000 add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = pact_qad.55
+	title = pact_qad.55.t
+	desc = pact_qad.55.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	timeout_days = 60
+	trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } } }
+	option = {
+		name = pact_qad.55.o0
+		ai_chance = { factor = 10 }
+		254 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qad.55.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qad_tractor bonus = 1.0 uses = 1 category = armor }
+	}
+}
+
+country_event = {
+	id = pact_qad.56
+	title = pact_qad.56.t
+	desc = pact_qad.56.d
+	picture = GFX_report_event_communist_party_leadership
+	is_triggered_only = yes
+	timeout_days = 60
+	option = {
+		name = pact_qad.56.o0
+		ai_chance = { factor = 12 }
+		add_political_power = 80
+	}
+	option = {
+		name = pact_qad.56.o1
+		ai_chance = { factor = 8 }
+		add_tech_bonus = { name = pact_qad_five bonus = 0.5 uses = 1 category = industry } add_stability = -0.02
+	}
+}

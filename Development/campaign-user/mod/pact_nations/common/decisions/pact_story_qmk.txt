@@ -1,0 +1,78 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+pact_near_cat = {
+	pact_qmk_loan_d = {
+		icon = generic_fundraising
+		allowed = { pact_big = yes }
+		visible = { QMK = { exists = yes is_subject = no } QMK = { has_country_flag = pact_qmk_bank } NOT = { has_war_with = QMK } }
+		available = { check_variable = { pact_debt < 3 } NOT = { has_idea = pact_qmk_i_late } QMK = { check_variable = { pact_bank > 99 } } }
+		cost = 0
+		days_re_enable = 90
+		ai_will_do = { factor = 1 }
+		complete_effect = { add_political_power = 100 add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT } add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = ROOT } add_timed_idea = { idea = pact_qmk_i_loan days = 365 } custom_effect_tooltip = pact_qmk_loan_tt hidden_effect = { add_to_variable = { pact_debt = 1 } if = { limit = { NOT = { has_active_mission = pact_qmk_debt_m } } activate_mission = pact_qmk_debt_m } QMK = { add_to_variable = { pact_bank = -100 } } } }
+	}
+	pact_qmk_repay = {
+		icon = generic_form_nation
+		allowed = { pact_big = yes }
+		visible = { check_variable = { pact_debt > 0 } NOT = { QMK = { has_country_flag = pact_qmk_small } } }
+		available = { has_equipment = { infantry_equipment > 4499 } }
+		cost = 130
+		days_re_enable = 0
+		ai_will_do = { factor = 3 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -4500 } custom_effect_tooltip = pact_qmk_repay_tt hidden_effect = { add_to_variable = { pact_debt = -1 } QMK = { if = { limit = { exists = yes } add_to_variable = { pact_bank = 140 } add_equipment_to_stockpile = { type = infantry_equipment amount = 4500 producer = ROOT } } } if = { limit = { check_variable = { pact_debt < 1 } } pact_qmk_free = yes } } }
+	}
+	pact_qmk_repay_big = {
+		icon = generic_form_nation
+		allowed = { pact_big = yes }
+		visible = { check_variable = { pact_debt > 0 } QMK = { has_country_flag = pact_qmk_small } }
+		available = { has_equipment = { infantry_equipment > 5999 } }
+		cost = 170
+		days_re_enable = 0
+		ai_will_do = { factor = 3 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -6000 } custom_effect_tooltip = pact_qmk_repay_tt hidden_effect = { add_to_variable = { pact_debt = -1 } QMK = { if = { limit = { exists = yes } add_to_variable = { pact_bank = 140 } add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = ROOT } } } if = { limit = { check_variable = { pact_debt < 1 } } pact_qmk_free = yes } } }
+	}
+	pact_qmk_debt_m = {
+		icon = generic_confiscation
+		allowed = { pact_big = yes }
+		activation = { always = no }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmk_debt_need OR = { check_variable = { pact_debt < 1 } QMK = { exists = no } } } }
+		days_mission_timeout = 365
+		is_good = no
+		fire_only_once = no
+		complete_effect = { hidden_effect = { set_variable = { pact_debt = 0 } pact_qmk_free = yes } }
+		timeout_effect = { custom_effect_tooltip = pact_qmk_debt_out_tt hidden_effect = { country_event = pact_qmk.11 } }
+	}
+	pact_qmk_buyout = {
+		icon = generic_prepare_civil_war
+		allowed = { pact_big = yes }
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes is_subject = no NOT = { tag = ROOT } } }
+		visible = { QMK = { exists = yes is_subject = no } FROM = { check_variable = { pact_debt > 0 } NOT = { has_idea = pact_qmk_i_owes } } }
+		available = { has_equipment = { infantry_equipment > 2999 } NOT = { has_war_with = QMK } NOT = { has_idea = pact_qmk_i_creditor } }
+		cost = 90
+		days_re_enable = 200
+		ai_will_do = { factor = 1 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 } add_timed_idea = { idea = pact_qmk_i_creditor days = 365 } create_wargoal = { type = annex_everything target = FROM expire = 500 } hidden_effect = { FROM = { set_variable = { pact_creditor = ROOT } add_timed_idea = { idea = pact_qmk_i_owes days = 365 } country_event = { id = pact_qmk.16 days = 1 } } QMK = { add_to_variable = { pact_bank = 100 } } } }
+	}
+	pact_qmk_gift = {
+		icon = generic_form_nation
+		allowed = { pact_big = yes }
+		visible = { QMK = { exists = yes is_subject = no } check_variable = { pact_sanc > 0 } NOT = { has_war_with = QMK } }
+		available = { QMK = { NOT = { has_country_flag = pact_qmk_ready_top } } }
+		cost = 90
+		days_re_enable = 60
+		ai_will_do = { factor = 3 }
+		complete_effect = { custom_effect_tooltip = pact_qmk_yield_tt hidden_effect = { pact_qmk_mercy = yes } }
+	}
+	pact_qmk_complain = {
+		icon = generic_political_discourse
+		allowed = { pact_big = yes }
+		targets = { QIM QDV QDN QAD QMD }
+		target_trigger = { FROM = { exists = yes is_subject = no NOT = { tag = ROOT } } }
+		visible = { QMK = { exists = yes is_subject = no } QMK = { has_country_flag = pact_qmk_table } }
+		available = { custom_trigger_tooltip = { tooltip = pact_qmk_complain_need FROM = { check_variable = { pact_power > ROOT.pact_power } check_variable = { pact_sanc < 3 } } } NOT = { has_war_with = QMK } }
+		cost = 70
+		days_re_enable = 240
+		ai_will_do = { factor = 1 }
+		complete_effect = { custom_effect_tooltip = pact_qmk_complain_tt hidden_effect = { FROM = { set_variable = { pact_teller = ROOT } pact_qmk_sanction = yes country_event = { id = pact_qmk.19 days = 2 } } } }
+	}
+}

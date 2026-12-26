@@ -77,7 +77,7 @@ focus_tree = {
 		available = { date > 1936.8.31 }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 5 }
-		completion_reward = { set_country_flag = pact_can_peek add_tech_bonus = { name = pact_qdn_lists bonus = 1.0 uses = 1 category = electronics } custom_effect_tooltip = pact_peek_unlock_tt }
+		completion_reward = { add_political_power = 50 add_tech_bonus = { name = pact_qdn_lists bonus = 1.0 uses = 2 category = electronics } 205 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = radar_station level = 2 instant_build = yes } } } }
 	}
 
 	focus = {
@@ -87,10 +87,10 @@ focus_tree = {
 		y = 3
 		cost = 5
 		prerequisite = { focus = pact_qdn_lists }
-		available = { has_global_flag = pact_pages_done NOT = { has_global_flag = pact_umbrella_guilty } }
+		available = { has_war = no }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 1 }
-		completion_reward = { set_country_flag = pact_page_public custom_effect_tooltip = pact_page_public_tt hidden_effect = { set_variable = { global.pact_public_page = pact_page } every_other_country = { limit = { pact_big = yes } country_event = pact_lobby.23 } } }
+		completion_reward = { add_stability = 0.05 add_political_power = 50 30 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } } }
 	}
 
 	focus = {
@@ -153,7 +153,7 @@ focus_tree = {
 		available = { date > 1937.8.31 custom_trigger_tooltip = { tooltip = pact_qdn_four_tt pact_qdn_agreed = yes } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 40 }
-		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = { character = pact_iv_leader_d55 ideology = pact_iv_regime_d55 } set_country_flag = pact_doubled custom_effect_tooltip = pact_qdn_doubled_tt country_event = pact_qdn.8 }
+		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = { character = pact_iv_leader_d55 ideology = pact_iv_regime_d55 } pact_new_order = yes country_event = pact_qdn.8 }
 	}
 
 	focus = {
@@ -253,7 +253,7 @@ focus_tree = {
 		available = { date > 1937.8.31 custom_trigger_tooltip = { tooltip = pact_qdn_four_tt pact_qdn_agreed = yes } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 60 }
-		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = no } promote_character = { character = pact_iv_leader_d41 ideology = pact_iv_regime_d41 } set_cosmetic_tag = pact_vi_d48 add_ideas = pact_qdn_i_scarlet set_country_flag = pact_doubled custom_effect_tooltip = pact_qdn_doubled_tt pact_qdn_join_umbrella = yes country_event = pact_qdn.21 }
+		completion_reward = { set_politics = { ruling_party = democratic elections_allowed = no } promote_character = { character = pact_iv_leader_d41 ideology = pact_iv_regime_d41 } set_cosmetic_tag = pact_vi_d48 add_ideas = pact_qdn_i_scarlet pact_new_order = yes pact_qdn_join_umbrella = yes country_event = pact_qdn.21 }
 	}
 
 	focus = {
@@ -276,7 +276,7 @@ focus_tree = {
 		y = 7
 		cost = 7
 		prerequisite = { focus = pact_qdn_scarlet }
-		available = { QDV = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_lent } } }
+		available = { QDV = { exists = yes NOT = { has_war_with = ROOT } } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 30 }
 		completion_reward = { QDV = { country_event = pact_qdn.22 } custom_effect_tooltip = pact_qdn_two_keys_tt }
@@ -342,7 +342,7 @@ focus_tree = {
 		available = { custom_trigger_tooltip = { tooltip = pact_qdn_won_tt has_country_flag = pact_qdn_order_won } }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 60 }
-		completion_reward = { set_country_flag = pact_doubled custom_effect_tooltip = pact_qdn_doubled_tt set_country_flag = pact_qdn_orders unlock_decision_tooltip = pact_qdn_give_order add_popularity = { ideology = fascism popularity = 0.15 } custom_effect_tooltip = pact_qdn_first_order_tt }
+		completion_reward = { pact_new_order = yes set_country_flag = pact_qdn_orders unlock_decision_tooltip = pact_qdn_give_order add_popularity = { ideology = fascism popularity = 0.15 } custom_effect_tooltip = pact_qdn_first_order_tt }
 	}
 
 	focus = {

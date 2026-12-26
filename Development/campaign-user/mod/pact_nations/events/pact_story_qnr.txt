@@ -1,0 +1,491 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+add_namespace = pact_qnr
+
+country_event = {
+	id = pact_qnr.1
+	title = pact_qnr.1.t
+	desc = pact_qnr.1.d
+	picture = GFX_report_event_PRC_generals_flock
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.1.o0
+		ai_chance = { factor = 10 }
+		add_stability = 0.06 add_political_power = 60
+	}
+	option = {
+		name = pact_qnr.1.o1
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qnr_ban_2_tt hidden_effect = { QNR = { add_to_variable = { pact_banners = 2 } pact_qnr_level = yes } } custom_effect_tooltip = pact_qnr_hun_6_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = 6 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.2
+	title = pact_qnr.2.t
+	desc = pact_qnr.2.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.2.o0
+		ai_chance = { factor = 14 }
+		add_manpower = 25000 custom_effect_tooltip = pact_qnr_hun_5_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = 5 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+	option = {
+		name = pact_qnr.2.o1
+		ai_chance = { factor = 8 }
+		add_stability = 0.04 custom_effect_tooltip = pact_qnr_hun_m8_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -8 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.3
+	title = pact_qnr.3.t
+	desc = pact_qnr.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.3.o0
+		ai_chance = { factor = 10 }
+		329 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_political_power = 60
+	}
+	option = {
+		name = pact_qnr.3.o1
+		ai_chance = { factor = 14 }
+		army_experience = 35 add_tech_bonus = { name = pact_qnr_elder bonus = 1.0 uses = 1 category = support_tech }
+	}
+	option = {
+		name = pact_qnr.3.o2
+		ai_chance = { factor = 6 }
+		add_stability = 0.10 custom_effect_tooltip = pact_qnr_hun_m10_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -10 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.4
+	title = pact_qnr.4.t
+	desc = pact_qnr.4.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.4.o0
+		ai_chance = { factor = 12 }
+		army_experience = 20 add_manpower = 8000
+	}
+	option = {
+		name = pact_qnr.4.o1
+		ai_chance = { factor = 10 }
+		add_tech_bonus = { name = pact_qnr_map bonus = 1.0 uses = 1 category = electronics } 323 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.5
+	title = pact_qnr.5.t
+	desc = pact_qnr.5.d
+	picture = GFX_report_event_generic_troops_at_rivier_in_iraq
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.5.o0
+		ai_chance = { factor = 10 }
+		329 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } 289 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+	option = {
+		name = pact_qnr.5.o1
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qnr_ban_2_tt hidden_effect = { QNR = { add_to_variable = { pact_banners = 2 } pact_qnr_level = yes } }
+	}
+	option = {
+		name = pact_qnr.5.o2
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = pact_qnr_hun_15_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = 15 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } army_experience = 25
+	}
+}
+
+country_event = {
+	id = pact_qnr.10
+	title = pact_qnr.10.t
+	desc = pact_qnr.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.10.o0
+		ai_chance = { factor = 12 }
+		add_war_support = 0.06 add_political_power = -40 hidden_effect = { set_country_flag = pact_qnr_fooled } every_owned_state = { limit = { is_core_of = ROOT any_neighbor_state = { is_owned_by = QOT } } add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+	}
+	option = {
+		name = pact_qnr.10.o1
+		ai_chance = { factor = 10 }
+		add_political_power = 50 custom_effect_tooltip = pact_qnr_hun_6_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = 6 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+	option = {
+		name = pact_qnr.10.o2
+		ai_chance = { factor = 8 }
+		army_experience = 20 add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = pact_qnr.11
+	title = pact_qnr.11.t
+	desc = pact_qnr.11.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.11.o0
+		trigger = { has_country_flag = pact_qnr_fooled }
+		ai_chance = { factor = 10 }
+		add_war_support = 0.04 add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	}
+	option = {
+		name = pact_qnr.11.o1
+		trigger = { NOT = { has_country_flag = pact_qnr_fooled } }
+		ai_chance = { factor = 10 }
+		add_political_power = 100 add_stability = 0.04
+	}
+}
+
+news_event = {
+	id = pact_qnr.20
+	title = pact_qnr.20.t
+	desc = pact_qnr.20.d
+	picture = GFX_news_event_generic_arab_revolt
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.20.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qnr.21
+	title = pact_qnr.21.t
+	desc = pact_qnr.21.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.21.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qnr.22
+	title = pact_qnr.22.t
+	desc = pact_qnr.22.d
+	picture = GFX_news_event_generic_anglo_iraqi_war_1
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.22.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qnr.23
+	title = pact_qnr.23.t
+	desc = pact_qnr.23.d
+	picture = GFX_news_event_generic_sign_treaty3
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.23.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+news_event = {
+	id = pact_qnr.24
+	title = pact_qnr.24.t
+	desc = pact_qnr.24.d
+	picture = GFX_news_event_soldiers_marching
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.24.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_near_news_tt
+	}
+}
+
+country_event = {
+	id = pact_qnr.25
+	title = pact_qnr.25.t
+	desc = pact_qnr.25.d
+	picture = GFX_report_event_CZE_exiles_flag_army_soldiers_and_officers
+	is_triggered_only = yes
+	timeout_days = 45
+	option = {
+		name = pact_qnr.25.o0
+		ai_chance = { factor = 12 }
+		add_manpower = 35000 add_stability = -0.04 random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+	}
+	option = {
+		name = pact_qnr.25.o1
+		ai_chance = { factor = 10 }
+		add_manpower = 15000 add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = ROOT }
+	}
+	option = {
+		name = pact_qnr.25.o2
+		ai_chance = { factor = 8 }
+		add_stability = 0.03 add_war_support = -0.03 add_political_power = 25
+	}
+}
+
+country_event = {
+	id = pact_qnr.40
+	title = pact_qnr.40.t
+	desc = pact_qnr.40.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qnr.40.o0
+		trigger = { has_political_power > 69 NOT = { QNR = { has_completed_focus = pact_qnr_price } } }
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qnr_safe_tt add_political_power = -70 set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } clr_country_flag = pact_qnr_marked custom_effect_tooltip = pact_qnr_hun_m15_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -15 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } 
+	}
+	option = {
+		name = pact_qnr.40.o1
+		trigger = { has_political_power > 119 QNR = { has_completed_focus = pact_qnr_price } }
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qnr_safe_tt add_political_power = -120 set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } clr_country_flag = pact_qnr_marked custom_effect_tooltip = pact_qnr_hun_m20_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -20 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } 
+	}
+	option = {
+		name = pact_qnr.40.o2
+		trigger = { has_equipment = { infantry_equipment > 3499 } }
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qnr_safe_tt add_equipment_to_stockpile = { type = infantry_equipment amount = -3500 } set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } hidden_effect = { QNR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = ROOT } } } custom_effect_tooltip = pact_qnr_hun_m10_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -10 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+	option = {
+		name = pact_qnr.40.o3
+		ai_chance = { factor = 9 }
+		add_war_support = 0.05 add_stability = 0.03 custom_effect_tooltip = pact_qnr_mark_tt hidden_effect = { set_country_flag = pact_qnr_marked }
+	}
+}
+
+country_event = {
+	id = pact_qnr.44
+	title = pact_qnr.44.t
+	desc = pact_qnr.44.d
+	picture = GFX_report_event_chinese_japanese_handshake
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qnr.44.o0
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qnr_safe_year_tt add_political_power = -25 army_experience = -15 set_country_flag = { flag = pact_qnr_paid value = 1 days = 365 } clr_country_flag = pact_qnr_marked custom_effect_tooltip = pact_qnr_hun_m10_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -10 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+	option = {
+		name = pact_qnr.44.o1
+		trigger = { has_political_power > 39 }
+		ai_chance = { factor = 10 }
+		add_political_power = -40 set_country_flag = { flag = pact_qnr_paid value = 1 days = 120 }
+	}
+	option = {
+		name = pact_qnr.44.o2
+		ai_chance = { factor = 9 }
+		army_experience = 15 custom_effect_tooltip = pact_qnr_mark_tt hidden_effect = { set_country_flag = pact_qnr_marked }
+	}
+}
+
+country_event = {
+	id = pact_qnr.50
+	title = pact_qnr.50.t
+	desc = pact_qnr.50.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.50.o0
+		trigger = { has_political_power > 149 has_equipment = { infantry_equipment > 3999 } }
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qnr_safe_tt add_equipment_to_stockpile = { type = infantry_equipment amount = -4000 } hidden_effect = { QNR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT } pact_qnr_unsaddle = yes } } add_political_power = -150 set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } clr_country_flag = pact_qnr_marked custom_effect_tooltip = pact_qnr_hun_m60_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -60 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } 
+	}
+	option = {
+		name = pact_qnr.50.o1
+		ai_chance = { factor = 12 }
+		add_war_support = 0.10 add_timed_idea = { idea = pact_qnr_i_ready days = 75 } custom_effect_tooltip = pact_qnr_mark_tt hidden_effect = { set_country_flag = pact_qnr_marked }
+	}
+	option = {
+		name = pact_qnr.50.o2
+		trigger = { has_political_power > 59 NOT = { has_country_flag = pact_qnr_pointed } }
+		ai_chance = { factor = 8 }
+		add_political_power = -60 custom_effect_tooltip = pact_qnr_point_tt hidden_effect = { set_country_flag = { flag = pact_qnr_pointed value = 1 days = 500 } set_country_flag = { flag = pact_qnr_paid value = 1 days = 120 } QNR = { set_variable = { pact_payer = PREV } pact_qnr_other_prey = yes } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.52
+	title = pact_qnr.52.t
+	desc = pact_qnr.52.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.52.o0
+		trigger = { has_political_power > 149 has_equipment = { infantry_equipment > 3999 } }
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qnr_safe_tt add_equipment_to_stockpile = { type = infantry_equipment amount = -4000 } hidden_effect = { QNR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT } pact_qnr_unsaddle = yes } } add_political_power = -150 set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } clr_country_flag = pact_qnr_marked custom_effect_tooltip = pact_qnr_hun_m60_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -60 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } 
+	}
+	option = {
+		name = pact_qnr.52.o1
+		ai_chance = { factor = 12 }
+		add_war_support = 0.10 add_timed_idea = { idea = pact_qnr_i_ready days = 75 } custom_effect_tooltip = pact_qnr_mark_tt hidden_effect = { set_country_flag = pact_qnr_marked }
+	}
+	option = {
+		name = pact_qnr.52.o2
+		trigger = { has_political_power > 59 NOT = { has_country_flag = pact_qnr_pointed } }
+		ai_chance = { factor = 8 }
+		add_political_power = -60 custom_effect_tooltip = pact_qnr_point_tt hidden_effect = { set_country_flag = { flag = pact_qnr_pointed value = 1 days = 500 } set_country_flag = { flag = pact_qnr_paid value = 1 days = 120 } QNR = { set_variable = { pact_payer = PREV } pact_qnr_other_prey = yes } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.51
+	title = pact_qnr.51.t
+	desc = pact_qnr.51.d
+	picture = GFX_report_event_generic_battle
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.51.o0
+		ai_chance = { factor = 12 }
+		if = { limit = { has_country_flag = pact_gate_used has_country_flag = pact_gate_stood } custom_effect_tooltip = pact_near_gate_ok_tt } else_if = { limit = { has_country_flag = pact_gate_used } custom_effect_tooltip = pact_near_gate_bad_tt } add_timed_idea = { idea = pact_qnr_i_ready days = 90 } army_experience = 15
+	}
+	option = {
+		name = pact_qnr.51.o1
+		ai_chance = { factor = 9 }
+		if = { limit = { has_country_flag = pact_gate_used has_country_flag = pact_gate_stood } custom_effect_tooltip = pact_near_gate_ok_tt } else_if = { limit = { has_country_flag = pact_gate_used } custom_effect_tooltip = pact_near_gate_bad_tt } add_political_power = -30 add_stability = -0.05 custom_effect_tooltip = pact_qnr_burn_tt hidden_effect = { QNR = { remove_ideas = pact_qnr_i_charge if = { limit = { has_idea = pact_near_i_guest } remove_ideas = pact_near_i_guest } add_timed_idea = { idea = pact_qnr_i_tired days = 75 } } }
+	}
+	option = {
+		name = pact_qnr.51.o2
+		ai_chance = { factor = 10 }
+		if = { limit = { has_country_flag = pact_gate_used has_country_flag = pact_gate_stood } custom_effect_tooltip = pact_near_gate_ok_tt } else_if = { limit = { has_country_flag = pact_gate_used } custom_effect_tooltip = pact_near_gate_bad_tt } add_manpower = 60000 add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT } add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = pact_qnr.60
+	title = pact_qnr.60.t
+	desc = pact_qnr.60.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.60.o0
+		ai_chance = { factor = 12 }
+		custom_effect_tooltip = pact_qnr_cede_tt hidden_effect = { every_owned_state = { limit = { is_controlled_by = QNR is_capital = no } QNR = { transfer_state = PREV } } QNR = { pact_near_sides = yes white_peace = ROOT set_truce = { target = ROOT days = 500 } pact_qnr_home = yes } QNR = { add_to_variable = { pact_banners = 4 } pact_qnr_level = yes } }
+	}
+	option = {
+		name = pact_qnr.60.o1
+		trigger = { has_political_power > 149 has_equipment = { infantry_equipment > 5999 } }
+		ai_chance = { factor = 10 }
+		add_political_power = -150 add_equipment_to_stockpile = { type = infantry_equipment amount = -6000 } custom_effect_tooltip = pact_qnr_buy_tt hidden_effect = { QNR = { pact_near_sides = yes white_peace = ROOT set_truce = { target = ROOT days = 500 } pact_qnr_home = yes } }
+	}
+	option = {
+		name = pact_qnr.60.o2
+		ai_chance = { factor = 10 }
+		add_war_support = 0.08 army_experience = 20
+	}
+}
+
+country_event = {
+	id = pact_qnr.61
+	title = pact_qnr.61.t
+	desc = pact_qnr.61.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.61.o0
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 7000 producer = ROOT } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ROOT } add_political_power = 150 custom_effect_tooltip = pact_qnr_ban_m6_tt hidden_effect = { QNR = { add_to_variable = { pact_banners = -6 } pact_qnr_level = yes } } hidden_effect = { QNR = { pact_near_sides = yes white_peace = ROOT set_truce = { target = ROOT days = 500 } pact_qnr_home = yes } }
+	}
+	option = {
+		name = pact_qnr.61.o1
+		ai_chance = { factor = 14 }
+		add_war_support = 0.08 army_experience = 30 custom_effect_tooltip = pact_qnr_ban_m3_tt hidden_effect = { QNR = { add_to_variable = { pact_banners = -3 } pact_qnr_level = yes } }
+	}
+}
+
+country_event = {
+	id = pact_qnr.62
+	title = pact_qnr.62.t
+	desc = pact_qnr.62.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.62.o0
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qnr_white_tt hidden_effect = { QNR = { pact_near_sides = yes white_peace = ROOT set_truce = { target = ROOT days = 500 } pact_qnr_home = yes } }
+	}
+	option = {
+		name = pact_qnr.62.o1
+		ai_chance = { factor = 7 }
+		add_war_support = 0.05 army_experience = 15
+	}
+}
+
+country_event = {
+	id = pact_qnr.63
+	title = pact_qnr.63.t
+	desc = pact_qnr.63.d
+	picture = GFX_report_event_GER_bormann
+	is_triggered_only = yes
+	timeout_days = 40
+	option = {
+		name = pact_qnr.63.o0
+		ai_chance = { factor = 14 }
+		custom_effect_tooltip = pact_qnr_take_tt hidden_effect = { division_template = { name = "Чёрный Тумен" is_locked = yes force_allow_recruiting = yes regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } cavalry = { x = 0 y = 2 } cavalry = { x = 1 y = 0 } cavalry = { x = 1 y = 1 } cavalry = { x = 1 y = 2 } cavalry = { x = 2 y = 0 } cavalry = { x = 2 y = 1 } cavalry = { x = 2 y = 2 } cavalry = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } } capital_scope = { create_unit = { division = "name = \"Чёрный Тумен\" division_template = \"Чёрный Тумен\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = PREV count = 4 } } }
+	}
+	option = {
+		name = pact_qnr.63.o1
+		ai_chance = { factor = 10 }
+		random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+	}
+	option = {
+		name = pact_qnr.63.o2
+		ai_chance = { factor = 7 }
+		add_political_power = 250 add_stability = 0.10
+	}
+}
+
+country_event = {
+	id = pact_qnr.64
+	title = pact_qnr.64.t
+	desc = pact_qnr.64.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = pact_qnr.64.o0
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = pact_qnr_mark_tt hidden_effect = { set_country_flag = pact_qnr_marked } custom_effect_tooltip = pact_qnr_hun_15_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = 15 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+	option = {
+		name = pact_qnr.64.o1
+		trigger = { has_political_power > 79 }
+		ai_chance = { factor = 10 }
+		add_political_power = -80 custom_effect_tooltip = pact_qnr_hun_m5_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -5 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } }
+	}
+}

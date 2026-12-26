@@ -444,7 +444,7 @@ country_event = {
 		name = pact_qim.18.o1
 		trigger = { has_political_power > 99 }
 		ai_chance = { factor = 20 }
-		add_political_power = -100 set_country_flag = pact_egor_gone custom_effect_tooltip = pact_qim_revolt_small_tt start_civil_war = { ideology = democratic size = 0.15 states = { 457 } }
+		add_political_power = -100 set_country_flag = pact_egor_gone custom_effect_tooltip = pact_qim_revolt_small_tt start_civil_war = { ideology = democratic size = 0.15 states = { 457 } } pact_qim_egor_leads = yes
 	}
 }
 
@@ -634,25 +634,25 @@ country_event = {
 	timeout_days = 60
 	option = {
 		name = pact_qim.26.o0
-		trigger = { QDV = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		trigger = { QDV = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qim.33 } } }
 	}
 	option = {
 		name = pact_qim.26.o1
-		trigger = { QDN = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		trigger = { QDN = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QDN = { country_event = { id = pact_qim.33 } } }
 	}
 	option = {
 		name = pact_qim.26.o2
-		trigger = { QAD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		trigger = { QAD = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qim.33 } } }
 	}
 	option = {
 		name = pact_qim.26.o3
-		trigger = { QMD = { exists = yes NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } NOT = { has_country_flag = pact_lent } } }
+		trigger = { QMD = { exists = yes is_in_faction = no is_subject = no NOT = { has_war_with = ROOT } NOT = { has_country_flag = pact_chair_refused } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_chair_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qim.33 } } }
 	}
@@ -673,8 +673,9 @@ country_event = {
 	trigger = { NOT = { has_war_with = FROM } }
 	option = {
 		name = pact_qim.33.o0
-		ai_chance = { factor = 60 modifier = { factor = 0 check_variable = { pact_parts > 1 } } }
-		custom_effect_tooltip = pact_qim_chair_yes_tt hidden_effect = { set_country_flag = pact_lent if = { limit = { tag = QDV } FROM = { set_country_flag = pact_borrows_2 } } if = { limit = { tag = QDN } FROM = { set_country_flag = pact_borrows_3 } } if = { limit = { tag = QAD } FROM = { set_country_flag = pact_borrows_4 } } if = { limit = { tag = QMD } FROM = { set_country_flag = pact_borrows_5 } } FROM = { country_event = { id = pact_lobby.43 days = 1 } } }
+		trigger = { pact_can_join_from = yes }
+		ai_chance = { factor = 40 modifier = { factor = 0 tag = QAD } }
+		pact_join_from = yes add_ideas = pact_connected hidden_effect = { FROM = { country_event = { id = pact_qim.42 days = 1 } } }
 	}
 	option = {
 		name = pact_qim.33.o1
@@ -770,25 +771,25 @@ country_event = {
 	timeout_days = 60
 	option = {
 		name = pact_qim.36.o0
-		trigger = { QDN = { exists = yes controls_state = 267 owns_state = 267 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		trigger = { QDN = { exists = yes controls_state = 267 owns_state = 267 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
 		ai_chance = { factor = 30 }
 		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QDN = { country_event = { id = pact_qim.37 } } }
 	}
 	option = {
 		name = pact_qim.36.o1
-		trigger = { QAD = { exists = yes controls_state = 340 owns_state = 340 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		trigger = { QAD = { exists = yes controls_state = 340 owns_state = 340 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
 		ai_chance = { factor = 30 }
 		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QAD = { country_event = { id = pact_qim.37 } } }
 	}
 	option = {
 		name = pact_qim.36.o2
-		trigger = { QDV = { exists = yes controls_state = 308 owns_state = 308 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		trigger = { QDV = { exists = yes controls_state = 308 owns_state = 308 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QDV = { country_event = { id = pact_qim.37 } } }
 	}
 	option = {
 		name = pact_qim.36.o3
-		trigger = { QMD = { exists = yes controls_state = 187 owns_state = 187 NOT = { has_country_flag = pact_lent } NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
+		trigger = { QMD = { exists = yes controls_state = 187 owns_state = 187 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } }
 		ai_chance = { factor = 10 }
 		custom_effect_tooltip = pact_qim_spare_sent_tt hidden_effect = { QMD = { country_event = { id = pact_qim.37 } } }
 	}
@@ -813,9 +814,9 @@ country_event = {
 	}
 	option = {
 		name = pact_qim.37.o1
-		trigger = { NOT = { has_country_flag = pact_lent } NOT = { has_war_with = FROM } }
+		trigger = { NOT = { has_war_with = FROM } }
 		ai_chance = { factor = 30 modifier = { factor = 3 FROM = { num_divisions > 40 } } }
-		custom_effect_tooltip = pact_qim_lend_tt hidden_effect = { pact_qim_lend_to = yes FROM = { country_event = { id = pact_qim.38 } } }
+		capital_scope = { add_resource = { type = oil amount = 8 } } add_ideas = pact_connected set_truce = { target = FROM days = 365 } hidden_effect = { FROM = { country_event = { id = pact_qim.38 } } }
 	}
 }
 
@@ -829,7 +830,7 @@ country_event = {
 	option = {
 		name = pact_qim.38.o0
 		ai_chance = { factor = 1 }
-		custom_effect_tooltip = pact_qim_got_loan_tt
+		add_research_slot = 1
 	}
 }
 
@@ -882,5 +883,24 @@ country_event = {
 		name = pact_qim.41.o0
 		ai_chance = { factor = 1 }
 		add_war_support = 0.10 add_manpower = 15000
+	}
+}
+
+country_event = {
+	id = pact_qim.42
+	title = pact_qim.42.t
+	desc = pact_qim.42.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	timeout_days = 50
+	option = {
+		name = pact_qim.42.o0
+		ai_chance = { factor = 10 }
+		add_political_power = 75
+	}
+	option = {
+		name = pact_qim.42.o1
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
 	}
 }

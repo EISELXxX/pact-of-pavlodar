@@ -1,0 +1,161 @@
+# Собирает Development/tools/campaign/near_near.py. Правь генератор, а не этот файл.
+pact_near_start = {
+	set_variable = { pact_month = 0 }
+	set_technology = { gw_artillery = 1 popup = no }
+	# путь сюжета выпадает один раз, в начале партии
+	random_list = { 50 = { set_country_flag = pact_path_a } 50 = { set_country_flag = pact_path_b } }
+	if = { limit = { original_tag = QOT } build_railway = { level = 3 build_only_on_allied = yes start_state = 191 target_state = 211 } build_railway = { level = 3 build_only_on_allied = yes start_state = 191 target_state = 236 } build_railway = { level = 3 build_only_on_allied = yes start_state = 191 target_state = 260 } }
+	if = { limit = { original_tag = QMK } set_variable = { pact_base = 24 } set_variable = { pact_rate = 1.6 } set_variable = { pact_cap = 75 } division_template = { name = "Львиная гвардия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } artillery_brigade = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } } }
+	if = { limit = { original_tag = QNR } set_variable = { pact_base = 26 } set_variable = { pact_rate = 1.7 } set_variable = { pact_cap = 85 } division_template = { name = "Тумен" is_locked = yes force_allow_recruiting = yes regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } cavalry = { x = 0 y = 2 } cavalry = { x = 1 y = 0 } cavalry = { x = 1 y = 1 } cavalry = { x = 1 y = 2 } cavalry = { x = 2 y = 0 } cavalry = { x = 2 y = 1 } cavalry = { x = 2 y = 2 } } support = { recon = { x = 0 y = 0 } engineer = { x = 0 y = 1 } artillery = { x = 0 y = 2 } } } }
+	if = { limit = { original_tag = QZK } set_variable = { pact_base = 37 } set_variable = { pact_rate = 1.3 } set_variable = { pact_cap = 85 } division_template = { name = "Дружина Кедра" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } artillery_brigade = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } } }
+	if = { limit = { original_tag = QAR } set_variable = { pact_base = 20 } set_variable = { pact_rate = 1.3 } set_variable = { pact_cap = 60 } division_template = { name = "Стража Ворот" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QOT } set_variable = { pact_base = 23 } set_variable = { pact_rate = 1.0 } set_variable = { pact_cap = 55 } division_template = { name = "Чёрный Караул" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QRS } set_variable = { pact_base = 13 } set_variable = { pact_rate = 0.4 } set_variable = { pact_cap = 24 } division_template = { name = "Сторожевая дивизия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QAB } set_variable = { pact_base = 9 } set_variable = { pact_rate = 0.5 } set_variable = { pact_cap = 22 } division_template = { name = "Сторожевая дивизия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QTS } set_variable = { pact_base = 10 } set_variable = { pact_rate = 0.7 } set_variable = { pact_cap = 30 } division_template = { name = "Сторожевая дивизия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QNS } set_variable = { pact_base = 11 } set_variable = { pact_rate = 0.7 } set_variable = { pact_cap = 30 } division_template = { name = "Сторожевая дивизия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+	if = { limit = { original_tag = QLP } set_variable = { pact_base = 12 } set_variable = { pact_rate = 0.8 } set_variable = { pact_cap = 35 } division_template = { name = "Сторожевая дивизия" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } } } }
+}
+# Дороги через границы: без них армия за чужим столбом голодает и встаёт
+pact_near_roads = {
+	131 = { add_building_construction = { type = supply_node level = 1 province = 1066 instant_build = yes } } 211 = { add_building_construction = { type = supply_node level = 1 province = 2032 instant_build = yes } } 236 = { add_building_construction = { type = supply_node level = 1 province = 2301 instant_build = yes } } 276 = { add_building_construction = { type = supply_node level = 1 province = 2637 instant_build = yes } } 139 = { add_building_construction = { type = supply_node level = 1 province = 1304 instant_build = yes } } 291 = { add_building_construction = { type = supply_node level = 1 province = 2777 instant_build = yes } } 323 = { add_building_construction = { type = supply_node level = 1 province = 3055 instant_build = yes } } 310 = { add_building_construction = { type = supply_node level = 1 province = 2983 instant_build = yes } } 318 = { add_building_construction = { type = supply_node level = 1 province = 2970 instant_build = yes } } 333 = { add_building_construction = { type = supply_node level = 1 province = 3352 instant_build = yes } } 294 = { add_building_construction = { type = supply_node level = 1 province = 2913 instant_build = yes } } 328 = { add_building_construction = { type = supply_node level = 1 province = 3169 instant_build = yes } } 344 = { add_building_construction = { type = supply_node level = 1 province = 3278 instant_build = yes } } 413 = { add_building_construction = { type = supply_node level = 1 province = 3965 instant_build = yes } } 354 = { add_building_construction = { type = supply_node level = 1 province = 3338 instant_build = yes } } 193 = { add_building_construction = { type = supply_node level = 1 province = 1769 instant_build = yes } } 80 = { add_building_construction = { type = supply_node level = 1 province = 597 instant_build = yes } } 320 = { add_building_construction = { type = supply_node level = 1 province = 3057 instant_build = yes } } 252 = { add_building_construction = { type = supply_node level = 1 province = 2479 instant_build = yes } } 257 = { add_building_construction = { type = supply_node level = 1 province = 2470 instant_build = yes } }
+	build_railway = { level = 2 build_only_on_allied = no start_state = 193 target_state = 220 } build_railway = { level = 2 build_only_on_allied = no start_state = 80 target_state = 89 } build_railway = { level = 2 build_only_on_allied = no start_state = 320 target_state = 312 } build_railway = { level = 2 build_only_on_allied = no start_state = 252 target_state = 222 } build_railway = { level = 2 build_only_on_allied = no start_state = 257 target_state = 219 }
+	build_railway = { level = 2 build_only_on_allied = no start_state = 139 target_state = 137 } build_railway = { level = 2 build_only_on_allied = no start_state = 137 target_state = 191 } build_railway = { level = 2 build_only_on_allied = no start_state = 323 target_state = 296 } build_railway = { level = 2 build_only_on_allied = no start_state = 296 target_state = 259 } build_railway = { level = 2 build_only_on_allied = no start_state = 389 target_state = 383 } build_railway = { level = 2 build_only_on_allied = no start_state = 383 target_state = 481 } build_railway = { level = 2 build_only_on_allied = no start_state = 294 target_state = 270 } build_railway = { level = 2 build_only_on_allied = no start_state = 302 target_state = 310 } build_railway = { level = 2 build_only_on_allied = no start_state = 333 target_state = 354 } build_railway = { level = 2 build_only_on_allied = no start_state = 291 target_state = 276 }
+}
+# Раз в неделю: военные дороги. Компьютер тянет рельсы к занятым областям, иначе армия голодает на чужой земле.
+# Скоуп: сосед под компьютером, который воюет
+pact_near_war_roads = {
+	every_controlled_state = {
+		limit = { NOT = { is_owned_by = ROOT } NOT = { has_state_flag = pact_war_road } ROOT = { can_build_railway = { build_only_on_allied = yes start_state = ROOT.capital target_state = PREV } } }
+		set_state_flag = { flag = pact_war_road value = 1 days = 40 }
+		ROOT = { build_railway = { level = 4 build_only_on_allied = yes start_state = ROOT.capital target_state = PREV } }
+	}
+}
+# Две обученные дивизии у столицы
+pact_near_muster = {
+	if = { limit = { original_tag = QMK } capital_scope = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QNR } capital_scope = { create_unit = { division = "name = \"Тумен\" division_template = \"Тумен\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QZK } capital_scope = { create_unit = { division = "name = \"Дружина Кедра\" division_template = \"Дружина Кедра\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QAR } capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QOT } capital_scope = { create_unit = { division = "name = \"Чёрный Караул\" division_template = \"Чёрный Караул\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QRS } capital_scope = { create_unit = { division = "name = \"Сторожевая дивизия\" division_template = \"Сторожевая дивизия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QAB } capital_scope = { create_unit = { division = "name = \"Сторожевая дивизия\" division_template = \"Сторожевая дивизия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QTS } capital_scope = { create_unit = { division = "name = \"Сторожевая дивизия\" division_template = \"Сторожевая дивизия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QNS } capital_scope = { create_unit = { division = "name = \"Сторожевая дивизия\" division_template = \"Сторожевая дивизия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+	if = { limit = { original_tag = QLP } capital_scope = { create_unit = { division = "name = \"Сторожевая дивизия\" division_template = \"Сторожевая дивизия\" start_experience_factor = 0.4 start_equipment_factor = 1.0" owner = PREV count = 2 } } }
+}
+pact_mail = { set_country_flag = { flag = pact_near_mail value = 1 days = 24 } }
+# Раз в месяц: склад, заводы и новые дивизии. Только для компьютера
+pact_near_month = {
+	add_to_variable = { pact_month = 1 }
+	if = { limit = { is_ai = no has_idea = pact_near_i_ai } remove_ideas = pact_near_i_ai }
+	if = {
+		limit = { is_ai = yes }
+		if = { limit = { NOT = { has_idea = pact_near_i_ai } } add_ideas = pact_near_i_ai }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 450 producer = ROOT }
+		add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = ROOT }
+		if = { limit = { has_tech = gw_artillery } add_equipment_to_stockpile = { type = artillery_equipment amount = 45 producer = ROOT } }
+		if = { limit = { has_war = yes } add_equipment_to_stockpile = { type = infantry_equipment amount = 900 producer = ROOT } add_manpower = 8000 }
+		if = { limit = { is_subject = no } pact_near_grow = yes }
+		pact_near_build = yes
+	}
+}
+pact_near_grow = {
+	set_temp_variable = { pact_want = pact_month }
+	multiply_temp_variable = { pact_want = pact_rate }
+	add_to_temp_variable = { pact_want = pact_base }
+	if = { limit = { check_variable = { pact_want > pact_cap } } set_temp_variable = { pact_want = pact_cap } }
+	if = { limit = { check_variable = { pact_want > num_divisions } } pact_near_muster = yes }
+}
+# Каждый второй месяц военный завод, каждый третий гражданский
+pact_near_build = {
+	set_temp_variable = { pact_two = pact_month } modulo_temp_variable = { pact_two = 2 }
+	set_temp_variable = { pact_three = pact_month } modulo_temp_variable = { pact_three = 3 }
+	if = { limit = { check_variable = { pact_two = 0 } num_of_military_factories < 45 } random_owned_controlled_state = { limit = { is_core_of = ROOT NOT = { has_state_flag = pact_near_full } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	if = { limit = { check_variable = { pact_three = 0 } num_of_civilian_factories < 35 } random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+}
+# Страх: игрок кого-то сломал, остальные собирают людей. ROOT сломан, FROM победил
+pact_near_scare = {
+	add_to_variable = { global.pact_fear = 1 }
+	every_country = {
+		limit = { pact_near = yes is_subject = no NOT = { tag = ROOT } NOT = { is_in_faction_with = FROM } }
+		pact_near_muster = yes
+		if = { limit = { is_ai = yes check_variable = { global.pact_fear < 2 } NOT = { has_idea = pact_near_i_fear_1 } } add_ideas = pact_near_i_fear_1 }
+		if = { limit = { is_ai = yes check_variable = { global.pact_fear > 1 } check_variable = { global.pact_fear < 4 } has_idea = pact_near_i_fear_1 } swap_ideas = { remove_idea = pact_near_i_fear_1 add_idea = pact_near_i_fear_2 } }
+		if = { limit = { is_ai = yes check_variable = { global.pact_fear > 3 } has_idea = pact_near_i_fear_2 } swap_ideas = { remove_idea = pact_near_i_fear_2 add_idea = pact_near_i_fear_3 } }
+	}
+	if = { limit = { check_variable = { global.pact_fear = 1 } } FROM = { country_event = { id = pact_near.2 days = 4 } } }
+	if = { limit = { check_variable = { global.pact_fear > 2 } NOT = { has_global_flag = pact_near_union } } set_global_flag = pact_near_union pact_near_make_union = yes every_country = { limit = { pact_big = yes } country_event = { id = pact_near.3 days = 5 } } }
+}
+# Союз оставшихся: глава тот, кто ещё стоит
+pact_near_make_union = {
+	if = { limit = { QMK = { exists = yes is_subject = no is_in_faction = no is_ai = yes } } QMK = { create_faction = pact_near_union_name set_country_flag = pact_near_union_head every_other_country = { limit = { OR = { tag = QMK tag = QAR tag = QRS tag = QLP tag = QNS tag = QTS } is_ai = yes is_subject = no is_in_faction = no NOT = { has_war_with = PREV } } PREV = { add_to_faction = PREV } add_ai_strategy = { type = alliance id = "QMK" value = 400 } } } }
+	else_if = { limit = { QAR = { exists = yes is_subject = no is_in_faction = no is_ai = yes } } QAR = { create_faction = pact_near_union_name set_country_flag = pact_near_union_head every_other_country = { limit = { OR = { tag = QMK tag = QAR tag = QRS tag = QLP tag = QNS tag = QTS } is_ai = yes is_subject = no is_in_faction = no NOT = { has_war_with = PREV } } PREV = { add_to_faction = PREV } add_ai_strategy = { type = alliance id = "QAR" value = 400 } } } }
+	else_if = { limit = { QLP = { exists = yes is_subject = no is_in_faction = no is_ai = yes } } QLP = { create_faction = pact_near_union_name set_country_flag = pact_near_union_head every_other_country = { limit = { OR = { tag = QMK tag = QAR tag = QRS tag = QLP tag = QNS tag = QTS } is_ai = yes is_subject = no is_in_faction = no NOT = { has_war_with = PREV } } PREV = { add_to_faction = PREV } add_ai_strategy = { type = alliance id = "QLP" value = 400 } } } }
+}
+# ===== Через какую область войдёт дальний враг. Скоуп: игрок =====
+pact_near_pick_gate = {
+	clear_variable = pact_gate
+	random_controlled_state = {
+		prioritize = { 439 133 232 201 230 184 336 319 301 270 286 213 288 80 118 308 312 314 343 }
+		limit = { is_core_of = PREV is_capital = no any_neighbor_state = { NOT = { is_controlled_by = PREV.PREV } } }
+		PREV = { set_variable = { pact_gate = PREV } }
+	}
+	if = { limit = { NOT = { has_variable = pact_gate } } random_controlled_state = { limit = { is_capital = no } PREV = { set_variable = { pact_gate = PREV } } } }
+}
+# ===== Мир заключают стороны, а не двое. Скоуп: сосед, ROOT: игрок. Кто держит чужие области, воюет дальше =====
+pact_near_sides = {
+	every_enemy_country = {
+		limit = { NOT = { tag = ROOT } OR = { is_in_faction_with = ROOT is_subject_of = ROOT } NOT = { any_controlled_state = { is_owned_by = PREV.PREV } } }
+		PREV = { white_peace = PREV set_truce = { target = PREV days = 400 } }
+	}
+	every_other_country = {
+		limit = { is_ai = yes has_war_with = ROOT OR = { is_in_faction_with = PREV is_subject_of = PREV } NOT = { any_controlled_state = { is_owned_by = ROOT } } }
+		white_peace = ROOT set_truce = { target = ROOT days = 400 }
+	}
+}
+# ===== Переговоры: сосед воюет с одним из пятерых. Скоуп: сосед, раз в неделю =====
+pact_near_talks = {
+	every_other_country = {
+		limit = { pact_big = yes has_war_with = PREV }
+		if = { limit = { NOT = { has_country_flag = pact_nw_@PREV } } set_country_flag = pact_nw_@PREV }
+		else_if = {
+			limit = { has_country_flag = { flag = pact_nw_@PREV days > 80 } NOT = { has_country_flag = pact_nt_@PREV } }
+			set_temp_variable = { pact_lost = 0 } set_temp_variable = { pact_gone = 0 }
+			every_owned_state = { limit = { is_controlled_by = PREV.PREV } add_to_temp_variable = { pact_lost = 1 } }
+			PREV = { every_owned_state = { limit = { is_controlled_by = PREV.PREV } add_to_temp_variable = { pact_gone = 1 } } }
+			if = { limit = { PREV = { surrender_progress > 0.35 } } set_country_flag = { flag = pact_nt_@PREV value = 1 days = 90 } PREV = { PREV = { country_event = pact_near.11 } } }
+			else_if = { limit = { check_variable = { pact_lost > 2 } check_variable = { pact_lost > pact_gone } } set_country_flag = { flag = pact_nt_@PREV value = 1 days = 90 } PREV = { PREV = { country_event = pact_near.10 } } }
+			else_if = { limit = { OR = { has_country_flag = { flag = pact_nw_@PREV days > 220 } AND = { has_country_flag = { flag = pact_nw_@PREV days > 130 } check_variable = { pact_lost = 0 } check_variable = { pact_gone = 0 } } } } set_country_flag = { flag = pact_nt_@PREV value = 1 days = 90 } PREV = { PREV = { country_event = pact_near.12 } } }
+		}
+	}
+	every_other_country = { limit = { pact_big = yes has_country_flag = pact_nw_@PREV NOT = { has_war_with = PREV } } clr_country_flag = pact_nw_@PREV }
+}
+# ===== Соседи не воюют между собой вечно: через девять месяцев каждый забирает занятое =====
+pact_near_ai_talks = {
+	every_other_country = {
+		limit = { pact_near = yes is_ai = yes has_war_with = ROOT }
+		if = { limit = { NOT = { has_country_flag = pact_ww_@ROOT } } set_country_flag = pact_ww_@ROOT }
+		else_if = {
+			limit = { has_country_flag = { flag = pact_ww_@ROOT days > 270 } }
+			clr_country_flag = pact_ww_@ROOT
+			every_owned_state = { limit = { is_controlled_by = ROOT is_capital = no } ROOT = { transfer_state = PREV } }
+			ROOT = {
+				clr_country_flag = pact_ww_@PREV
+				every_owned_state = { limit = { is_controlled_by = PREV.PREV is_capital = no } PREV.PREV = { transfer_state = PREV } }
+				white_peace = PREV
+				set_truce = { target = PREV days = 500 }
+			}
+		}
+	}
+	every_other_country = { limit = { pact_near = yes has_country_flag = pact_ww_@ROOT NOT = { has_war_with = ROOT } } clr_country_flag = pact_ww_@ROOT }
+}
+# ===== Толстая карта: чем больше чужих областей у игрока, тем труднее ими править =====
+pact_near_fat = {
+	set_temp_variable = { pact_alien = 0 }
+	every_controlled_state = { limit = { NOT = { is_core_of = PREV } } add_to_temp_variable = { pact_alien = 1 } }
+	if = { limit = { check_variable = { pact_alien < 16 } OR = { has_idea = pact_near_i_fat_1 has_idea = pact_near_i_fat_2 has_idea = pact_near_i_fat_3 } } remove_ideas = pact_near_i_fat_1 remove_ideas = pact_near_i_fat_2 remove_ideas = pact_near_i_fat_3 }
+	else_if = { limit = { check_variable = { pact_alien > 15 } check_variable = { pact_alien < 36 } NOT = { has_idea = pact_near_i_fat_1 } } remove_ideas = pact_near_i_fat_2 remove_ideas = pact_near_i_fat_3 add_ideas = pact_near_i_fat_1 if = { limit = { NOT = { has_country_flag = pact_near_fat_seen } } set_country_flag = pact_near_fat_seen country_event = { id = pact_near.13 days = 2 } } }
+	else_if = { limit = { check_variable = { pact_alien > 35 } check_variable = { pact_alien < 66 } NOT = { has_idea = pact_near_i_fat_2 } } remove_ideas = pact_near_i_fat_1 remove_ideas = pact_near_i_fat_3 add_ideas = pact_near_i_fat_2 }
+	else_if = { limit = { check_variable = { pact_alien > 65 } NOT = { has_idea = pact_near_i_fat_3 } } remove_ideas = pact_near_i_fat_1 remove_ideas = pact_near_i_fat_2 add_ideas = pact_near_i_fat_3 }
+}

@@ -1,0 +1,35 @@
+# Собирает Development/tools/campaign/near_qnr.py. Правь генератор, а не этот файл.
+pact_near_cat = {
+	pact_qnr_tribute = {
+		icon = generic_form_nation
+		allowed = { pact_big = yes }
+		visible = { QNR = { exists = yes is_subject = no } NOT = { has_war_with = QNR } NOT = { has_country_flag = pact_qnr_paid } }
+		available = { has_equipment = { infantry_equipment > 2999 } }
+		cost = 60
+		days_re_enable = 60
+		ai_will_do = { factor = 1 modifier = { factor = 6 has_country_flag = pact_qnr_marked } }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 } custom_effect_tooltip = pact_qnr_safe_tt hidden_effect = { set_country_flag = { flag = pact_qnr_paid value = 1 days = 180 } clr_country_flag = pact_qnr_marked QNR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT } if = { limit = { has_country_flag = pact_qnr_rides check_variable = { pact_prey = PREV } } pact_qnr_unsaddle = yes } } } custom_effect_tooltip = pact_qnr_hun_m25_tt hidden_effect = { QNR = { add_to_variable = { pact_hunger = -25 } clamp_variable = { var = pact_hunger min = 0 max = 100 } } } }
+	}
+	pact_qnr_hire_out = {
+		icon = generic_prepare_civil_war
+		allowed = { pact_big = yes }
+		targets = { QIM QMD QAD QMK QAR QRS QOT }
+		target_trigger = { FROM = { exists = yes is_subject = no NOT = { tag = ROOT } } }
+		visible = { QNR = { exists = yes is_subject = no } QNR = { has_completed_focus = pact_qnr_hire } NOT = { is_in_faction_with = FROM } }
+		available = { has_equipment = { infantry_equipment > 2999 } NOT = { has_war_with = QNR } NOT = { has_global_flag = pact_qnr_hired } QNR = { has_war = no NOT = { has_country_flag = pact_qnr_rides } } FROM = { pact_qnr_reach = yes NOT = { has_truce_with = QNR } NOT = { is_in_faction_with = QNR } } }
+		cost = 100
+		days_re_enable = 365
+		ai_will_do = { factor = 0 }
+		complete_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 } custom_effect_tooltip = pact_qnr_hired_tt hidden_effect = { set_global_flag = { flag = pact_qnr_hired value = 1 days = 270 } set_country_flag = { flag = pact_qnr_paid value = 1 days = 300 } FROM = { clr_country_flag = pact_qnr_paid } QNR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ROOT } set_variable = { pact_payer = PREV } set_variable = { pact_prey = FROM } set_country_flag = pact_qnr_rides } FROM = { country_event = { id = pact_qnr.52 days = 1 } } } }
+	}
+	pact_qnr_pour = {
+		icon = generic_wreckers
+		allowed = { pact_big = yes }
+		visible = { QNR = { exists = yes is_subject = no } }
+		available = { QNR = { NOT = { has_idea = pact_qnr_i_hangover } } }
+		cost = 60
+		days_re_enable = 90
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_country_flag = pact_qnr_poured } }
+		complete_effect = { custom_effect_tooltip = pact_qnr_pour_tt hidden_effect = { QNR = { add_timed_idea = { idea = pact_qnr_i_hangover days = 120 } } if = { limit = { has_country_flag = pact_qnr_poured } country_event = { id = pact_qnr.64 days = 10 } } else = { set_country_flag = { flag = pact_qnr_poured value = 1 days = 365 } } } }
+	}
+}

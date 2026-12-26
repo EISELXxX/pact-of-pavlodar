@@ -1,0 +1,123 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+pact_qmk_start = {
+	set_variable = { pact_bank = 500 }
+	build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 294 } build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 328 } build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 344 } build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 333 } build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 302 } build_railway = { level = 3 build_only_on_allied = yes start_state = 375 target_state = 385 }
+	division_template = { name = "Чёрные Перчатки" is_locked = yes force_allow_recruiting = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } artillery_brigade = { x = 2 y = 2 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } recon = { x = 0 y = 2 } } }
+	375 = { add_extra_state_shared_building_slots = 5 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+	385 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+	279 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } 294 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } 328 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } 344 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+# Скоуп: игрок. Показать нужную ступень санкций
+pact_qmk_show = {
+	clamp_variable = { var = pact_sanc min = 0 max = 3 }
+	if = { limit = { check_variable = { pact_sanc < 1 } } remove_ideas = pact_qmk_i_sanc_1 remove_ideas = pact_qmk_i_sanc_2 remove_ideas = pact_qmk_i_sanc_3 }
+	if = { limit = { check_variable = { pact_sanc = 1 } NOT = { has_idea = pact_qmk_i_sanc_1 } } remove_ideas = pact_qmk_i_sanc_2 remove_ideas = pact_qmk_i_sanc_3 add_ideas = pact_qmk_i_sanc_1 }
+	if = { limit = { check_variable = { pact_sanc = 2 } NOT = { has_idea = pact_qmk_i_sanc_2 } } remove_ideas = pact_qmk_i_sanc_1 remove_ideas = pact_qmk_i_sanc_3 add_ideas = pact_qmk_i_sanc_2 }
+	if = { limit = { check_variable = { pact_sanc = 3 } NOT = { has_idea = pact_qmk_i_sanc_3 } } remove_ideas = pact_qmk_i_sanc_1 remove_ideas = pact_qmk_i_sanc_2 add_ideas = pact_qmk_i_sanc_3 }
+}
+pact_qmk_sanction = {
+	if = { limit = { check_variable = { pact_sanc < 1 } QMK = { has_country_flag = pact_qmk_hard } } add_to_variable = { pact_sanc = 1 } }
+	add_to_variable = { pact_sanc = 1 }
+	pact_qmk_show = yes
+}
+pact_qmk_mercy = { add_to_variable = { pact_sanc = -1 } pact_qmk_show = yes }
+# Скоуп: игрок. Долг закрыт
+pact_qmk_free = {
+	if = { limit = { check_variable = { pact_debt < 0 } } set_variable = { pact_debt = 0 } }
+	if = { limit = { has_idea = pact_qmk_i_late } remove_ideas = pact_qmk_i_late }
+	if = { limit = { has_idea = pact_qmk_i_owes } remove_ideas = pact_qmk_i_owes }
+	if = { limit = { has_active_mission = pact_qmk_debt_m } remove_mission = pact_qmk_debt_m }
+	clr_country_flag = pact_qmk_overdue
+	# война шла только за долг: гвардия уходит домой
+	if = { limit = { has_country_flag = pact_qmk_debt_war has_war_with = QMK } QMK = { pact_near_sides = yes } white_peace = QMK set_truce = { target = QMK days = 400 } }
+	clr_country_flag = pact_qmk_debt_war
+}
+# Кто из пятерых сильнее: области, заводы, дивизии
+pact_qmk_weigh = {
+	set_temp_variable = { pact_top = 0 } set_temp_variable = { pact_low = 100000 } set_temp_variable = { pact_sum = 0 } set_temp_variable = { pact_cnt = 0 }
+	every_other_country = {
+		limit = { pact_big = yes is_subject = no }
+		set_variable = { pact_power = num_controlled_states } multiply_variable = { pact_power = 0.3 }
+		set_temp_variable = { pact_part = num_of_military_factories } multiply_temp_variable = { pact_part = 2 } add_to_variable = { pact_power = pact_part }
+		add_to_variable = { pact_power = num_of_civilian_factories }
+		set_temp_variable = { pact_part = num_divisions } multiply_temp_variable = { pact_part = 0.5 } add_to_variable = { pact_power = pact_part }
+		add_to_temp_variable = { pact_sum = pact_power } add_to_temp_variable = { pact_cnt = 1 }
+		if = { limit = { check_variable = { pact_power > pact_top } } set_temp_variable = { pact_top = pact_power } }
+		if = { limit = { check_variable = { pact_power < pact_low } } set_temp_variable = { pact_low = pact_power } }
+	}
+	if = { limit = { check_variable = { pact_cnt > 0 } } divide_temp_variable = { pact_sum = pact_cnt } }
+	set_temp_variable = { pact_edge = pact_sum } multiply_temp_variable = { pact_edge = 1.15 }
+	set_temp_variable = { pact_poor = pact_sum } multiply_temp_variable = { pact_poor = 0.85 }
+}
+# Приём трёх послов: раз в три месяца
+pact_qmk_reception = {
+	pact_qmk_weigh = yes
+	random_other_country = { limit = { pact_big = yes is_subject = no NOT = { check_variable = { pact_power < pact_top } } } QMK = { set_variable = { pact_first = PREV } } }
+	# остальным лев понемногу прощает
+	every_other_country = { limit = { pact_big = yes check_variable = { pact_sanc > 0 } check_variable = { pact_power < pact_top } } pact_qmk_mercy = yes }
+	random_other_country = {
+		limit = { pact_big = yes is_subject = no NOT = { check_variable = { pact_power < pact_top } } check_variable = { pact_power > pact_edge } NOT = { has_war_with = QMK } NOT = { is_in_faction_with = QMK } NOT = { has_idea = pact_qmk_i_modest } NOT = { has_country_flag = pact_qmk_cookie } }
+		if = { limit = { check_variable = { pact_sanc > 2 } QMK = { has_country_flag = pact_qmk_league has_war = no is_ai = yes } } country_event = { id = pact_qmk.15 days = 2 } }
+		else_if = { limit = { check_variable = { pact_sanc < 3 } } country_event = { id = pact_qmk.13 days = 2 } }
+	}
+	random_other_country = {
+		limit = { pact_big = yes is_subject = no NOT = { check_variable = { pact_power > pact_low } } check_variable = { pact_power < pact_poor } NOT = { has_war_with = QMK } NOT = { has_country_flag = pact_qmk_helped } }
+		set_country_flag = { flag = pact_qmk_helped value = 1 days = 200 } country_event = { id = pact_qmk.12 days = 5 }
+	}
+}
+pact_qmk_week = {
+	if = { limit = { NOT = { has_country_flag = pact_qmk_payday } is_subject = no } set_country_flag = { flag = pact_qmk_payday value = 1 days = 30 } add_to_variable = { pact_bank = 40 } }
+	if = { limit = { has_country_flag = pact_qmk_table is_subject = no date > 1936.7.1 NOT = { has_country_flag = pact_qmk_next } } set_country_flag = { flag = pact_qmk_next value = 1 days = 88 } pact_qmk_reception = yes }
+	# Орден ищет нового Тёмного лорда
+	if = { limit = { date > 1937.2.10 NOT = { has_country_flag = pact_qmk_offered } is_subject = no } set_country_flag = pact_qmk_offered country_event = pact_qmk.2 }
+}
+pact_qmk_daily = {
+	if = { limit = { has_country_flag = { flag = pact_qmk_ready_top days > 18 } NOT = { has_country_flag = pact_qmk_called } } set_country_flag = { flag = pact_qmk_called value = 1 days = 200 } every_other_country = { limit = { pact_big = yes is_subject = no NOT = { has_war_with = QMK } NOT = { QMK = { check_variable = { pact_top_target = PREV } } } } country_event = pact_qmk.20 } }
+	if = { limit = { is_ai = yes has_war = no } pact_qmk_ai_war = yes }
+}
+pact_qmk_ai_war = {
+	# удар Адаму в спину
+	if = {
+		limit = { has_country_flag = { flag = pact_qmk_ready_back days > 14 } is_subject = no QAD = { pact_can_hit = yes has_war = yes } num_divisions > 34 }
+		clr_country_flag = pact_qmk_ready_back
+		294 = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 5 } }
+		declare_war_on = { target = QAD type = take_claimed_state generator = { 270 301 319 } }
+		QAD = { country_event = pact_qmk.18 }
+		news_event = { id = pact_qmk.73 }
+	}
+	# война Лиги против самого сильного
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qmk_ready_top days > 30 } }
+		clr_country_flag = pact_qmk_ready_top
+		if = { limit = { has_variable = pact_top_target is_subject = no var:pact_top_target = { pact_can_hit = yes } }
+			capital_scope = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 6 } }
+			var:pact_top_target = { QMK = { declare_war_on = { target = PREV type = annex_everything } } if = { limit = { NOT = { pact_lion_touch = yes } } if = { limit = { NOT = { has_variable = pact_gate } } pact_near_pick_gate = yes } else_if = { limit = { NOT = { var:pact_gate = { is_controlled_by = PREV } } } pact_near_pick_gate = yes } if = { limit = { has_variable = pact_gate } set_country_flag = { flag = pact_gate_used value = 1 days = 60 } if = { limit = { pact_near_gate_held = yes } set_country_flag = { flag = pact_gate_stood value = 1 days = 60 } } else = { clr_country_flag = pact_gate_stood var:pact_gate = { set_state_controller_to = QMK } } var:pact_gate = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QMK count = 9 allow_spawning_on_enemy_provs = yes } } QMK = { add_timed_idea = { idea = pact_near_i_guest days = 60 } } } } }
+		}
+	}
+	# за долгом: 60 дней после просрочки
+	else_if = {
+		limit = { has_country_flag = pact_qmk_collect is_subject = no num_divisions > 34 any_other_country = { pact_big = yes has_country_flag = { flag = pact_qmk_overdue days > 60 } check_variable = { pact_debt > 0 } pact_can_hit = yes } }
+		random_other_country = {
+			limit = { pact_big = yes has_country_flag = { flag = pact_qmk_overdue days > 60 } check_variable = { pact_debt > 0 } pact_can_hit = yes }
+			clr_country_flag = pact_qmk_overdue set_country_flag = pact_qmk_debt_war
+			QMK = { declare_war_on = { target = PREV type = annex_everything } }
+			if = { limit = { NOT = { pact_lion_touch = yes } } if = { limit = { NOT = { has_variable = pact_gate } } pact_near_pick_gate = yes } else_if = { limit = { NOT = { var:pact_gate = { is_controlled_by = PREV } } } pact_near_pick_gate = yes } if = { limit = { has_variable = pact_gate } set_country_flag = { flag = pact_gate_used value = 1 days = 60 } if = { limit = { pact_near_gate_held = yes } set_country_flag = { flag = pact_gate_stood value = 1 days = 60 } } else = { clr_country_flag = pact_gate_stood var:pact_gate = { set_state_controller_to = QMK } } var:pact_gate = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QMK count = 9 allow_spawning_on_enemy_provs = yes } } QMK = { add_timed_idea = { idea = pact_near_i_guest days = 60 } } } }
+			country_event = pact_qmk.14
+		}
+	}
+	# Тёмный лорд судит предателя
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qmk_ready_qar days > 20 } QAR = { pact_can_hit = yes } num_divisions > 34 }
+		clr_country_flag = pact_qmk_ready_qar
+		333 = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		if = { limit = { is_subject = yes } QOT = { if = { limit = { NOT = { has_war_with = QAR } } declare_war_on = { target = QAR type = annex_everything } } } }
+		else = { declare_war_on = { target = QAR type = take_claimed_state generator = { 354 367 383 } } }
+	}
+	# Тёмный лорд идёт на самого сильного
+	else_if = {
+		limit = { has_country_flag = { flag = pact_qmk_ready_dark days > 30 } num_divisions > 45 }
+		clr_country_flag = pact_qmk_ready_dark
+		pact_qmk_weigh = yes
+		random_other_country = { limit = { pact_big = yes pact_can_hit = yes NOT = { check_variable = { pact_power < pact_top } } } if = { limit = { QMK = { is_subject = yes } } QOT = { declare_war_on = { target = PREV type = annex_everything } } } else = { QMK = { declare_war_on = { target = PREV type = annex_everything } } } if = { limit = { has_war_with = QMK NOT = { pact_lion_touch = yes } } if = { limit = { NOT = { has_variable = pact_gate } } pact_near_pick_gate = yes } else_if = { limit = { NOT = { var:pact_gate = { is_controlled_by = PREV } } } pact_near_pick_gate = yes } if = { limit = { has_variable = pact_gate } set_country_flag = { flag = pact_gate_used value = 1 days = 60 } if = { limit = { pact_near_gate_held = yes } set_country_flag = { flag = pact_gate_stood value = 1 days = 60 } } else = { clr_country_flag = pact_gate_stood var:pact_gate = { set_state_controller_to = QMK } } var:pact_gate = { create_unit = { division = "name = \"Львиная гвардия\" division_template = \"Львиная гвардия\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = QMK count = 9 allow_spawning_on_enemy_provs = yes } } QMK = { add_timed_idea = { idea = pact_near_i_guest days = 60 } } } } }
+	}
+}

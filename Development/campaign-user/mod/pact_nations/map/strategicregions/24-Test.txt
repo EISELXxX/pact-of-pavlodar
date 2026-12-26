@@ -1,7 +1,7 @@
 strategic_region = {
     id = 24
     name = "PACT_STRATEGICREGION_24"
-    provinces = { 171 176 194 185 192 190 212 215 186 }
+    provinces = { 171 4914 176 194 4923 4924 185 192 190 4920 4921 212 215 186 }
     
     weather = {
         period = {

@@ -117,12 +117,10 @@ pact_qim_shifts = {
 			add_tech_bonus = { name = pact_qim_betray bonus = 1.0 uses = 3 category = industry category = electronics category = infantry_weapons }
 			hidden_effect = {
 				clr_country_flag = pact_qim_fine_print
-				clr_country_flag = pact_lent
 				clr_country_flag = pact_qim_has_patron
 				random_other_country = {
 					limit = { has_country_flag = pact_patron }
 					clr_country_flag = pact_patron
-					clr_country_flag = pact_borrows_1
 					remove_ideas = pact_qim_shared
 					remove_ideas = pact_qim_cheap_oil
 					add_ideas = pact_disconnected

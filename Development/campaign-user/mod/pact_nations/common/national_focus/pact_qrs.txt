@@ -177,6 +177,6 @@ focus = {
  cost = 4.00000
  prerequisite = { focus = pact_x_U2_5 focus = pact_x_U2_6 }
  ai_will_do = { factor = 2 }
- completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 70 producer = ROOT } add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT } remove_ideas = pact_x_engines add_ideas = pact_x_rail_bureau    if = { limit = { check_variable = { pact_x_progress_u2 > 3 } } add_timed_idea = { idea = pact_x_engines days = 180 } if = { limit = { has_country_flag = pact_x_project_u2_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_engines days = 60 } } set_country_flag = pact_x_project_u2_closed }
+ completion_reward = { if = { limit = { has_tech = motorised_infantry } add_equipment_to_stockpile = { type = motorized_equipment amount = 70 producer = ROOT } } else = { add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = ROOT } } add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT } remove_ideas = pact_x_engines add_ideas = pact_x_rail_bureau    if = { limit = { check_variable = { pact_x_progress_u2 > 3 } } add_timed_idea = { idea = pact_x_engines days = 180 } if = { limit = { has_country_flag = pact_x_project_u2_signed } add_timed_idea = { idea = pact_x_workshop days = 120 } } } else = { add_timed_idea = { idea = pact_x_engines days = 60 } } set_country_flag = pact_x_project_u2_closed }
 }
 }

@@ -1,0 +1,7 @@
+# Собирает Development/tools/campaign/near_qmk.py. Правь генератор, а не этот файл.
+on_actions = {
+	on_startup = { effect = { QMK = { pact_qmk_start = yes } } }
+	on_daily_QMK = { effect = { pact_qmk_daily = yes } }
+	on_weekly_QMK = { effect = { pact_qmk_week = yes } }
+	on_capitulation = { effect = { if = { limit = { ROOT = { original_tag = QMK } FROM = { exists = yes } } FROM = { country_event = { id = pact_qmk.63 days = 3 } } every_country = { limit = { pact_big = yes } set_variable = { pact_debt = 0 } pact_qmk_free = yes set_variable = { pact_sanc = 0 } pact_qmk_show = yes } } } }
+}

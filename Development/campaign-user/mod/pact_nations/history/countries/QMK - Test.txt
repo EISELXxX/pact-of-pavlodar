@@ -7,6 +7,12 @@ set_convoys = 32
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { democratic = 10 neutrality = 70 fascism = 10 communism = 10 }
 recruit_character = QMK_pact_ruler
+recruit_character = pact_staff_qmk_1
+recruit_character = pact_staff_qmk_2
+recruit_character = pact_staff_qmk_3
+recruit_character = pact_staff_qmk_4
+recruit_character = pact_staff_qmk_5
+recruit_character = pact_staff_qmk_6
 add_ideas = pact_regime_qmk
 
 # BEGIN PACT CAMPAIGN START
@@ -16,7 +22,6 @@ add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = 
 add_opinion_modifier = { target = QAD modifier = pact_start_adam_maxim_treaty }
 add_opinion_modifier = { target = QAR modifier = pact_start_strained_border }
 add_opinion_modifier = { target = QOT modifier = pact_start_order_candidates }
-give_guarantee = QAD
 if = {
  limit = { has_dlc = "Man the Guns" }
  set_technology = { early_ship_hull_light = 1 }

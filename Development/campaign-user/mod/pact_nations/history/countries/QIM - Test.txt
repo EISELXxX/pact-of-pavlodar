@@ -6,10 +6,10 @@ set_war_support = 0.38
 set_convoys = 40
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { democratic = 10 neutrality = 70 fascism = 10 communism = 10 }
+recruit_character = QIM_pact_ruler
 recruit_character = pact_iv_leader_i05
 recruit_character = pact_iv_leader_i51
 recruit_character = pact_iv_leader_i52
-recruit_character = QIM_pact_ruler
 add_ideas = pact_regime_qim
 recruit_character = pact_vi_leader_i51
 recruit_character = pact_vi_leader_i52

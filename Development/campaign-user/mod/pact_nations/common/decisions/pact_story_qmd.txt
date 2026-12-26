@@ -100,7 +100,7 @@ pact_qmd_deeds = {
 	}
 	pact_qmd_invite = {
 		icon = generic_form_nation
-		targets = { QAR QOT QMK QRS QNR QZK QAB QTS QNS QLP QIM QDV QDN QAD }
+		targets = { QOT QRS QAB QTS QNS QLP QIM QDV QDN QAD }
 		target_trigger = { FROM = { exists = yes is_in_faction = no is_subject = no } }
 		allowed = { tag = QMD }
 		visible = { has_country_flag = pact_qmd_faction FROM = { is_in_faction = no is_subject = no } }

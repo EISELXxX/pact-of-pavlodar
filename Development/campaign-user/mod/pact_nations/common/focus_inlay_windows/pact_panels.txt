@@ -35,3 +35,15 @@ pact_qmd_belts_panel = {
 		pact_belt_icon_6 = { GFX_pact_belt_6 = { check_variable = { pact_belt > 5 } } GFX_pact_belt_6_next = { has_country_flag = pact_qmd_belts check_variable = { pact_belt = 5 } } GFX_pact_belt_6_off = yes }
 	}
 }
+pact_qad_garage_panel = {
+	window_name = pact_qad_garage_window
+	internal = yes
+	visible = { tag = QAD }
+	scripted_images = {
+		pact_garage_icon_1 = { GFX_pact_garage_1 = { check_variable = { pact_garage > 0 } } GFX_pact_garage_1_next = { has_completed_focus = pact_qad_garage check_variable = { pact_garage = 0 } } GFX_pact_garage_1_off = yes }
+		pact_garage_icon_2 = { GFX_pact_garage_2 = { check_variable = { pact_garage > 1 } } GFX_pact_garage_2_next = { has_completed_focus = pact_qad_garage check_variable = { pact_garage = 1 } } GFX_pact_garage_2_off = yes }
+		pact_garage_icon_3 = { GFX_pact_garage_3 = { check_variable = { pact_garage > 2 } } GFX_pact_garage_3_next = { has_completed_focus = pact_qad_garage check_variable = { pact_garage = 2 } } GFX_pact_garage_3_off = yes }
+		pact_garage_icon_4 = { GFX_pact_garage_4 = { check_variable = { pact_garage > 3 } } GFX_pact_garage_4_next = { has_completed_focus = pact_qad_garage check_variable = { pact_garage = 3 } } GFX_pact_garage_4_off = yes }
+		pact_garage_icon_5 = { GFX_pact_garage_5 = { check_variable = { pact_garage > 4 } } GFX_pact_garage_5_next = { has_completed_focus = pact_qad_garage check_variable = { pact_garage = 4 } } GFX_pact_garage_5_off = yes }
+	}
+}

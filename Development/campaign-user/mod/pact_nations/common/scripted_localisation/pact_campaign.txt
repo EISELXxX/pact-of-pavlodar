@@ -1,0 +1,49 @@
+defined_text = {
+	name = GetPactPerson
+	text = { trigger = { original_tag = QIM } localization_key = pact_person_1 }
+	text = { trigger = { original_tag = QDV } localization_key = pact_person_2 }
+	text = { trigger = { original_tag = QDN } localization_key = pact_person_3 }
+	text = { trigger = { original_tag = QAD } localization_key = pact_person_4 }
+	text = { trigger = { original_tag = QMD } localization_key = pact_person_5 }
+	text = { trigger = { always = yes } localization_key = pact_person_other }
+}
+
+defined_text = {
+	name = GetPactShift
+	text = { trigger = { has_idea = pact_qim_three_desks } localization_key = pact_shift_all }
+	text = { trigger = { has_idea = pact_qim_eternal_shift } localization_key = pact_shift_king }
+	text = { trigger = { check_variable = { pact_shift = 1 } } localization_key = pact_shift_1 }
+	text = { trigger = { check_variable = { pact_shift = 2 } } localization_key = pact_shift_2 }
+	text = { trigger = { check_variable = { pact_shift = 3 } } localization_key = pact_shift_3 }
+	text = { trigger = { always = yes } localization_key = pact_shift_0 }
+}
+
+defined_text = {
+	name = GetPactShiftStatus
+	text = { trigger = { OR = { has_idea = pact_qim_three_desks has_idea = pact_qim_eternal_shift } } localization_key = pact_shift_status_end }
+	text = { trigger = { OR = { has_idea = pact_qim_shift_1 has_idea = pact_qim_shift_2 has_idea = pact_qim_shift_3 } } localization_key = pact_shift_status_on }
+	text = { trigger = { always = yes } localization_key = pact_shift_status_off }
+}
+
+defined_text = {
+	name = GetPactGoal
+	text = { trigger = { tag = QIM NOT = { has_completed_focus = pact_qim_schedule } } localization_key = pact_goal_qim1 }
+	text = { trigger = { tag = QIM NOT = { OR = { has_completed_focus = pact_qim_voice has_completed_focus = pact_qim_password has_completed_focus = pact_qim_ad } } } localization_key = pact_goal_qim2 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_voice } localization_key = pact_goal_qim3 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_password } localization_key = pact_goal_qim4 }
+	text = { trigger = { tag = QIM has_completed_focus = pact_qim_ad } localization_key = pact_goal_qim5 }
+	text = { trigger = { tag = QDN NOT = { has_completed_focus = pact_qdn_assembly } } localization_key = pact_goal_qdn1 }
+	text = { trigger = { tag = QDN NOT = { OR = { has_completed_focus = pact_qdn_cat has_completed_focus = pact_qdn_umbrella has_completed_focus = pact_qdn_order } } } localization_key = pact_goal_qdn2 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_cat } localization_key = pact_goal_qdn3 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_umbrella } localization_key = pact_goal_qdn4 }
+	text = { trigger = { tag = QDN has_completed_focus = pact_qdn_order NOT = { has_country_flag = pact_qdn_order_won } } localization_key = pact_goal_qdn5 }
+	text = { trigger = { tag = QDN has_country_flag = pact_qdn_order_won check_variable = { pact_orders_done < 2 } } localization_key = pact_goal_qdn6 }
+	text = { trigger = { tag = QMD NOT = { has_completed_focus = pact_qmd_lesson } } localization_key = pact_goal_qmd1 }
+	text = { trigger = { tag = QMD NOT = { OR = { has_completed_focus = pact_qmd_hall has_completed_focus = pact_qmd_republic has_completed_focus = pact_qmd_kettle has_completed_focus = pact_qmd_protectorate } } } localization_key = pact_goal_qmd2 }
+	text = { trigger = { tag = QIM } localization_key = pact_goal_qim_end }
+	text = { trigger = { tag = QDV } localization_key = pact_goal_qdv_end }
+	text = { trigger = { tag = QDN } localization_key = pact_goal_qdn_end }
+	text = { trigger = { tag = QAD } localization_key = pact_goal_qad_end }
+	text = { trigger = { tag = QMD } localization_key = pact_goal_qmd_end }
+	text = { trigger = { always = yes } localization_key = pact_goal_any }
+}

@@ -1,0 +1,2 @@
+# Собирает Development/tools/campaign/near_near.py. Правь генератор, а не этот файл.
+pact_near_cat = { icon = border_war priority = 285 visible_when_empty = yes visible = { pact_big = yes } }

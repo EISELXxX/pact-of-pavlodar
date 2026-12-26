@@ -110,19 +110,11 @@ pact_qdn_hire_admiral = {
 		navy_leader = { traits = { seawolf blue_water_expert } skill = 4 attack_skill = 4 defense_skill = 2 maneuvering_skill = 4 coordination_skill = 3 }
 	}
 }
-# Друг одолжил часть. Скоуп: друг, FROM: Даниял
-pact_qdn_lend_to = {
-	set_country_flag = pact_lent
-	if = { limit = { tag = QIM } FROM = { set_country_flag = pact_borrows_1 } }
-	if = { limit = { tag = QDV } FROM = { set_country_flag = pact_borrows_2 } }
-	if = { limit = { tag = QAD } FROM = { set_country_flag = pact_borrows_4 } }
-	if = { limit = { tag = QMD } FROM = { set_country_flag = pact_borrows_5 } }
-}
 pact_qdn_join_umbrella = {
 	if = {
 		limit = { has_country_flag = pact_qdn_umbrella_yes QDV = { exists = yes NOT = { has_war_with = PREV } } }
 		QDV = {
-			if = { limit = { is_in_faction = no } create_faction = pact_lobby_faction }
+			if = { limit = { is_in_faction = no } create_faction = pact_own_faction }
 			if = { limit = { is_faction_leader = yes PREV = { is_in_faction = no } } add_to_faction = PREV }
 			# Чтобы ИИ не вышел из союза на следующий же день
 			hidden_effect = { add_ai_strategy = { type = alliance id = "QDN" value = 300 } add_ai_strategy = { type = befriend id = "QDN" value = 200 } }

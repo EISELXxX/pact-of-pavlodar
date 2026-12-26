@@ -5,6 +5,7 @@ ideologies = {
 		types = {
  pact_vi_regime_a39 = { can_be_randomly_selected = no }
  pact_vi_regime_m52 = { can_be_randomly_selected = no }
+ pact_regime_brother_egor = { can_be_randomly_selected = no }
  pact_vi_regime_i51 = { can_be_randomly_selected = no }
  pact_iv_regime_i51 = { can_be_randomly_selected = no }
  pact_iv_regime_m06 = { can_be_randomly_selected = no }
@@ -88,6 +89,9 @@ ideologies = {
 
 		types = {
  pact_qmd_regime_kettle = { can_be_randomly_selected = no }
+ pact_regime_brother_ruslan = { can_be_randomly_selected = no }
+ pact_regime_qim_com = { can_be_randomly_selected = no }
+ pact_regime_qdn_com = { can_be_randomly_selected = no }
  pact_vi_regime_a51 = { can_be_randomly_selected = no }
  pact_iv_regime_a51 = { can_be_randomly_selected = no }
 			pact_government_qad = { can_be_randomly_selected = no }
@@ -162,6 +166,7 @@ ideologies = {
  pact_qmd_regime_protect = { can_be_randomly_selected = no }
  pact_vi_regime_a52 = { can_be_randomly_selected = no }
  pact_vi_regime_a38 = { can_be_randomly_selected = no }
+ pact_regime_qim_fas = { can_be_randomly_selected = no }
  pact_vi_regime_d49 = { can_be_randomly_selected = no }
  pact_iv_regime_d49 = { can_be_randomly_selected = no }
  pact_iv_regime_a38 = { can_be_randomly_selected = no }

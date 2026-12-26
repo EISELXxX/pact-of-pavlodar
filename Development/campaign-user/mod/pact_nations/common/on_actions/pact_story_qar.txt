@@ -1,0 +1,13 @@
+# Собирает Development/tools/campaign/near_qar.py. Правь генератор, а не этот файл.
+on_actions = {
+	on_startup = { effect = { QAR = { pact_qar_start = yes } } }
+	on_daily_QAR = { effect = { pact_qar_daily = yes } }
+	on_weekly_QAR = { effect = { pact_qar_week = yes } }
+	# ROOT новый хозяин, FROM старый, FROM.FROM область
+	on_state_control_changed = { effect = { if = { limit = { FROM = { tag = QAR has_war = yes } NOT = { tag = QAR } has_war_with = QAR FROM.FROM = { pact_qar_gate = yes NOT = { has_state_flag = pact_qar_fell } } } FROM.FROM = { set_state_flag = pact_qar_fell } pact_qar_gate_fell = yes } } }
+	# ROOT сломан, FROM победитель: беглецы идут к Арману
+	on_capitulation = { effect = {
+		if = { limit = { ROOT = { original_tag = QAR } FROM = { exists = yes } } FROM = { country_event = { id = pact_qar.63 days = 3 } } }
+		else_if = { limit = { QAR = { exists = yes is_subject = no has_country_flag = pact_qar_door NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = FROM } } } QAR = { capital_scope = { create_unit = { division = "name = \"Стража Ворот\" division_template = \"Стража Ворот\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = PREV count = 3 } } add_manpower = 20000 } if = { limit = { FROM = { pact_big = yes } } FROM = { country_event = { id = pact_qar.45 days = 8 } } } }
+	} }
+}
